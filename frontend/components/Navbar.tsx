@@ -29,7 +29,15 @@ export function Navbar() {
 
   useEffect(() => {
     if (typeof window !== "undefined") {
-      setIsDark(document.documentElement.classList.contains("dark"));
+      const storedTheme = localStorage.getItem("theme");
+      const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+      const shouldBeDark = storedTheme === "dark" || (!storedTheme && prefersDark);
+      setIsDark(shouldBeDark);
+      if (shouldBeDark) {
+        document.documentElement.classList.add("dark");
+      } else {
+        document.documentElement.classList.remove("dark");
+      }
     }
 
     async function loadNotifications() {

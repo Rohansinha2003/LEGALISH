@@ -296,7 +296,20 @@ export default function DashboardPage() {
           {/* Cases Tab */}
           {activeTab === "cases" && (
             <div className="space-y-3">
-              {cases.length > 0 ? (
+              {loading ? (
+                <div className="space-y-3">
+                  {[1, 2, 3].map((i) => (
+                    <div key={i} className="paper-card p-5 space-y-3 animate-pulse">
+                      <div className="flex items-center justify-between">
+                        <div className="h-4 bg-slate-200 dark:bg-slate-800 rounded w-1/4"></div>
+                        <div className="h-4 bg-slate-200 dark:bg-slate-800 rounded w-20"></div>
+                      </div>
+                      <div className="h-6 bg-slate-200 dark:bg-slate-800 rounded w-2/3"></div>
+                      <div className="h-3 bg-slate-200 dark:bg-slate-800 rounded w-full"></div>
+                    </div>
+                  ))}
+                </div>
+              ) : cases.length > 0 ? (
                 cases.map((c) => (
                   <Link
                     key={c.id}
@@ -307,7 +320,7 @@ export default function DashboardPage() {
                       <div>
                         <div className="flex items-center gap-2 mb-1">
                           <span className="text-xs font-serif">🏠</span>
-                          <span className="text-[11px] font-semibold text-[#6B6862] uppercase tracking-wider">
+                          <span className="text-[11px] font-semibold text-[#6B6862] dark:text-[#A1A1A8] uppercase tracking-wider">
                             {c.issue_type}
                           </span>
                           {getUrgencyBadge(c.urgency)}
@@ -332,13 +345,13 @@ export default function DashboardPage() {
                   </Link>
                 ))
               ) : (
-                <div className="p-12 text-center rounded-3xl bg-[#FBF9F5] border border-[#DED8CD] space-y-3">
+                <div className="p-12 text-center rounded-3xl bg-[#FBF9F5] dark:bg-[#151518] border border-[#DED8CD] dark:border-[#26262B] space-y-3">
                   <span className="font-serif text-2xl text-[#8C8880]">✦</span>
-                  <h4 className="font-serif text-lg font-bold">No cases registered yet</h4>
-                  <p className="text-xs text-[#6B6862]">Create your first case to track documents, deadlines, and evidence.</p>
+                  <h4 className="font-serif text-lg font-bold text-[#171717] dark:text-[#F5F5F5]">No cases registered yet</h4>
+                  <p className="text-xs text-[#6B6862] dark:text-[#A1A1A8]">Create your first case to track documents, deadlines, and evidence.</p>
                   <Link
                     href="/cases/new"
-                    className="inline-block px-5 py-2.5 rounded-full bg-[#171717] text-white text-xs font-semibold"
+                    className="inline-block px-5 py-2.5 rounded-full bg-[#171717] dark:bg-[#F5F5F5] text-white dark:text-[#171717] text-xs font-semibold"
                   >
                     Start First Case
                   </Link>
@@ -350,7 +363,21 @@ export default function DashboardPage() {
           {/* Documents Tab */}
           {activeTab === "documents" && (
             <div className="space-y-3">
-              {documents.length > 0 ? (
+              {loading ? (
+                <div className="space-y-3">
+                  {[1, 2].map((i) => (
+                    <div key={i} className="paper-card p-5 space-y-3 animate-pulse">
+                      <div className="flex items-center gap-3">
+                        <div className="w-10 h-10 rounded-2xl bg-slate-200 dark:bg-slate-800"></div>
+                        <div className="space-y-1.5 flex-1">
+                          <div className="h-5 bg-slate-200 dark:bg-slate-800 rounded w-1/3"></div>
+                          <div className="h-3 bg-slate-200 dark:bg-slate-800 rounded w-1/4"></div>
+                        </div>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              ) : documents.length > 0 ? (
                 documents.map((doc) => (
                   <Link
                     key={doc.id}
@@ -359,14 +386,14 @@ export default function DashboardPage() {
                   >
                     <div className="flex items-start justify-between gap-3">
                       <div className="flex items-center gap-3">
-                        <div className="w-10 h-10 rounded-2xl bg-[#EEF0FC] text-[#4F46E5] flex items-center justify-center font-bold">
+                        <div className="w-10 h-10 rounded-2xl bg-[#EEF0FC] dark:bg-[#1E1B4B] text-[#4F46E5] flex items-center justify-center font-bold">
                           <FileText className="w-5 h-5" />
                         </div>
                         <div>
                           <h4 className="font-serif text-base font-bold text-[#171717] dark:text-[#F5F5F5] group-hover:text-[#4F46E5] transition-colors">
                             {doc.name || doc.original_filename}
                           </h4>
-                          <span className="text-[11px] text-[#6B6862]">
+                          <span className="text-[11px] text-[#6B6862] dark:text-[#A1A1A8]">
                             {doc.file_type || "Legal Document"} • {doc.status}
                           </span>
                         </div>
@@ -378,13 +405,13 @@ export default function DashboardPage() {
                   </Link>
                 ))
               ) : (
-                <div className="p-12 text-center rounded-3xl bg-[#FBF9F5] border border-[#DED8CD] space-y-3">
+                <div className="p-12 text-center rounded-3xl bg-[#FBF9F5] dark:bg-[#151518] border border-[#DED8CD] dark:border-[#26262B] space-y-3">
                   <span className="font-serif text-2xl text-[#8C8880]">✦</span>
-                  <h4 className="font-serif text-lg font-bold">No documents uploaded yet</h4>
-                  <p className="text-xs text-[#6B6862]">Upload a contract, lease, or notice for instant AI clause extraction.</p>
+                  <h4 className="font-serif text-lg font-bold text-[#171717] dark:text-[#F5F5F5]">No documents uploaded yet</h4>
+                  <p className="text-xs text-[#6B6862] dark:text-[#A1A1A8]">Upload a contract, lease, or notice for instant AI clause extraction.</p>
                   <Link
                     href="/upload"
-                    className="inline-block px-5 py-2.5 rounded-full bg-[#171717] text-white text-xs font-semibold"
+                    className="inline-block px-5 py-2.5 rounded-full bg-[#171717] dark:bg-[#F5F5F5] text-white dark:text-[#171717] text-xs font-semibold"
                   >
                     Upload Document
                   </Link>
@@ -396,13 +423,13 @@ export default function DashboardPage() {
           {/* Deadlines Tab */}
           {activeTab === "deadlines" && (
             <div className="paper-card p-6 space-y-4">
-              <div className="flex items-center justify-between pb-3 border-b border-[#EAE5DA]">
-                <h4 className="font-serif text-base font-bold">Limitation Act & Notice Schedule</h4>
+              <div className="flex items-center justify-between pb-3 border-b border-[#EAE5DA] dark:border-[#26262B]">
+                <h4 className="font-serif text-base font-bold text-[#171717] dark:text-[#F5F5F5]">Limitation Act & Notice Schedule</h4>
                 <span className="text-xs font-semibold text-[#D95C55]">1 Statutory Cure Window</span>
               </div>
-              <div className="p-4 rounded-2xl bg-[#FAEDED] border border-[#F7D1CF] space-y-1 text-xs">
-                <span className="font-bold text-[#9A3C36]">Section 106 Notice — Security Deposit Refund</span>
-                <p className="text-[#9A3C36]">15-day statutory cure window expires on 9th Oct 2026. If refund is not disbursed, initiate DLSA conciliation or summary suit under Order 37 CPC.</p>
+              <div className="p-4 rounded-2xl bg-[#FAEDED] dark:bg-[#251515] border border-[#F7D1CF] dark:border-[#3D2222] space-y-1 text-xs">
+                <span className="font-bold text-[#9A3C36] dark:text-[#FCA5A5]">Section 106 Notice — Security Deposit Refund</span>
+                <p className="text-[#9A3C36] dark:text-[#FCA5A5]">15-day statutory cure window expires on 9th Oct 2026. If refund is not disbursed, initiate DLSA conciliation or summary suit under Order 37 CPC.</p>
               </div>
             </div>
           )}
@@ -410,17 +437,17 @@ export default function DashboardPage() {
           {/* Research Tab */}
           {activeTab === "research" && (
             <div className="paper-card p-6 space-y-4">
-              <div className="flex items-center justify-between pb-3 border-b border-[#EAE5DA]">
-                <h4 className="font-serif text-base font-bold">Bookmarked Case-Law & Bare Acts</h4>
+              <div className="flex items-center justify-between pb-3 border-b border-[#EAE5DA] dark:border-[#26262B]">
+                <h4 className="font-serif text-base font-bold text-[#171717] dark:text-[#F5F5F5]">Bookmarked Case-Law & Bare Acts</h4>
                 <Link href="/caselaw" className="text-xs text-[#0F9F9A] font-semibold hover:underline">Search Library →</Link>
               </div>
               <div className="space-y-2 text-xs">
-                <div className="p-3.5 rounded-2xl bg-[#ECF9F8] border border-[#B2E7E5] flex items-center justify-between">
+                <div className="p-3.5 rounded-2xl bg-[#ECF9F8] dark:bg-[#132A29] border border-[#B2E7E5] dark:border-[#1E4D4B] flex items-center justify-between">
                   <div>
-                    <span className="font-bold text-[#0D8682]">Supreme Court of India • Kailash Nath Associates v. DDA (2015)</span>
-                    <p className="text-[#0D8682] text-[11px]">Strict proof of damage required under Section 74 before earnest money can be forfeited.</p>
+                    <span className="font-bold text-[#0D8682] dark:text-[#2DD4BF]">Supreme Court of India • Kailash Nath Associates v. DDA (2015)</span>
+                    <p className="text-[#0D8682] dark:text-[#2DD4BF] text-[11px]">Strict proof of damage required under Section 74 before earnest money can be forfeited.</p>
                   </div>
-                  <Link href="/caselaw" className="text-[#0F9F9A] font-bold text-xs">Read Ratio →</Link>
+                  <Link href="/caselaw" className="text-[#0F9F9A] dark:text-[#2DD4BF] font-bold text-xs">Read Ratio →</Link>
                 </div>
               </div>
             </div>

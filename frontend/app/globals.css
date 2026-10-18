@@ -480,10 +480,24 @@ body {
     radial-gradient(at 50% 100%, rgba(15, 159, 154, 0.025) 0px, transparent 50%);
 }
 
+.dark .bg-warm-canvas {
+  background-color: #0D0D0F;
+  background-image: 
+    radial-gradient(at 0% 0%, rgba(124, 58, 237, 0.06) 0px, transparent 50%),
+    radial-gradient(at 100% 0%, rgba(79, 70, 229, 0.06) 0px, transparent 50%),
+    radial-gradient(at 50% 100%, rgba(15, 159, 154, 0.04) 0px, transparent 50%);
+}
+
 .paper-surface {
   background-color: #FBF9F5;
   border: 1px solid #DED8CD;
   box-shadow: 0 8px 30px rgba(23, 23, 23, 0.04);
+}
+
+.dark .paper-surface {
+  background-color: #151518;
+  border-color: #26262B;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.2);
 }
 
 .paper-card {
@@ -494,14 +508,30 @@ body {
   transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
+.dark .paper-card {
+  background-color: #151518;
+  border-color: #26262B;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.2);
+}
+
 .paper-card:hover {
   transform: translateY(-2px);
   box-shadow: 0 14px 40px rgba(23, 23, 23, 0.07);
   border-color: #D5CEBF;
 }
 
+.dark .paper-card:hover {
+  box-shadow: 0 14px 40px rgba(0, 0, 0, 0.3);
+  border-color: #32323A;
+}
+
 .subtle-grid-pattern {
   background-size: 32px 32px;
   background-image: linear-gradient(to right, rgba(222, 216, 205, 0.25) 1px, transparent 1px),
                     linear-gradient(to bottom, rgba(222, 216, 205, 0.25) 1px, transparent 1px);
+}
+
+.dark .subtle-grid-pattern {
+  background-image: linear-gradient(to right, rgba(38, 38, 43, 0.5) 1px, transparent 1px),
+                    linear-gradient(to bottom, rgba(38, 38, 43, 0.5) 1px, transparent 1px);
 }
