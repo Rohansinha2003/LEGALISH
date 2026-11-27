@@ -146,51 +146,51 @@ export default function DocumentComparePage() {
   });
 
   return (
-    <div className="min-h-screen bg-[#FAF7F2] py-8 px-4 sm:px-6 lg:px-8">
+    <div className="min-h-screen bg-surface py-8 px-4 sm:px-6 lg:px-8">
       <div className="max-w-7xl mx-auto space-y-8">
         {/* Header Breadcrumb */}
         <div>
-          <div className="flex items-center gap-2 text-xs text-[#706E6B] mb-2">
+          <div className="flex items-center gap-2 text-xs text-fg-muted mb-2">
             <Link href="/dashboard" className="hover:underline">Dashboard</Link>
             <span>/</span>
-            <span className="text-[#1A2B49] font-medium">Contract Comparison & Redline</span>
+            <span className="text-fg font-medium">Contract Comparison & Redline</span>
           </div>
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
             <div>
-              <h1 className="font-serif text-3xl font-bold text-[#1A2B49] tracking-tight flex items-center gap-2.5">
-                <GitCompare className="w-8 h-8 text-[#8C6D23]" />
+              <h1 className="font-serif text-3xl font-medium text-fg tracking-tight flex items-center gap-2.5">
+                <GitCompare className="w-8 h-8 text-brand" />
                 Contract Redline & Comparison Engine
               </h1>
-              <p className="text-sm text-[#55524E] mt-1 max-w-2xl">
+              <p className="text-sm text-fg-muted mt-1 max-w-2xl">
                 Compare original agreements against proposed amendments, counterparty markups, or renewal notices. Detect hidden clause modifications and unilateral risk shifts.
               </p>
             </div>
             <button
               onClick={handleLoadSample}
               disabled={comparing}
-              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border border-[#D5CCBE] bg-[#F3EDE3] hover:bg-[#EAE2D5] text-[#1A2B49] text-xs font-semibold shadow-xs transition-colors cursor-pointer"
+              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border border-line bg-subtle hover:bg-line text-fg text-xs font-semibold shadow-xs transition-colors cursor-pointer"
             >
-              <Sparkles className="w-4 h-4 text-[#8C6D23]" />
+              <Sparkles className="w-4 h-4 text-brand" />
               Load Sample Comparison
             </button>
           </div>
         </div>
 
         {/* Selection Box */}
-        <div className="bg-[#FAF7F2] rounded-2xl border border-[#E6DFD5] p-6 shadow-xs">
-          <h2 className="text-sm font-semibold uppercase tracking-wider text-[#706E6B] mb-4">
+        <div className="bg-surface rounded-2xl border border-line p-6 shadow-xs">
+          <h2 className="text-sm font-semibold uppercase tracking-wider text-fg-muted mb-4">
             Select Two Document Versions to Compare
           </h2>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             {/* Document A */}
             <div className="space-y-2">
-              <label className="block text-xs font-semibold text-[#1A2B49]">
+              <label className="block text-xs font-semibold text-fg">
                 Original / Version 1 (Baseline)
               </label>
               <select
                 value={doc1Id}
                 onChange={(e) => setDoc1Id(e.target.value)}
-                className="w-full px-3.5 py-2.5 rounded-xl border border-[#DDD5C7] bg-[#FDFBF7] text-sm text-[#1A2B49] focus:outline-hidden focus:ring-2 focus:ring-[#8C6D23]/30"
+                className="w-full px-3.5 py-2.5 rounded-xl border border-line bg-surface text-sm text-fg focus:outline-hidden focus:ring-2 focus:ring-brand/30"
               >
                 <option value="">-- Select Baseline Document --</option>
                 {documents.map((d) => (
@@ -199,20 +199,20 @@ export default function DocumentComparePage() {
                   </option>
                 ))}
               </select>
-              <p className="text-[11px] text-[#706E6B]">
+              <p className="text-[11px] text-fg-muted">
                 The original signed agreement or your drafted baseline.
               </p>
             </div>
 
             {/* Document B */}
             <div className="space-y-2">
-              <label className="block text-xs font-semibold text-[#1A2B49]">
+              <label className="block text-xs font-semibold text-fg">
                 Revised / Version 2 (Counterparty or Amended)
               </label>
               <select
                 value={doc2Id}
                 onChange={(e) => setDoc2Id(e.target.value)}
-                className="w-full px-3.5 py-2.5 rounded-xl border border-[#DDD5C7] bg-[#FDFBF7] text-sm text-[#1A2B49] focus:outline-hidden focus:ring-2 focus:ring-[#8C6D23]/30"
+                className="w-full px-3.5 py-2.5 rounded-xl border border-line bg-surface text-sm text-fg focus:outline-hidden focus:ring-2 focus:ring-brand/30"
               >
                 <option value="">-- Select Revised Document --</option>
                 {documents.map((d) => (
@@ -221,16 +221,16 @@ export default function DocumentComparePage() {
                   </option>
                 ))}
               </select>
-              <p className="text-[11px] text-[#706E6B]">
+              <p className="text-[11px] text-fg-muted">
                 The new draft, renewed contract, or counterparty redline.
               </p>
             </div>
           </div>
 
-          <div className="mt-6 flex items-center justify-end gap-3 pt-4 border-t border-[#EAE2D5]">
+          <div className="mt-6 flex items-center justify-end gap-3 pt-4 border-t border-line">
             <Link
               href="/upload"
-              className="text-xs text-[#8C6D23] hover:underline flex items-center gap-1 mr-auto font-medium"
+              className="text-xs text-brand hover:underline flex items-center gap-1 mr-auto font-medium"
             >
               <PlusCircle className="w-3.5 h-3.5" />
               Upload new document for comparison
@@ -239,16 +239,16 @@ export default function DocumentComparePage() {
             <button
               onClick={handleCompare}
               disabled={comparing || !doc1Id || !doc2Id}
-              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#1A2B49] hover:bg-[#111C30] text-white text-xs font-semibold shadow-xs transition-colors cursor-pointer disabled:opacity-50"
+              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-ink hover:bg-ink-hover text-on-ink text-xs font-semibold shadow-xs transition-colors cursor-pointer disabled:opacity-50"
             >
               {comparing ? (
                 <>
-                  <Loader2 className="w-4 h-4 animate-spin text-[#E6C687]" />
+                  <Loader2 className="w-4 h-4 animate-spin text-brand" />
                   Analyzing Clauses & Redlines...
                 </>
               ) : (
                 <>
-                  <GitCompare className="w-4 h-4 text-[#E6C687]" />
+                  <GitCompare className="w-4 h-4 text-brand" />
                   Compare & Generate Redline
                 </>
               )}
@@ -261,13 +261,13 @@ export default function DocumentComparePage() {
           <div className="space-y-6">
             {/* Risk Warning Alert */}
             {result.risk_warning && (
-              <div className="bg-[#FFF8E6] border border-[#F0D597] rounded-2xl p-5 shadow-xs flex items-start gap-4">
-                <div className="w-9 h-9 rounded-xl bg-[#8C6D23]/15 text-[#8C6D23] flex items-center justify-center shrink-0 mt-0.5">
+              <div className="bg-warning-subtle border border-warning-line rounded-2xl p-5 shadow-xs flex items-start gap-4">
+                <div className="w-9 h-9 rounded-xl bg-brand-subtle text-brand flex items-center justify-center shrink-0 mt-0.5">
                   <ShieldAlert className="w-5 h-5" />
                 </div>
                 <div className="space-y-1">
-                  <h3 className="text-sm font-bold text-[#634907]">Legal Risk Assessment</h3>
-                  <p className="text-xs text-[#70530A] leading-relaxed">
+                  <h3 className="text-sm font-bold text-warning">Legal Risk Assessment</h3>
+                  <p className="text-xs text-warning leading-relaxed">
                     {result.risk_warning}
                   </p>
                 </div>
@@ -276,33 +276,33 @@ export default function DocumentComparePage() {
 
             {/* Metrics Overview */}
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
-              <div className="bg-[#F7F2E8] border border-[#E6DFD5] rounded-xl p-4">
-                <span className="text-xs text-[#706E6B]">Total Modifications</span>
-                <p className="text-2xl font-bold font-serif text-[#1A2B49] mt-1">{result.total_modifications}</p>
+              <div className="bg-canvas border border-line rounded-xl p-4">
+                <span className="text-xs text-fg-muted">Total Modifications</span>
+                <p className="text-2xl font-medium font-serif text-fg mt-1">{result.total_modifications}</p>
               </div>
-              <div className="bg-[#F0FDF4] border border-[#BBF7D0] rounded-xl p-4">
-                <span className="text-xs text-[#166534]">Clauses Added (+)</span>
-                <p className="text-2xl font-bold font-serif text-[#15803D] mt-1">{result.added_clauses}</p>
+              <div className="bg-success-subtle border border-success-line rounded-xl p-4">
+                <span className="text-xs text-success">Clauses Added (+)</span>
+                <p className="text-2xl font-medium font-serif text-success mt-1">{result.added_clauses}</p>
               </div>
-              <div className="bg-[#FEF2F2] border border-[#FECACA] rounded-xl p-4">
-                <span className="text-xs text-[#991B1B]">Clauses Removed (-)</span>
-                <p className="text-2xl font-bold font-serif text-[#B91C1C] mt-1">{result.removed_clauses}</p>
+              <div className="bg-danger-subtle border border-danger-line rounded-xl p-4">
+                <span className="text-xs text-danger">Clauses Removed (-)</span>
+                <p className="text-2xl font-medium font-serif text-danger mt-1">{result.removed_clauses}</p>
               </div>
-              <div className="bg-[#FFFBEB] border border-[#FDE68A] rounded-xl p-4">
-                <span className="text-xs text-[#92400E]">Clauses Modified (~)</span>
-                <p className="text-2xl font-bold font-serif text-[#B45309] mt-1">{result.modified_clauses}</p>
+              <div className="bg-warning-subtle border border-warning-line rounded-xl p-4">
+                <span className="text-xs text-warning">Clauses Modified (~)</span>
+                <p className="text-2xl font-medium font-serif text-warning mt-1">{result.modified_clauses}</p>
               </div>
             </div>
 
             {/* Document Comparison Details & Filters */}
-            <div className="bg-[#FAF7F2] rounded-2xl border border-[#E6DFD5] p-6 shadow-xs space-y-6">
-              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-[#EAE2D5]">
+            <div className="bg-surface rounded-2xl border border-line p-6 shadow-xs space-y-6">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-line">
                 <div>
-                  <h3 className="font-serif text-lg font-bold text-[#1A2B49]">
+                  <h3 className="font-serif text-lg font-medium text-fg">
                     Clause-by-Clause Redline Breakdown
                   </h3>
-                  <p className="text-xs text-[#706E6B]">
-                    Comparing <span className="font-semibold text-[#1A2B49]">{result.doc_1_title}</span> vs <span className="font-semibold text-[#1A2B49]">{result.doc_2_title}</span>
+                  <p className="text-xs text-fg-muted">
+                    Comparing <span className="font-semibold text-fg">{result.doc_1_title}</span> vs <span className="font-semibold text-fg">{result.doc_2_title}</span>
                   </p>
                 </div>
 
@@ -320,8 +320,8 @@ export default function DocumentComparePage() {
                       onClick={() => setFilterType(f.id)}
                       className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-colors cursor-pointer ${
                         filterType === f.id
-                          ? "bg-[#1A2B49] text-white"
-                          : "bg-[#F3EDE3] text-[#55524E] hover:bg-[#EAE2D5]"
+                          ? "bg-ink text-on-ink"
+                          : "bg-subtle text-fg-muted hover:bg-line"
                       }`}
                     >
                       {f.label}
@@ -336,28 +336,28 @@ export default function DocumentComparePage() {
                   filteredDiffs.map((diff, idx) => (
                     <div
                       key={idx}
-                      className="border border-[#E6DFD5] rounded-xl bg-[#FDFBF7] p-5 space-y-4 shadow-2xs"
+                      className="border border-line rounded-xl bg-surface p-5 space-y-4 shadow-2xs"
                     >
                       {/* Diff Header */}
                       <div className="flex flex-wrap items-center justify-between gap-2">
                         <div className="flex items-center gap-2">
                           {diff.diff_type === "added" && (
-                            <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-[#DCFCE7] text-[#15803D]">
+                            <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-success-subtle text-success">
                               <PlusCircle className="w-3 h-3" /> Added Clause
                             </span>
                           )}
                           {diff.diff_type === "removed" && (
-                            <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-[#FEE2E2] text-[#B91C1C]">
+                            <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-danger-subtle text-danger">
                               <MinusCircle className="w-3 h-3" /> Removed Clause
                             </span>
                           )}
                           {diff.diff_type === "modified" && (
-                            <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-[#FEF3C7] text-[#B45309]">
+                            <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-warning-subtle text-warning">
                               <Edit3 className="w-3 h-3" /> Modified Text
                             </span>
                           )}
 
-                          <span className="font-semibold text-sm text-[#1A2B49]">
+                          <span className="font-semibold text-sm text-fg">
                             {diff.section_title}
                           </span>
                         </div>
@@ -367,10 +367,10 @@ export default function DocumentComparePage() {
                           <span
                             className={`text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-md ${
                               diff.risk_level === "high"
-                                ? "bg-red-100 text-red-700 border border-red-200"
+                                ? "bg-danger-subtle text-danger border border-danger-line"
                                 : diff.risk_level === "medium"
-                                ? "bg-amber-100 text-amber-700 border border-amber-200"
-                                : "bg-emerald-100 text-emerald-700 border border-emerald-200"
+                                ? "bg-warning-subtle text-warning border border-warning-line"
+                                : "bg-success-subtle text-success border border-success-line"
                             }`}
                           >
                             {diff.risk_level} Risk
@@ -379,10 +379,10 @@ export default function DocumentComparePage() {
                       </div>
 
                       {/* Plain-Language Citizen Explanation */}
-                      <div className="bg-[#F7F2E8] border border-[#EAE2D5] rounded-lg p-3 text-xs text-[#55524E] flex items-start gap-2.5">
-                        <Info className="w-4 h-4 text-[#8C6D23] shrink-0 mt-0.5" />
+                      <div className="bg-canvas border border-line rounded-lg p-3 text-xs text-fg-muted flex items-start gap-2.5">
+                        <Info className="w-4 h-4 text-brand shrink-0 mt-0.5" />
                         <div>
-                          <strong className="text-[#1A2B49] block font-medium">Why this matters:</strong>
+                          <strong className="text-fg block font-medium">Why this matters:</strong>
                           <p className="mt-0.5 leading-relaxed">{diff.explanation}</p>
                         </div>
                       </div>
@@ -390,29 +390,29 @@ export default function DocumentComparePage() {
                       {/* Side-by-side or Stacked Text View */}
                       <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs font-mono">
                         {/* Prior Text */}
-                        <div className="p-3 rounded-lg bg-[#FAF7F2] border border-[#E6DFD5] space-y-1">
-                          <span className="text-[10px] uppercase font-bold text-[#706E6B] tracking-wider block font-sans">
+                        <div className="p-3 rounded-lg bg-surface border border-line space-y-1">
+                          <span className="text-[10px] uppercase font-bold text-fg-muted tracking-wider block font-sans">
                             Prior Draft (V1)
                           </span>
-                          <p className="text-[#706E6B] leading-relaxed whitespace-pre-wrap">
-                            {diff.text_v1 ? diff.text_v1 : <em className="text-[#A8A29E] font-sans">Clause not present in original draft</em>}
+                          <p className="text-fg-muted leading-relaxed whitespace-pre-wrap">
+                            {diff.text_v1 ? diff.text_v1 : <em className="text-fg-subtle font-sans">Clause not present in original draft</em>}
                           </p>
                         </div>
 
                         {/* Amended Text */}
-                        <div className="p-3 rounded-lg bg-[#F8FAFC] border border-[#CBD5E1] space-y-1">
-                          <span className="text-[10px] uppercase font-bold text-[#1E293B] tracking-wider block font-sans">
+                        <div className="p-3 rounded-lg bg-surface border border-line space-y-1">
+                          <span className="text-[10px] uppercase font-bold text-fg tracking-wider block font-sans">
                             Amended Draft (V2)
                           </span>
-                          <p className="text-[#0F172A] leading-relaxed whitespace-pre-wrap font-medium">
-                            {diff.text_v2 ? diff.text_v2 : <em className="text-[#A8A29E] font-sans">Clause deleted from revised draft</em>}
+                          <p className="text-fg leading-relaxed whitespace-pre-wrap font-medium">
+                            {diff.text_v2 ? diff.text_v2 : <em className="text-fg-subtle font-sans">Clause deleted from revised draft</em>}
                           </p>
                         </div>
                       </div>
                     </div>
                   ))
                 ) : (
-                  <div className="text-center py-8 text-xs text-[#706E6B]">
+                  <div className="text-center py-8 text-xs text-fg-muted">
                     No changes found matching the selected filter.
                   </div>
                 )}
@@ -420,18 +420,18 @@ export default function DocumentComparePage() {
             </div>
 
             {/* Next Steps Recommendation */}
-            <div className="bg-[#1A2B49] rounded-2xl p-6 text-white flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div className="bg-ink rounded-2xl p-6 text-on-ink flex flex-col sm:flex-row items-center justify-between gap-4">
               <div className="space-y-1">
-                <h4 className="font-serif text-base font-bold text-[#FAF7F2]">
+                <h4 className="font-serif text-base font-medium text-on-ink">
                   Unsure if you should sign the amended agreement?
                 </h4>
-                <p className="text-xs text-[#D5CCBE]">
+                <p className="text-xs text-on-ink">
                   Get a verified Bar Council advocate to review high-risk clause shifts before signing.
                 </p>
               </div>
               <Link
                 href="/lawyers"
-                className="shrink-0 inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#E6C687] hover:bg-[#D9B56F] text-[#1A2B49] text-xs font-bold transition-colors shadow-xs"
+                className="shrink-0 inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-brand hover:bg-brand-hover text-fg text-xs font-bold transition-colors shadow-xs"
               >
                 <Scale className="w-4 h-4" />
                 Consult an Advocate

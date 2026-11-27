@@ -156,7 +156,10 @@ function ChatContent() {
   }, [initialDocId]);
 
   useEffect(() => {
-    messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
+    // Scroll only the message pane (never the window), and only once there's a conversation.
+    const scroller = messagesEndRef.current?.parentElement;
+    if (!scroller || (messages.length === 0 && !thinkingStage)) return;
+    scroller.scrollTo({ top: scroller.scrollHeight, behavior: "smooth" });
   }, [messages, thinkingStage]);
 
   const handleModeChange = (newMode: "simple" | "standard" | "legal") => {
@@ -241,38 +244,27 @@ function ChatContent() {
   const selectedDoc = documents.find((d) => d.id === selectedDocId);
 
   return (
-    <div className="flex flex-col h-[calc(100vh-4rem)] bg-[var(--bg)] text-[var(--text-primary)]">
-      {/* ─── SECTION 8 & 9: TOP AI COPILOT BAR ─── */}
-      <div className="border-b border-[var(--border)] bg-[var(--surface)] px-4 sm:px-6 py-2.5 flex items-center justify-between gap-3 shrink-0">
-        <div className="flex items-center gap-3">
-          <div className="w-8 h-8 rounded-xl bg-gradient-to-br from-purple-600 via-indigo-600 to-pink-600 text-white flex items-center justify-center font-bold text-xs shadow-md">
-            ✨
-          </div>
+    <div className="flex flex-col h-[calc(100dvh-3.5rem)] bg-canvas text-fg">
+      <div className="border-b border-line bg-canvas px-4 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-x-3 gap-y-2 shrink-0">
+        <div className="flex min-w-0 items-center gap-3">
           <div>
-            <div className="flex items-center gap-2">
-              <h2 className="font-serif text-sm font-bold text-[var(--text-primary)] leading-tight">
-                Legal Copilot
-              </h2>
-              <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-purple-100 dark:bg-purple-950 text-purple-700 dark:text-purple-300">
-                Understand • Research • Prepare
-              </span>
-            </div>
-            <p className="text-[11px] text-[var(--text-muted)]">
+            <h1 className="text-sm font-medium text-fg leading-tight">Ask LegalSaathi</h1>
+            <p className="text-xs text-fg-subtle">
               {selectedDoc ? `Grounded in: ${selectedDoc.name}` : "General Indian Legal Knowledge & Bare Acts"}
             </p>
           </div>
         </div>
 
         {/* Section 23: Response Mode Switcher */}
-        <div className="flex items-center gap-1 p-1 rounded-xl bg-[var(--surface-secondary)] border border-[var(--border)] text-xs font-semibold">
+        <div className="flex items-center gap-1 p-1 rounded-xl bg-subtle border border-line text-xs font-semibold">
           {(["simple", "standard", "legal"] as const).map((m) => (
             <button
               key={m}
               onClick={() => handleModeChange(m)}
               className={`px-3 py-1 rounded-lg capitalize transition-all cursor-pointer ${
                 mode === m
-                  ? "bg-[var(--surface)] text-purple-600 dark:text-purple-400 font-bold shadow-2xs border border-[var(--border)]"
-                  : "text-[var(--text-muted)] hover:text-[var(--text-primary)]"
+                  ? "bg-surface text-brand font-bold shadow-2xs border border-line"
+                  : "text-fg-subtle hover:text-fg"
               }`}
             >
               {m === "legal" ? "Legal Detail" : m}
@@ -284,23 +276,23 @@ function ChatContent() {
       <div className="flex flex-1 overflow-hidden max-w-6xl mx-auto w-full px-3 sm:px-6 py-4 gap-6">
         {/* ─── SIDEBAR: SELECT DOCUMENT & TRUST BADGES ─── */}
         <div className="w-64 shrink-0 hidden lg:flex flex-col gap-4">
-          <div className="bg-[var(--surface)] rounded-2xl p-4 border border-[var(--border)] shadow-xs">
-            <div className="flex items-center justify-between pb-2 mb-3 border-b border-[var(--border)]">
-              <span className="text-xs font-bold uppercase tracking-wider text-sky-600 dark:text-sky-400 flex items-center gap-1.5">
+          <div className="bg-surface rounded-2xl p-4 border border-line shadow-xs">
+            <div className="flex items-center justify-between pb-2 mb-3 border-b border-line">
+              <span className="text-xs font-bold uppercase tracking-wider text-brand flex items-center gap-1.5">
                 <FileText className="w-3.5 h-3.5" /> Active Document
               </span>
-              <Link href="/upload" className="text-[11px] text-indigo-600 dark:text-indigo-400 hover:underline font-semibold">
+              <Link href="/upload" className="text-[11px] text-brand hover:underline font-semibold">
                 + Upload
               </Link>
             </div>
 
             {documents.length === 0 ? (
               <div className="text-center py-5 space-y-2">
-                <FileText className="w-8 h-8 text-[var(--text-muted)] mx-auto opacity-50" />
-                <p className="text-xs text-[var(--text-muted)]">No analyzed documents yet</p>
+                <FileText className="w-8 h-8 text-fg-subtle mx-auto opacity-50" />
+                <p className="text-xs text-fg-subtle">No analyzed documents yet</p>
                 <Link
                   href="/upload"
-                  className="inline-block text-xs font-semibold text-indigo-600 dark:text-indigo-400 hover:underline mt-1"
+                  className="inline-block text-xs font-semibold text-brand hover:underline mt-1"
                 >
                   Upload your agreement →
                 </Link>
@@ -317,12 +309,12 @@ function ChatContent() {
                     }}
                     className={`w-full text-left p-2.5 rounded-xl text-xs transition-all cursor-pointer ${
                       selectedDocId === doc.id
-                        ? "bg-sky-50 dark:bg-sky-950/50 border border-sky-500/40 text-sky-700 dark:text-sky-300 font-bold shadow-2xs"
-                        : "text-[var(--text-secondary)] hover:bg-[var(--surface-secondary)] border border-transparent"
+                        ? "bg-brand-subtle border border-brand-line text-brand font-bold shadow-2xs"
+                        : "text-fg-muted hover:bg-subtle border border-transparent"
                     }`}
                   >
                     <p className="truncate font-semibold">{doc.name}</p>
-                    <p className="text-[10px] text-[var(--text-muted)] uppercase">{doc.file_type}</p>
+                    <p className="text-[10px] text-fg-subtle uppercase">{doc.file_type}</p>
                   </button>
                 ))}
               </div>
@@ -330,57 +322,44 @@ function ChatContent() {
           </div>
 
           {/* Semantic Color Guide Legend (Section 10) */}
-          <div className="p-3.5 rounded-2xl border border-[var(--border)] bg-[var(--surface)] space-y-2 text-xs shadow-xs">
-            <span className="text-[10px] font-bold uppercase tracking-wider text-[var(--text-muted)] block">
-              Semantic AI Signals
-            </span>
-            <div className="space-y-1.5 text-[11px]">
-              <div className="flex items-center gap-2 text-purple-700 dark:text-purple-300">
-                <span className="w-2 h-2 rounded-full bg-purple-500" />
-                <span>Purple: AI-generated insight</span>
-              </div>
-              <div className="flex items-center gap-2 text-blue-700 dark:text-blue-300">
-                <span className="w-2 h-2 rounded-full bg-blue-500" />
-                <span>Blue: Plain meaning explanation</span>
-              </div>
-              <div className="flex items-center gap-2 text-cyan-700 dark:text-cyan-300">
-                <span className="w-2 h-2 rounded-full bg-cyan-500" />
-                <span>Cyan: Official Bare Act source</span>
-              </div>
-              <div className="flex items-center gap-2 text-amber-700 dark:text-amber-300">
-                <span className="w-2 h-2 rounded-full bg-amber-500" />
-                <span>Amber: Clause to review</span>
-              </div>
-              <div className="flex items-center gap-2 text-emerald-700 dark:text-emerald-300">
-                <span className="w-2 h-2 rounded-full bg-emerald-500" />
-                <span>Green: Practical next steps</span>
-              </div>
-            </div>
+          <div className="p-4 rounded-2xl border border-line bg-surface space-y-2.5 text-xs">
+            <span className="text-xs font-medium text-fg block">Reading answers</span>
+            <ul className="space-y-2 text-fg-muted">
+              <li className="flex items-center gap-2">
+                <span className="w-1.5 h-1.5 rounded-full bg-brand" /> Explanation & sources
+              </li>
+              <li className="flex items-center gap-2">
+                <span className="w-1.5 h-1.5 rounded-full bg-warning" /> Needs your review
+              </li>
+              <li className="flex items-center gap-2">
+                <span className="w-1.5 h-1.5 rounded-full bg-success" /> Practical next steps
+              </li>
+            </ul>
           </div>
         </div>
 
         {/* ─── MAIN CHAT PANE ─── */}
-        <div className="flex-1 flex flex-col bg-[var(--surface)] rounded-2xl border border-[var(--border)] shadow-xs overflow-hidden">
+        <div className="flex-1 flex flex-col bg-surface rounded-2xl border border-line shadow-xs overflow-hidden">
           {/* Scrollable Messages Area */}
           <div className="flex-1 overflow-y-auto p-4 sm:p-6 space-y-6">
             {messages.length === 0 && (
               <div className="flex flex-col items-center justify-center min-h-[380px] max-w-lg mx-auto text-center space-y-5">
-                <div className="w-14 h-14 rounded-2xl bg-gradient-to-br from-purple-600 via-pink-600 to-indigo-600 text-white flex items-center justify-center shadow-lg shadow-purple-500/25">
+                <div className="w-14 h-14 rounded-2xl bg-ink text-on-ink flex items-center justify-center shadow-lg ">
                   <Sparkles className="w-7 h-7" />
                 </div>
 
                 <div>
-                  <h1 className="font-serif text-2xl font-bold text-[var(--text-primary)]">
+                  <h1 className="font-serif text-2xl font-medium text-fg">
                     What legal problem can I help you understand?
                   </h1>
-                  <p className="text-xs text-[var(--text-secondary)] mt-1.5 leading-relaxed">
+                  <p className="text-xs text-fg-muted mt-1.5 leading-relaxed">
                     Ask questions in plain language. We will explain your rights, obligations, relevant Indian statutes, and practical next steps.
                   </p>
                 </div>
 
                 {/* Suggestions */}
                 <div className="w-full space-y-2 pt-2 text-left">
-                  <span className="text-[11px] font-bold text-[var(--text-muted)] block text-center uppercase tracking-wider">
+                  <span className="text-[11px] font-bold text-fg-subtle block text-center uppercase tracking-wider">
                     Common Inquiries
                   </span>
                   <div className="grid grid-cols-1 gap-2">
@@ -388,10 +367,10 @@ function ChatContent() {
                       <button
                         key={suggestion}
                         onClick={() => sendMessage(suggestion)}
-                        className="p-3 rounded-xl border border-[var(--border)] bg-[var(--surface-secondary)] hover:border-purple-500/50 hover:bg-purple-500/5 text-xs text-[var(--text-primary)] transition-all flex items-center justify-between text-left group cursor-pointer"
+                        className="p-3 rounded-xl border border-line bg-subtle hover:border-brand-line hover:bg-brand-subtle text-xs text-fg transition-all flex items-center justify-between text-left group cursor-pointer"
                       >
                         <span>&quot;{suggestion}&quot;</span>
-                        <ArrowRight className="w-3.5 h-3.5 text-[var(--text-muted)] group-hover:text-purple-600 group-hover:translate-x-1 transition-all" />
+                        <ArrowRight className="w-3.5 h-3.5 text-fg-subtle group-hover:text-brand group-hover:translate-x-1 transition-all" />
                       </button>
                     ))}
                   </div>
@@ -406,16 +385,16 @@ function ChatContent() {
                 className={`flex gap-3.5 ${msg.role === "user" ? "justify-end" : "justify-start"}`}
               >
                 {msg.role === "assistant" && (
-                  <div className="w-8 h-8 rounded-xl bg-gradient-to-br from-purple-600 to-indigo-600 text-white flex items-center justify-center shrink-0 mt-0.5 shadow-md">
-                    ✨
+                  <div className="w-7 h-7 rounded-md bg-ink text-on-ink flex items-center justify-center shrink-0 mt-0.5 font-serif text-sm">
+                    §
                   </div>
                 )}
 
                 <div
                   className={`max-w-2xl rounded-2xl text-xs ${
                     msg.role === "user"
-                      ? "bg-[#171717] dark:bg-[#F5F5F5] text-[#FBF9F5] dark:text-[#171717] p-4 shadow-sm"
-                      : "bg-[#FBF9F5] dark:bg-[#18181D] border border-[#DED8CD] dark:border-[#26262B] p-5 sm:p-6 text-[#171717] dark:text-[#F5F5F5] w-full space-y-4 shadow-xs"
+                      ? "bg-ink text-on-ink p-4 shadow-sm"
+                      : "bg-surface border border-line p-5 sm:p-6 text-fg w-full space-y-4 shadow-xs"
                   }`}
                 >
                   {msg.role === "user" ? (
@@ -424,58 +403,58 @@ function ChatContent() {
                     /* ─── PROMPT #11: STRUCTURED AI ANSWER EXPERIENCE ─── */
                     <div className="space-y-4">
                       {/* Header Badge */}
-                      <div className="flex items-center justify-between pb-3 border-b border-[#DED8CD] dark:border-[#26262B]">
+                      <div className="flex items-center justify-between pb-3 border-b border-line ">
                         <div className="flex items-center gap-2">
-                          <span className="font-serif text-xs font-bold text-[#7C3AED] dark:text-[#A78BFA]">
-                            ✦ Legal AI
+                          <span className="font-serif text-xs font-medium text-brand ">
+                            LegalSaathi
                           </span>
-                          <span className="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-[#EBF7F2] text-[#0F5C3E] border border-[#BCE5D5]">
+                          <span className="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-success-subtle text-success border border-success-line">
                             ✓ Official Source Grounded
                           </span>
                         </div>
-                        <span className="text-[10px] font-mono text-[#8C8880]">
+                        <span className="text-[10px] font-mono text-fg-subtle">
                           Mode: {msg.mode || "standard"}
                         </span>
                       </div>
 
                       {/* 1. Short answer */}
                       <div className="space-y-1">
-                        <span className="text-[10px] font-bold uppercase tracking-wider text-[#7C3AED] dark:text-[#A78BFA] block">
+                        <span className="text-[10px] font-bold uppercase tracking-wider text-brand block">
                           Short Answer
                         </span>
-                        <p className="text-sm font-semibold text-[#171717] dark:text-[#F5F5F5] leading-relaxed">
+                        <p className="text-sm font-semibold text-fg leading-relaxed">
                           {msg.structured?.simpleAnswer || msg.content}
                         </p>
                       </div>
 
                       {/* Divider */}
-                      <hr className="border-t border-[#DED8CD]/70 dark:border-[#26262B]" />
+                      <hr className="border-t border-line " />
 
                       {/* 2. What this means */}
                       {msg.structured?.whatThisMeans && (
                         <div className="space-y-1">
-                          <span className="text-[10px] font-bold uppercase tracking-wider text-[#6B6862] dark:text-[#A1A1A8] block">
+                          <span className="text-[10px] font-bold uppercase tracking-wider text-fg-muted block">
                             What this means
                           </span>
-                          <p className="text-xs text-[#171717] dark:text-[#E5E2DC] leading-relaxed">
+                          <p className="text-xs text-fg leading-relaxed">
                             {msg.structured.whatThisMeans}
                           </p>
                         </div>
                       )}
 
                       {/* Divider */}
-                      <hr className="border-t border-[#DED8CD]/70 dark:border-[#26262B]" />
+                      <hr className="border-t border-line " />
 
                       {/* 3. What you should know */}
                       {msg.structured?.thingsToReview && msg.structured.thingsToReview.length > 0 && (
                         <div className="space-y-2">
-                          <span className="text-[10px] font-bold uppercase tracking-wider text-[#C98A16] block">
+                          <span className="text-[10px] font-bold uppercase tracking-wider text-warning block">
                             What you should know
                           </span>
-                          <div className="space-y-1.5 text-xs text-[#171717] dark:text-[#E5E2DC] leading-relaxed">
+                          <div className="space-y-1.5 text-xs text-fg leading-relaxed">
                             {msg.structured.thingsToReview.map((item, kIdx) => (
                               <p key={kIdx} className="flex items-start gap-1.5">
-                                <span className="text-[#C98A16]">•</span>
+                                <span className="text-warning">•</span>
                                 <span>{item}</span>
                               </p>
                             ))}
@@ -484,18 +463,18 @@ function ChatContent() {
                       )}
 
                       {/* Divider */}
-                      <hr className="border-t border-[#DED8CD]/70 dark:border-[#26262B]" />
+                      <hr className="border-t border-line " />
 
                       {/* 4. What you can do next */}
                       {msg.structured?.nextSteps && msg.structured.nextSteps.length > 0 && (
                         <div className="space-y-2">
-                          <span className="text-[10px] font-bold uppercase tracking-wider text-[#16845B] block">
+                          <span className="text-[10px] font-bold uppercase tracking-wider text-success block">
                             What you can do next
                           </span>
-                          <ol className="space-y-1.5 list-decimal list-inside text-xs text-[#171717] dark:text-[#E5E2DC]">
+                          <ol className="space-y-1.5 list-decimal list-inside text-xs text-fg ">
                             {msg.structured.nextSteps.map((step, sIdx) => (
                               <li key={sIdx} className="leading-relaxed">
-                                <span className="text-[#171717] dark:text-[#E5E2DC]">{step}</span>
+                                <span className="text-fg ">{step}</span>
                               </li>
                             ))}
                           </ol>
@@ -503,14 +482,14 @@ function ChatContent() {
                       )}
 
                       {/* Divider */}
-                      <hr className="border-t border-[#DED8CD]/70 dark:border-[#26262B]" />
+                      <hr className="border-t border-line " />
 
                       {/* 5. Sources (Prompt #12: Trust + Source Design) */}
                       {msg.structured?.sources && msg.structured.sources.length > 0 && (
                         <div className="space-y-2 pt-1">
                           <div className="flex items-center justify-between">
-                            <span className="text-[11px] font-bold text-[#0F9F9A] flex items-center gap-1.5">
-                              <BookOpen className="w-3.5 h-3.5 text-[#0F9F9A]" /> Sources & Authority
+                            <span className="text-[11px] font-bold text-brand flex items-center gap-1.5">
+                              <BookOpen className="w-3.5 h-3.5 text-brand" /> Sources & Authority
                             </span>
                             <button
                               onClick={() =>
@@ -519,7 +498,7 @@ function ChatContent() {
                                   [i]: !prev[i],
                                 }))
                               }
-                              className="text-[10px] text-[#0F9F9A] hover:underline flex items-center gap-1 font-semibold cursor-pointer"
+                              className="text-[10px] text-brand hover:underline flex items-center gap-1 font-semibold cursor-pointer"
                             >
                               {expandedSources[i] ? "Collapse Sources" : "View Sources"}
                               {expandedSources[i] ? <ChevronUp className="w-3 h-3" /> : <ChevronDown className="w-3 h-3" />}
@@ -531,16 +510,16 @@ function ChatContent() {
                               {msg.structured.sources.map((src, srcIdx) => (
                                 <div
                                   key={srcIdx}
-                                  className="p-3 rounded-2xl border border-[#DED8CD] dark:border-[#26262B] bg-[#F4F0E8] dark:bg-[#1D1D22] space-y-1 border-l-4 border-l-[#0F9F9A]"
+                                  className="p-3 rounded-2xl border border-line bg-subtle space-y-1 border-l-4 border-l-brand"
                                 >
                                   <div className="flex items-center justify-between">
-                                    <span className="text-[10px] font-bold uppercase tracking-wider text-[#0F9F9A]">
+                                    <span className="text-[10px] font-bold uppercase tracking-wider text-brand">
                                       {src.section || "Statute"}
                                     </span>
-                                    <span className="text-[10px] text-[#8C8880]">{src.date}</span>
+                                    <span className="text-[10px] text-fg-subtle">{src.date}</span>
                                   </div>
-                                  <h4 className="text-xs font-bold text-[#171717] dark:text-[#F5F5F5]">{src.title}</h4>
-                                  <p className="text-[11px] text-[#6B6862] dark:text-[#A1A1A8] italic leading-relaxed">
+                                  <h4 className="text-xs font-bold text-fg ">{src.title}</h4>
+                                  <p className="text-[11px] text-fg-muted italic leading-relaxed">
                                     &ldquo;{src.excerpt}&rdquo;
                                   </p>
                                 </div>
@@ -557,13 +536,13 @@ function ChatContent() {
 
             {/* High-Level Thinking / Streaming UI */}
             {loading && (
-              <div className="flex items-center gap-3 p-4 rounded-2xl bg-purple-500/5 border border-purple-500/20 max-w-md animate-in fade-in">
-                <div className="w-7 h-7 rounded-lg bg-gradient-to-br from-purple-600 to-indigo-600 text-white flex items-center justify-center shrink-0 animate-spin">
-                  ✨
+              <div className="flex items-center gap-3 p-4 rounded-2xl bg-brand-subtle border border-brand-line max-w-md animate-in fade-in">
+                <div className="w-7 h-7 rounded-md bg-ink text-on-ink flex items-center justify-center shrink-0 font-serif text-sm animate-pulse">
+                  §
                 </div>
                 <div className="text-xs">
-                  <span className="font-semibold text-purple-700 dark:text-purple-300 block">✦ Legal Copilot</span>
-                  <span className="text-[11px] text-[var(--text-muted)] animate-pulse">
+                  <span className="font-semibold text-brand block">LegalSaathi</span>
+                  <span className="text-[11px] text-fg-subtle animate-pulse">
                     {thinkingStage || "Generating explanation..."}
                   </span>
                 </div>
@@ -574,7 +553,7 @@ function ChatContent() {
           </div>
 
           {/* ─── BOTTOM CHAT INPUT BAR ─── */}
-          <div className="p-3 sm:p-4 border-t border-[var(--border)] bg-[var(--surface)]">
+          <div className="p-3 sm:p-4 border-t border-line bg-surface">
             <form
               onSubmit={(e) => {
                 e.preventDefault();
@@ -588,22 +567,22 @@ function ChatContent() {
                 onChange={(e) => setInput(e.target.value)}
                 placeholder="Ask about notice periods, deductions, clauses, or court remedies..."
                 disabled={loading}
-                className="flex-1 px-4 py-2.5 rounded-xl text-xs sm:text-sm border border-[var(--border)] bg-[var(--surface-secondary)] text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:outline-hidden focus:ring-2 focus:ring-purple-500"
+                className="flex-1 px-4 py-2.5 rounded-xl text-xs sm:text-sm border border-line bg-subtle text-fg placeholder:text-fg-subtle focus:outline-hidden focus:ring-2 focus:ring-brand"
               />
 
               <button
                 type="submit"
                 disabled={!input.trim() || loading}
-                className="px-4 py-2.5 rounded-xl bg-gradient-to-r from-purple-600 via-indigo-600 to-pink-600 text-white text-xs font-semibold hover:shadow-md disabled:opacity-40 transition-all flex items-center gap-1.5 cursor-pointer shadow-xs shrink-0"
+                className="px-4 py-2.5 rounded-xl bg-ink text-on-ink text-xs font-semibold disabled:opacity-40 transition-all flex items-center gap-1.5 cursor-pointer shadow-xs shrink-0"
               >
                 <span>Send</span>
                 <Send className="w-3.5 h-3.5" />
               </button>
             </form>
 
-            <div className="mt-2 flex items-center justify-between text-[11px] text-[var(--text-muted)] px-1">
+            <div className="mt-2 flex items-center justify-between text-[11px] text-fg-subtle px-1">
               <span>Shift + Enter for new line • Grounded in Bare Acts & High Courts</span>
-              <Link href="/privacy" className="hover:underline text-purple-600 dark:text-purple-400 font-medium">
+              <Link href="/privacy" className="hover:underline text-brand font-medium">
                 DPDP Protected
               </Link>
             </div>
@@ -618,7 +597,7 @@ export default function ChatPage() {
   return (
     <Suspense
       fallback={
-        <div className="p-8 text-center text-xs text-[var(--text-muted)]">
+        <div className="p-8 text-center text-xs text-fg-subtle">
           Loading legal conversation workspace...
         </div>
       }

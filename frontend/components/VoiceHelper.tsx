@@ -58,12 +58,12 @@ export function VoiceInputButton({ onTranscript, lang = "hi-IN" }: VoiceInputBut
       onClick={toggleListen}
       className={`p-2 rounded-xl transition-all flex items-center gap-1.5 text-xs font-medium cursor-pointer ${
         listening
-          ? "bg-red-500 text-white animate-pulse"
-          : "bg-[#EFE8DD] text-[#55524E] hover:text-[#1A2B49] hover:bg-[#E5DDCF]"
+          ? "bg-danger text-on-ink animate-pulse"
+          : "bg-subtle text-fg-muted hover:text-fg hover:bg-line"
       }`}
       title={listening ? "Listening... click to stop" : "Speak your issue (Hindi/English voice input)"}
     >
-      {listening ? <MicOff className="w-4 h-4" /> : <Mic className="w-4 h-4 text-[#8C7A63]" />}
+      {listening ? <MicOff className="w-4 h-4" /> : <Mic className="w-4 h-4 text-fg-muted" />}
       <span className="hidden sm:inline">{listening ? "Listening..." : "Voice Input"}</span>
     </button>
   );
@@ -99,10 +99,10 @@ export function ReadAloudButton({ text }: ReadAloudButtonProps) {
     <button
       type="button"
       onClick={toggleSpeak}
-      className="p-1.5 rounded-lg text-xs font-medium bg-[#EFE8DD] text-[#55524E] hover:text-[#1A2B49] hover:bg-[#E5DDCF] flex items-center gap-1 transition-colors cursor-pointer"
+      className="p-1.5 rounded-lg text-xs font-medium bg-subtle text-fg-muted hover:text-fg hover:bg-line flex items-center gap-1 transition-colors cursor-pointer"
       title={speaking ? "Stop reading aloud" : "Read summary aloud"}
     >
-      {speaking ? <VolumeX className="w-3.5 h-3.5 text-red-500" /> : <Volume2 className="w-3.5 h-3.5 text-[#8C7A63]" />}
+      {speaking ? <VolumeX className="w-3.5 h-3.5 text-danger" /> : <Volume2 className="w-3.5 h-3.5 text-fg-muted" />}
       <span>{speaking ? "Stop" : "Read Aloud"}</span>
     </button>
   );

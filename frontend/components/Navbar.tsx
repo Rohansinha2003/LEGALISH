@@ -2,264 +2,311 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import {
-  Briefcase,
-  FileText,
-  Search,
-  Bell,
-  Mic,
-  Sun,
-  Moon,
-  Sparkles,
-  ArrowRight,
-} from "lucide-react";
-import { useState, useEffect } from "react";
+import { Search, Bell, Mic, Sun, Moon, ChevronDown, LogOut, Settings } from "lucide-react";
+import { useState, useEffect, useRef } from "react";
 import { VoiceFirstModal } from "./VoiceFirstModal";
 import { ProfileModal } from "./ProfileModal";
 import { privacyV3Api, NotificationItem } from "@/lib/api";
+import { Logo } from "./Logo";
+import { useAuth } from "./AuthProvider";
+
+const PRIMARY_LINKS = [
+  { href: "/cases", label: "Cases" },
+  { href: "/upload", label: "Documents" },
+  { href: "/chat", label: "Ask" },
+  { href: "/caselaw", label: "Research" },
+  { href: "/create", label: "Drafts" },
+];
+
+const MORE_LINKS = [
+  { href: "/translate", label: "Translate", desc: "Legal text in 11 Indian languages" },
+  { href: "/procedures", label: "Procedures", desc: "Step-by-step legal processes" },
+  { href: "/compare", label: "Compare", desc: "Spot differences between versions" },
+  { href: "/legal-aid", label: "Free legal aid", desc: "DLSA / NALSA eligibility" },
+  { href: "/lawyers", label: "Find an advocate", desc: "Bar Council verified" },
+  { href: "/easy-help", label: "Easy help", desc: "Simple, guided mode" },
+];
+
+function initials(name?: string, email?: string | null) {
+  const source = (name || email || "?").trim();
+  const parts = source.split(/[\s@._-]+/).filter(Boolean);
+  return ((parts[0]?.[0] ?? "?") + (name && parts[1] ? parts[1][0] : "")).toUpperCase();
+}
+
+function useClickOutside<T extends HTMLElement>(open: boolean, onClose: () => void) {
+  const ref = useRef<T>(null);
+  useEffect(() => {
+    if (!open) return;
+    const handler = (e: MouseEvent) => {
+      if (ref.current && !ref.current.contains(e.target as Node)) onClose();
+    };
+    const esc = (e: KeyboardEvent) => e.key === "Escape" && onClose();
+    document.addEventListener("mousedown", handler);
+    document.addEventListener("keydown", esc);
+    return () => {
+      document.removeEventListener("mousedown", handler);
+      document.removeEventListener("keydown", esc);
+    };
+  }, [open, onClose]);
+  return ref;
+}
 
 export function Navbar() {
-  const pathname = usePathname();
+  const pathname = usePathname() ?? "/";
 
   const [voiceOpen, setVoiceOpen] = useState(false);
   const [profileOpen, setProfileOpen] = useState(false);
   const [notifsOpen, setNotifsOpen] = useState(false);
+  const [moreOpen, setMoreOpen] = useState(false);
   const [notifications, setNotifications] = useState<NotificationItem[]>([]);
   const [isDark, setIsDark] = useState(false);
+  const [accountOpen, setAccountOpen] = useState(false);
+  const { authEnabled, user, signOut } = useAuth();
+  // With auth on, personal features (notifications, account) need a signed-in user.
+  const signedIn = !authEnabled || Boolean(user);
+
+  const notifsRef = useClickOutside<HTMLDivElement>(notifsOpen, () => setNotifsOpen(false));
+  const moreRef = useClickOutside<HTMLDivElement>(moreOpen, () => setMoreOpen(false));
+  const accountRef = useClickOutside<HTMLDivElement>(accountOpen, () => setAccountOpen(false));
 
   useEffect(() => {
-    if (typeof window !== "undefined") {
-      const storedTheme = localStorage.getItem("theme");
-      const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
-      const shouldBeDark = storedTheme === "dark" || (!storedTheme && prefersDark);
-      setIsDark(shouldBeDark);
-      if (shouldBeDark) {
-        document.documentElement.classList.add("dark");
-      } else {
-        document.documentElement.classList.remove("dark");
-      }
-    }
-
-    async function loadNotifications() {
-      try {
-        const notifs = await privacyV3Api.notifications();
-        setNotifications(notifs || []);
-      } catch (err) {
-        setNotifications([
-          {
-            id: "1",
-            title: "Limitation Act Notice",
-            message: "Deposit refund demand notice response window expires in 3 days.",
-            notification_type: "deadline",
-            severity: "high",
-            created_at: new Date().toISOString(),
-          },
-          {
-            id: "2",
-            title: "Document Ready",
-            message: "Residential Rental Agreement draft is ready for review.",
-            notification_type: "document",
-            severity: "medium",
-            created_at: new Date().toISOString(),
-          },
-        ]);
-      }
-    }
-    loadNotifications();
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- sync with pre-hydration theme script
+    setIsDark(document.documentElement.classList.contains("dark"));
   }, []);
 
-  const toggleDarkMode = () => {
-    const nextDark = !isDark;
-    setIsDark(nextDark);
-    if (nextDark) {
-      document.documentElement.classList.add("dark");
-      localStorage.setItem("theme", "dark");
-    } else {
-      document.documentElement.classList.remove("dark");
-      localStorage.setItem("theme", "light");
+  useEffect(() => {
+    if (!signedIn) {
+      // eslint-disable-next-line react-hooks/set-state-in-effect -- clear on sign-out
+      setNotifications([]);
+      return;
     }
+    privacyV3Api
+      .notifications()
+      .then((n) => setNotifications(n ?? []))
+      .catch(() => setNotifications([]));
+  }, [signedIn, user?.id]);
+
+  useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- close menus on navigation
+    setMoreOpen(false);
+    setNotifsOpen(false);
+    setAccountOpen(false);
+  }, [pathname]);
+
+  const toggleTheme = () => {
+    const next = !isDark;
+    setIsDark(next);
+    document.documentElement.classList.toggle("dark", next);
+    try {
+      localStorage.setItem("theme", next ? "dark" : "light");
+    } catch {}
   };
 
-  // Hide global navbar in full-screen Document Analysis Studio
-  if (pathname?.startsWith("/analyze/")) {
-    return null;
-  }
+  // Full-screen Document Analysis Studio has its own chrome
+  if (pathname.startsWith("/analyze/")) return null;
 
-  const navLinks = [
-    { href: "/upload", label: "Product" },
-    { href: "/cases", label: "Solutions" },
-    { href: "/#how-it-works", label: "How it works" },
-    { href: "/caselaw", label: "Research" },
-    { href: "/chat", label: "Ask AI", badge: "AI" },
-    { href: "/procedures", label: "Resources" },
-  ];
+  const isActive = (href: string) => pathname === href || pathname.startsWith(href + "/");
+  const moreActive = MORE_LINKS.some((l) => isActive(l.href));
 
   return (
     <>
-      <header className="sticky top-0 z-40 bg-[#FBF9F5]/90 dark:bg-[#151518]/90 backdrop-blur-md border-b border-[#DED8CD]/70 dark:border-[#26262B] transition-colors">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
-          {/* Brand Identity (Prompt #3 & #5) */}
-          <Link href="/" className="flex items-center gap-2.5 group shrink-0">
-            <div className="w-8 h-8 rounded-xl bg-[#171717] dark:bg-[#F5F5F5] text-[#FBF9F5] dark:text-[#171717] flex items-center justify-center font-serif text-sm shadow-xs transition-transform group-hover:scale-105">
-              ✦
-            </div>
-            <div>
-              <div className="flex items-center gap-2">
-                <span className="font-serif text-base sm:text-lg font-bold tracking-tight text-[#171717] dark:text-[#F5F5F5]">
-                  LEGAL AI
-                </span>
-                <span className="text-[10px] font-semibold tracking-wider px-2 py-0.5 rounded-full bg-[#EAE5DA] dark:bg-[#26262B] text-[#6B6862] dark:text-[#A1A1A8]">
-                  V4
-                </span>
-              </div>
-              <p className="text-[10px] text-[#6B6862] dark:text-[#787882] leading-none hidden xl:block font-medium">
-                AI-powered legal intelligence for everyone.
-              </p>
-            </div>
+      <header className="sticky top-0 z-40 border-b border-line bg-canvas/80 backdrop-blur-xl supports-[backdrop-filter]:bg-canvas/70">
+        <div className="container-page flex h-14 items-center gap-4 lg:gap-6">
+          <Link href="/" aria-label="LegalSaathi home" className="shrink-0">
+            <Logo />
           </Link>
 
-          {/* Desktop Navigation Links */}
-          <nav className="hidden lg:flex items-center gap-1">
-            {navLinks.map((link) => {
-              const isActive =
-                link.href === "/"
-                  ? pathname === "/"
-                  : !link.href.includes("#") && pathname.startsWith(link.href);
-              return (
-                <Link
-                  key={link.href}
-                  href={link.href}
-                  className={`px-3.5 py-1.5 rounded-full text-xs font-medium transition-all flex items-center gap-1.5 ${
-                    isActive
-                      ? "bg-[#EFE9DE] dark:bg-[#23232A] text-[#171717] dark:text-[#F5F5F5] font-semibold border border-[#DED8CD] dark:border-[#32323A]"
-                      : "text-[#6B6862] dark:text-[#A1A1A8] hover:text-[#171717] dark:hover:text-[#F5F5F5] hover:bg-[#EAE5DA]/60 dark:hover:bg-[#1D1D22]"
-                  }`}
+          <nav aria-label="Primary" className="hidden lg:flex items-center gap-0.5 text-sm">
+            {PRIMARY_LINKS.map((link) => (
+              <Link
+                key={link.href}
+                href={link.href}
+                aria-current={isActive(link.href) ? "page" : undefined}
+                className={`rounded-md px-2.5 py-1.5 transition-colors ${
+                  isActive(link.href) ? "text-fg font-medium" : "text-fg-muted hover:text-fg"
+                }`}
+              >
+                {link.label}
+              </Link>
+            ))}
+
+            <div ref={moreRef} className="relative">
+              <button
+                onClick={() => setMoreOpen((v) => !v)}
+                aria-expanded={moreOpen}
+                aria-haspopup="menu"
+                className={`flex items-center gap-1 rounded-md px-2.5 py-1.5 transition-colors ${
+                  moreActive || moreOpen ? "text-fg" : "text-fg-muted hover:text-fg"
+                }`}
+              >
+                More
+                <ChevronDown className={`h-3.5 w-3.5 transition-transform ${moreOpen ? "rotate-180" : ""}`} />
+              </button>
+              {moreOpen && (
+                <div
+                  role="menu"
+                  className="absolute left-0 top-full mt-2 w-72 rounded-xl border border-line bg-surface p-1.5 shadow-lg animate-in fade-in-0 zoom-in-95 duration-150"
                 >
-                  <span>{link.label}</span>
-                  {link.badge && (
-                    <span className="text-[9px] font-bold px-1.5 py-0.2 rounded-full bg-[#F5F1FD] dark:bg-purple-950/60 text-[#7C3AED] dark:text-purple-300 border border-[#DDD2FA] dark:border-purple-800">
-                      {link.badge}
-                    </span>
-                  )}
-                </Link>
-              );
-            })}
+                  {MORE_LINKS.map((l) => (
+                    <Link
+                      key={l.href}
+                      href={l.href}
+                      role="menuitem"
+                      className="block rounded-lg px-3 py-2 hover:bg-subtle transition-colors"
+                    >
+                      <div className="text-sm text-fg">{l.label}</div>
+                      <div className="text-xs text-fg-subtle">{l.desc}</div>
+                    </Link>
+                  ))}
+                </div>
+              )}
+            </div>
           </nav>
 
-          {/* Right Controls */}
-          <div className="flex items-center gap-2 sm:gap-2.5">
-            {/* Search ⌘K */}
+          <div className="ml-auto flex items-center gap-1">
             <button
-              onClick={() => {
-                window.dispatchEvent(new CustomEvent("open-command-palette"));
-              }}
-              className="hidden md:flex items-center gap-2 px-3 py-1.5 rounded-full border border-[#DED8CD] dark:border-[#26262B] bg-[#F4F0E8] dark:bg-[#1D1D22] hover:bg-[#EFE9DE] text-[#6B6862] hover:text-[#171717] text-xs transition-colors cursor-pointer"
-              title="Search documents, cases & actions (⌘K)"
+              onClick={() => window.dispatchEvent(new CustomEvent("open-command-palette"))}
+              className="hidden md:flex lg:hidden xl:flex h-8 w-52 items-center gap-2 rounded-lg border border-line bg-surface px-2.5 text-sm text-fg-subtle transition-colors hover:border-line-strong"
+              aria-label="Search (Command K)"
             >
-              <Search className="w-3.5 h-3.5 text-[#8C8880]" />
-              <span className="text-[11px]">Search</span>
-              <kbd className="px-1.5 py-0.5 text-[10px] font-mono bg-[#FBF9F5] dark:bg-[#151518] text-[#8C8880] rounded border border-[#DED8CD] dark:border-[#26262B]">
-                ⌘K
-              </kbd>
+              <Search className="h-3.5 w-3.5" />
+              <span className="flex-1 text-left">Search…</span>
+              <kbd className="kbd">⌘K</kbd>
+            </button>
+            <button
+              onClick={() => window.dispatchEvent(new CustomEvent("open-command-palette"))}
+              className="icon-btn md:hidden lg:inline-flex xl:hidden"
+              aria-label="Search"
+            >
+              <Search className="h-4 w-4" />
             </button>
 
-            {/* Voice Assistant */}
             <button
               onClick={() => setVoiceOpen(true)}
-              className="flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-[#DED8CD] dark:border-[#26262B] bg-[#F4F0E8] dark:bg-[#1D1D22] hover:bg-[#EFE9DE] text-[#171717] dark:text-[#F5F5F5] text-xs font-medium transition-all cursor-pointer"
-              title="Speak in Indian regional languages"
+              className="icon-btn hidden sm:inline-flex"
+              aria-label="Speak your question"
             >
-              <Mic className="w-3.5 h-3.5 text-[#7C3AED]" />
-              <span className="hidden sm:inline text-[11px]">Voice</span>
+              <Mic className="h-4 w-4" />
             </button>
 
-            {/* Dark Mode Toggle */}
             <button
-              onClick={toggleDarkMode}
-              className="p-2 rounded-full border border-[#DED8CD] dark:border-[#26262B] bg-[#F4F0E8] dark:bg-[#1D1D22] text-[#6B6862] hover:text-[#171717] transition-colors cursor-pointer"
-              title={isDark ? "Switch to Warm Ivory" : "Switch to Dark Mode"}
+              onClick={toggleTheme}
+              className="icon-btn"
+              aria-label={isDark ? "Switch to light theme" : "Switch to dark theme"}
             >
-              {isDark ? <Sun className="w-3.5 h-3.5 text-amber-400" /> : <Moon className="w-3.5 h-3.5 text-[#6B6862]" />}
+              {isDark ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
             </button>
 
-            {/* Notifications */}
-            <div className="relative">
+            {signedIn && (
+            <div ref={notifsRef} className="relative">
               <button
-                onClick={() => setNotifsOpen(!notifsOpen)}
-                className="p-2 rounded-full border border-[#DED8CD] dark:border-[#26262B] bg-[#F4F0E8] dark:bg-[#1D1D22] text-[#6B6862] hover:text-[#171717] relative cursor-pointer"
-                title="Notifications"
+                onClick={() => setNotifsOpen((v) => !v)}
+                className="icon-btn relative"
+                aria-label={`Notifications (${notifications.length})`}
+                aria-expanded={notifsOpen}
               >
-                <Bell className="w-3.5 h-3.5" />
+                <Bell className="h-4 w-4" />
                 {notifications.length > 0 && (
-                  <span className="absolute -top-0.5 -right-0.5 w-3.5 h-3.5 rounded-full bg-[#D95C55] text-white text-[8px] font-bold flex items-center justify-center">
-                    {notifications.length}
-                  </span>
+                  <span className="absolute right-1.5 top-1.5 h-1.5 w-1.5 rounded-full bg-danger ring-2 ring-canvas" />
                 )}
               </button>
 
               {notifsOpen && (
-                <div className="absolute right-0 mt-2 w-80 rounded-2xl bg-[#FBF9F5] dark:bg-[#151518] border border-[#DED8CD] dark:border-[#26262B] shadow-xl p-4 space-y-3 z-50">
-                  <div className="flex items-center justify-between pb-2 border-b border-[#DED8CD] dark:border-[#26262B]">
-                    <span className="text-xs font-bold text-[#171717] dark:text-[#F5F5F5]">Statutory Deadlines & Alerts</span>
-                    <span className="text-[10px] text-[#6B6862]">{notifications.length} unread</span>
+                <div className="absolute right-0 top-full mt-2 w-80 rounded-xl border border-line bg-surface shadow-lg animate-in fade-in-0 zoom-in-95 duration-150">
+                  <div className="flex items-center justify-between border-b border-line px-4 py-3">
+                    <span className="text-sm font-medium">Notifications</span>
+                    <span className="text-xs text-fg-subtle">{notifications.length} new</span>
                   </div>
-                  <div className="space-y-2 max-h-60 overflow-y-auto">
+                  <ul className="max-h-72 overflow-y-auto p-1.5">
+                    {notifications.length === 0 && (
+                      <li className="px-2.5 py-6 text-center text-sm text-fg-subtle">You&apos;re all caught up.</li>
+                    )}
                     {notifications.map((n) => (
-                      <div
-                        key={n.id}
-                        className="p-2.5 rounded-xl bg-[#F4F0E8] dark:bg-[#1D1D22] border border-[#DED8CD] dark:border-[#26262B] text-xs space-y-1"
-                      >
-                        <div className="flex items-center justify-between">
-                          <strong className="text-[#171717] dark:text-[#F5F5F5] text-[11px] font-semibold">{n.title}</strong>
-                          <span
-                            className={`text-[9px] uppercase font-bold px-1.5 py-0.5 rounded ${
-                              n.severity === "high"
-                                ? "bg-[#FAEDED] text-[#D95C55]"
-                                : "bg-[#FAF4E6] text-[#C98A16]"
-                            }`}
-                          >
-                            {n.severity}
-                          </span>
+                      <li key={n.id} className="flex gap-3 rounded-lg px-2.5 py-2.5 hover:bg-subtle">
+                        <span
+                          className={`mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full ${
+                            n.severity === "high" || n.severity === "critical" ? "bg-danger" : "bg-warning"
+                          }`}
+                        />
+                        <div className="min-w-0">
+                          <p className="text-sm text-fg">{n.title}</p>
+                          <p className="text-xs leading-relaxed text-fg-muted">{n.message}</p>
                         </div>
-                        <p className="text-[11px] text-[#6B6862] leading-tight">{n.message}</p>
-                      </div>
+                      </li>
                     ))}
-                  </div>
-                  <div className="pt-2 text-center border-t border-[#DED8CD] dark:border-[#26262B] flex items-center justify-between text-[11px]">
-                    <Link
-                      href="/dashboard"
-                      onClick={() => setNotifsOpen(false)}
-                      className="text-[#4F46E5] hover:underline font-semibold"
-                    >
-                      View All Deadlines →
+                  </ul>
+                  <div className="flex items-center justify-between border-t border-line px-4 py-2.5 text-xs">
+                    <Link href="/dashboard" className="font-medium text-fg hover:underline underline-offset-4">
+                      View all deadlines
                     </Link>
-                    <Link
-                      href="/privacy"
-                      onClick={() => setNotifsOpen(false)}
-                      className="text-[#6B6862] hover:underline"
-                    >
-                      Privacy Settings
+                    <Link href="/privacy" className="text-fg-subtle hover:text-fg">
+                      Settings
                     </Link>
                   </div>
                 </div>
               )}
             </div>
+            )}
 
-            {/* Sign in Button */}
-            <button
-              onClick={() => setProfileOpen(true)}
-              className="text-xs font-semibold text-[#6B6862] dark:text-[#A1A1A8] hover:text-[#171717] dark:hover:text-[#F5F5F5] px-2.5 py-1.5 cursor-pointer hidden sm:block transition-colors"
-            >
-              Sign in
-            </button>
+            <div className="mx-1.5 hidden h-5 w-px bg-line sm:block" />
 
-            {/* Primary Get Started Button (Prompt #5) */}
+            {authEnabled && user ? (
+              <div ref={accountRef} className="relative">
+                <button
+                  onClick={() => setAccountOpen((v) => !v)}
+                  aria-label="Account menu"
+                  aria-haspopup="menu"
+                  aria-expanded={accountOpen}
+                  className="flex h-8 w-8 items-center justify-center rounded-full bg-subtle text-xs font-semibold text-fg ring-1 ring-line transition-colors hover:ring-line-strong"
+                >
+                  {initials(user.user_metadata?.full_name, user.email)}
+                </button>
+                {accountOpen && (
+                  <div
+                    role="menu"
+                    className="absolute right-0 top-full mt-2 w-64 rounded-xl border border-line bg-surface p-1.5 shadow-lg animate-in fade-in-0 zoom-in-95 duration-150"
+                  >
+                    <div className="border-b border-line px-3 py-2.5">
+                      <p className="truncate text-sm font-medium text-fg">{user.user_metadata?.full_name || "Your account"}</p>
+                      <p className="truncate text-xs text-fg-subtle">{user.email}</p>
+                    </div>
+                    <button
+                      role="menuitem"
+                      onClick={() => {
+                        setAccountOpen(false);
+                        setProfileOpen(true);
+                      }}
+                      className="mt-1 flex w-full items-center gap-2 rounded-lg px-3 py-2 text-left text-sm text-fg hover:bg-subtle"
+                    >
+                      <Settings className="h-4 w-4 text-fg-muted" /> Profile &amp; settings
+                    </button>
+                    <button
+                      role="menuitem"
+                      onClick={() => signOut()}
+                      className="flex w-full items-center gap-2 rounded-lg px-3 py-2 text-left text-sm text-fg hover:bg-subtle"
+                    >
+                      <LogOut className="h-4 w-4 text-fg-muted" /> Sign out
+                    </button>
+                  </div>
+                )}
+              </div>
+            ) : authEnabled ? (
+              <Link
+                href="/login"
+                className="hidden sm:block rounded-md px-2.5 py-1.5 text-sm text-fg-muted transition-colors hover:text-fg"
+              >
+                Sign in
+              </Link>
+            ) : (
+              <button onClick={() => setProfileOpen(true)} className="icon-btn" aria-label="Profile & settings">
+                <Settings className="h-4 w-4" />
+              </button>
+            )}
             <Link
               href="/dashboard"
-              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#171717] dark:bg-[#F5F5F5] hover:bg-[#2B2B2B] dark:hover:bg-[#E5E5E5] text-[#FBF9F5] dark:text-[#171717] text-xs font-semibold shadow-xs hover:shadow-sm transition-all group cursor-pointer"
+              className={`btn-primary h-8 px-3 text-[13px] ${authEnabled && user ? "hidden" : "hidden sm:inline-flex"}`}
             >
-              <span>Get Started</span>
-              <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5" />
+              Get started
             </Link>
           </div>
         </div>

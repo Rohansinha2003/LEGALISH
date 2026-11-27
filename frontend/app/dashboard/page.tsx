@@ -71,25 +71,25 @@ export default function DashboardPage() {
     switch (urgency?.toLowerCase()) {
       case "critical":
         return (
-          <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-[#FAEDED] text-[#D95C55] border border-[#F7D1CF]">
+          <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-danger-subtle text-danger border border-danger-line">
             ● Critical
           </span>
         );
       case "high":
         return (
-          <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-[#FAF4E6] text-[#C98A16] border border-[#F3E3BC]">
+          <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-warning-subtle text-warning border border-warning-line">
             ● High Priority
           </span>
         );
       case "moderate":
         return (
-          <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-[#EEF0FC] text-[#4F46E5] border border-[#C7D0FA]">
+          <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-brand-subtle text-brand border border-brand-line">
             ● Moderate
           </span>
         );
       default:
         return (
-          <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-[#EBF7F2] text-[#0F5C3E] border border-[#BCE5D5]">
+          <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-success-subtle text-success border border-success-line">
             ● Active
           </span>
         );
@@ -97,15 +97,15 @@ export default function DashboardPage() {
   };
 
   return (
-    <div className="min-h-screen bg-[#F7F3EC] dark:bg-[#0D0D0F] text-[#171717] dark:text-[#F5F5F5] py-10 md:py-14 transition-colors">
+    <div className="min-h-screen bg-canvas text-fg py-10 md:py-14 transition-colors">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
         {/* ─── 1. HEADER (Prompt #13) ─── */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-[#DED8CD] dark:border-[#26262B] pb-8">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-line pb-8">
           <div>
-            <h1 className="font-serif text-4xl sm:text-5xl font-bold tracking-tight text-[#171717] dark:text-[#F5F5F5]">
+            <h1 className="font-serif text-4xl sm:text-5xl font-medium tracking-tight text-fg ">
               {greeting}
             </h1>
-            <p className="font-sans text-base sm:text-lg text-[#6B6862] dark:text-[#A1A1A8] mt-2">
+            <p className="font-sans text-base sm:text-lg text-fg-muted mt-2">
               What would you like to understand today?
             </p>
           </div>
@@ -113,7 +113,7 @@ export default function DashboardPage() {
           <div className="flex items-center gap-2.5">
             <Link
               href="/cases/new"
-              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#171717] dark:bg-[#F5F5F5] hover:bg-[#2B2B2B] text-[#FBF9F5] dark:text-[#171717] shadow-xs transition-all text-xs font-semibold cursor-pointer"
+              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-ink hover:bg-ink-hover text-on-ink shadow-xs transition-all text-xs font-semibold cursor-pointer"
             >
               <PlusCircle className="w-4 h-4" />
               <span>Create New Case</span>
@@ -122,17 +122,17 @@ export default function DashboardPage() {
         </div>
 
         {/* ─── 2. AI COMMAND CENTER (Prompt #13) ─── */}
-        <div className="bg-[#FBF9F5] dark:bg-[#151518] rounded-3xl p-6 sm:p-7 border border-[#DED8CD] dark:border-[#26262B] shadow-[0_8px_30px_rgba(23,23,23,0.04)] space-y-4">
+        <div className="bg-surface rounded-3xl p-6 sm:p-7 border border-line shadow-sm space-y-4">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2">
-              <span className="w-6 h-6 rounded-lg bg-[#F5F1FD] dark:bg-[#2A213D] text-[#7C3AED] flex items-center justify-center font-serif text-xs font-bold">
+              <span className="w-6 h-6 rounded-lg bg-brand-subtle text-brand flex items-center justify-center font-serif text-xs font-medium">
                 ✦
               </span>
-              <h3 className="text-sm font-bold text-[#171717] dark:text-[#F5F5F5]">
+              <h3 className="text-sm font-bold text-fg ">
                 What can I help you understand?
               </h3>
             </div>
-            <span className="text-[11px] font-mono text-[#8C8880]">Legal Copilot V4</span>
+            <span className="text-[11px] font-mono text-fg-subtle">Grounded in Indian law</span>
           </div>
 
           <form onSubmit={handleQuickAsk} className="space-y-3">
@@ -141,23 +141,23 @@ export default function DashboardPage() {
               value={quickQuery}
               onChange={(e) => setQuickQuery(e.target.value)}
               placeholder="Ask a legal question or upload a document..."
-              className="w-full px-4 py-3.5 rounded-2xl text-sm border border-[#DED8CD] dark:border-[#26262B] bg-[#F4F0E8] dark:bg-[#1D1D22] text-[#171717] dark:text-[#F5F5F5] placeholder-[#8C8880] focus:outline-none focus:border-[#7C3AED] transition-colors"
+              className="w-full px-4 py-3.5 rounded-2xl text-sm border border-line bg-subtle text-fg placeholder-fg-subtle focus:outline-none focus:border-brand transition-colors"
             />
 
-            <div className="flex items-center justify-between pt-1">
-              <div className="flex items-center gap-2 text-xs text-[#6B6862]">
+            <div className="flex flex-wrap items-center justify-between gap-2 pt-1">
+              <div className="flex items-center gap-2 text-xs text-fg-muted">
                 <Link
                   href="/upload"
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#EFE9DE] dark:bg-[#23232A] hover:bg-[#EAE5DA] text-[#171717] dark:text-[#F5F5F5] font-medium transition-colors"
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-subtle hover:bg-line text-fg font-medium transition-colors"
                 >
-                  <Paperclip className="w-3.5 h-3.5 text-[#4F46E5]" />
+                  <Paperclip className="w-3.5 h-3.5 text-brand" />
                   <span>Upload Document</span>
                 </Link>
                 <Link
                   href="/create"
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#EFE9DE] dark:bg-[#23232A] hover:bg-[#EAE5DA] text-[#171717] dark:text-[#F5F5F5] font-medium transition-colors"
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-subtle hover:bg-line text-fg font-medium transition-colors"
                 >
-                  <FilePlus2 className="w-3.5 h-3.5 text-[#C98A16]" />
+                  <FilePlus2 className="w-3.5 h-3.5 text-warning" />
                   <span>Generate Agreement</span>
                 </Link>
               </div>
@@ -165,7 +165,7 @@ export default function DashboardPage() {
               <button
                 type="submit"
                 disabled={!quickQuery.trim()}
-                className="inline-flex items-center gap-1.5 px-5 py-2 rounded-full bg-[#171717] dark:bg-[#F5F5F5] disabled:opacity-40 text-[#FBF9F5] dark:text-[#171717] text-xs font-semibold hover:bg-[#2B2B2B] transition-all cursor-pointer shadow-xs"
+                className="inline-flex items-center gap-1.5 px-5 py-2 rounded-full bg-ink disabled:opacity-40 text-on-ink text-xs font-semibold hover:bg-ink-hover transition-all cursor-pointer shadow-xs"
               >
                 <span>Ask</span>
                 <ArrowRight className="w-3.5 h-3.5" />
@@ -180,83 +180,83 @@ export default function DashboardPage() {
             onClick={() => setActiveTab("cases")}
             className={`p-5 rounded-3xl border transition-all text-left cursor-pointer ${
               activeTab === "cases"
-                ? "bg-[#FBF9F5] dark:bg-[#151518] border-[#4F46E5] shadow-md ring-2 ring-[#4F46E5]/10"
-                : "bg-[#FBF9F5] dark:bg-[#151518] border-[#DED8CD] dark:border-[#26262B] hover:border-[#B3A996]"
+                ? "bg-surface border-brand shadow-md ring-2 ring-brand/10"
+                : "bg-surface border-line hover:border-line-strong"
             }`}
           >
             <div className="flex items-center justify-between mb-2">
-              <span className="text-xs font-semibold text-[#6B6862] dark:text-[#A1A1A8]">Active Cases</span>
-              <Briefcase className="w-4 h-4 text-[#4F46E5]" />
+              <span className="text-xs font-semibold text-fg-muted ">Active Cases</span>
+              <Briefcase className="w-4 h-4 text-brand" />
             </div>
-            <p className="font-serif text-3xl font-bold text-[#171717] dark:text-[#F5F5F5]">{cases.length}</p>
-            <span className="text-[11px] text-[#4F46E5] font-semibold mt-1 inline-block">View all cases →</span>
+            <p className="font-serif text-3xl font-medium text-fg ">{cases.length}</p>
+            <span className="text-[11px] text-brand font-semibold mt-1 inline-block">View all cases →</span>
           </button>
 
           <button
             onClick={() => setActiveTab("documents")}
             className={`p-5 rounded-3xl border transition-all text-left cursor-pointer ${
               activeTab === "documents"
-                ? "bg-[#FBF9F5] dark:bg-[#151518] border-[#4F46E5] shadow-md ring-2 ring-[#4F46E5]/10"
-                : "bg-[#FBF9F5] dark:bg-[#151518] border-[#DED8CD] dark:border-[#26262B] hover:border-[#B3A996]"
+                ? "bg-surface border-brand shadow-md ring-2 ring-brand/10"
+                : "bg-surface border-line hover:border-line-strong"
             }`}
           >
             <div className="flex items-center justify-between mb-2">
-              <span className="text-xs font-semibold text-[#6B6862] dark:text-[#A1A1A8]">Recent Documents</span>
-              <FileText className="w-4 h-4 text-[#4F46E5]" />
+              <span className="text-xs font-semibold text-fg-muted ">Recent Documents</span>
+              <FileText className="w-4 h-4 text-brand" />
             </div>
-            <p className="font-serif text-3xl font-bold text-[#171717] dark:text-[#F5F5F5]">{documents.length}</p>
-            <span className="text-[11px] text-[#4F46E5] font-semibold mt-1 inline-block">Uploaded docs →</span>
+            <p className="font-serif text-3xl font-medium text-fg ">{documents.length}</p>
+            <span className="text-[11px] text-brand font-semibold mt-1 inline-block">Uploaded docs →</span>
           </button>
 
           <button
             onClick={() => setActiveTab("deadlines")}
             className={`p-5 rounded-3xl border transition-all text-left cursor-pointer ${
               activeTab === "deadlines"
-                ? "bg-[#FBF9F5] dark:bg-[#151518] border-[#D95C55] shadow-md ring-2 ring-[#D95C55]/10"
-                : "bg-[#FBF9F5] dark:bg-[#151518] border-[#DED8CD] dark:border-[#26262B] hover:border-[#B3A996]"
+                ? "bg-surface border-danger shadow-md ring-2 ring-danger/10"
+                : "bg-surface border-line hover:border-line-strong"
             }`}
           >
             <div className="flex items-center justify-between mb-2">
-              <span className="text-xs font-semibold text-[#6B6862] dark:text-[#A1A1A8]">Important Deadlines</span>
-              <Clock className="w-4 h-4 text-[#D95C55]" />
+              <span className="text-xs font-semibold text-fg-muted ">Important Deadlines</span>
+              <Clock className="w-4 h-4 text-danger" />
             </div>
-            <p className="font-serif text-3xl font-bold text-[#D95C55]">1</p>
-            <span className="text-[11px] text-[#D95C55] font-semibold mt-1 inline-block">1 critical due →</span>
+            <p className="font-serif text-3xl font-medium text-danger">1</p>
+            <span className="text-[11px] text-danger font-semibold mt-1 inline-block">1 critical due →</span>
           </button>
 
           <button
             onClick={() => setActiveTab("research")}
             className={`p-5 rounded-3xl border transition-all text-left cursor-pointer ${
               activeTab === "research"
-                ? "bg-[#FBF9F5] dark:bg-[#151518] border-[#0F9F9A] shadow-md ring-2 ring-[#0F9F9A]/10"
-                : "bg-[#FBF9F5] dark:bg-[#151518] border-[#DED8CD] dark:border-[#26262B] hover:border-[#B3A996]"
+                ? "bg-surface border-brand shadow-md ring-2 ring-brand/10"
+                : "bg-surface border-line hover:border-line-strong"
             }`}
           >
             <div className="flex items-center justify-between mb-2">
-              <span className="text-xs font-semibold text-[#6B6862] dark:text-[#A1A1A8]">Saved Research</span>
-              <BookmarkCheck className="w-4 h-4 text-[#0F9F9A]" />
+              <span className="text-xs font-semibold text-fg-muted ">Saved Research</span>
+              <BookmarkCheck className="w-4 h-4 text-brand" />
             </div>
-            <p className="font-serif text-3xl font-bold text-[#171717] dark:text-[#F5F5F5]">4</p>
-            <span className="text-[11px] text-[#0F9F9A] font-semibold mt-1 inline-block">Precedents & acts →</span>
+            <p className="font-serif text-3xl font-medium text-fg ">4</p>
+            <span className="text-[11px] text-brand font-semibold mt-1 inline-block">Precedents & acts →</span>
           </button>
         </div>
 
         {/* ─── 4. IMPORTANT DEADLINES NOTIFICATION BANNER ─── */}
-        <div className="p-5 rounded-3xl bg-[#FAEDED] dark:bg-[#251515] border border-[#F7D1CF] dark:border-[#3D2222] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div className="p-5 rounded-3xl bg-danger-subtle border border-danger-line flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div className="flex items-start sm:items-center gap-3.5">
-            <div className="w-10 h-10 rounded-2xl bg-[#D95C55]/20 text-[#D95C55] flex items-center justify-center shrink-0">
+            <div className="w-10 h-10 rounded-2xl bg-danger-subtle text-danger flex items-center justify-center shrink-0">
               <Clock className="w-5 h-5" />
             </div>
             <div>
               <div className="flex items-center gap-2">
-                <span className="text-xs font-bold text-[#9A3C36] dark:text-[#FCA5A5]">
+                <span className="text-xs font-bold text-danger ">
                   Statutory Limitation Period Expiring
                 </span>
-                <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#D95C55] text-white">
+                <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-danger text-on-ink">
                   3 Days Remaining
                 </span>
               </div>
-              <p className="text-xs text-[#9A3C36] dark:text-[#FCA5A5] mt-0.5">
+              <p className="text-xs text-danger mt-0.5">
                 Transfer of Property Act § 106: Landlord demand notice cure period expires on 9th Oct. Prepare formal response notice.
               </p>
             </div>
@@ -264,7 +264,7 @@ export default function DashboardPage() {
 
           <Link
             href="/create"
-            className="px-4 py-2 rounded-full bg-[#D95C55] text-white text-xs font-semibold hover:bg-[#C24D46] transition-colors shrink-0 text-center"
+            className="px-4 py-2 rounded-full bg-danger text-on-ink text-xs font-semibold hover:bg-danger transition-colors shrink-0 text-center"
           >
             Draft Response Notice →
           </Link>
@@ -272,7 +272,7 @@ export default function DashboardPage() {
 
         {/* ─── 5. TABBED WORKSPACE CONTENT ─── */}
         <div className="space-y-6">
-          <div className="flex items-center gap-2 border-b border-[#DED8CD] dark:border-[#26262B] pb-2">
+          <div className="flex items-center gap-2 border-b border-line pb-2 overflow-x-auto whitespace-nowrap">
             {[
               { id: "cases", label: `Active Cases (${cases.length})` },
               { id: "documents", label: `Recent Documents (${documents.length})` },
@@ -284,8 +284,8 @@ export default function DashboardPage() {
                 onClick={() => setActiveTab(t.id as any)}
                 className={`px-4 py-2 rounded-full text-xs font-semibold transition-all cursor-pointer ${
                   activeTab === t.id
-                    ? "bg-[#171717] dark:bg-white text-white dark:text-[#171717]"
-                    : "text-[#6B6862] hover:text-[#171717] dark:hover:text-white"
+                    ? "bg-ink text-on-ink "
+                    : "text-fg-muted hover:text-fg "
                 }`}
               >
                 {t.label}
@@ -301,11 +301,11 @@ export default function DashboardPage() {
                   {[1, 2, 3].map((i) => (
                     <div key={i} className="paper-card p-5 space-y-3 animate-pulse">
                       <div className="flex items-center justify-between">
-                        <div className="h-4 bg-slate-200 dark:bg-slate-800 rounded w-1/4"></div>
-                        <div className="h-4 bg-slate-200 dark:bg-slate-800 rounded w-20"></div>
+                        <div className="h-4 bg-line rounded w-1/4"></div>
+                        <div className="h-4 bg-line rounded w-20"></div>
                       </div>
-                      <div className="h-6 bg-slate-200 dark:bg-slate-800 rounded w-2/3"></div>
-                      <div className="h-3 bg-slate-200 dark:bg-slate-800 rounded w-full"></div>
+                      <div className="h-6 bg-line rounded w-2/3"></div>
+                      <div className="h-3 bg-line rounded w-full"></div>
                     </div>
                   ))}
                 </div>
@@ -320,38 +320,38 @@ export default function DashboardPage() {
                       <div>
                         <div className="flex items-center gap-2 mb-1">
                           <span className="text-xs font-serif">🏠</span>
-                          <span className="text-[11px] font-semibold text-[#6B6862] dark:text-[#A1A1A8] uppercase tracking-wider">
+                          <span className="text-[11px] font-semibold text-fg-muted uppercase tracking-wider">
                             {c.issue_type}
                           </span>
                           {getUrgencyBadge(c.urgency)}
                         </div>
-                        <h4 className="font-serif text-lg font-bold text-[#171717] dark:text-[#F5F5F5] group-hover:text-[#4F46E5] transition-colors">
+                        <h4 className="font-serif text-lg font-medium text-fg group-hover:text-brand transition-colors">
                           {c.title}
                         </h4>
                       </div>
-                      <span className="text-xs font-semibold text-[#4F46E5] group-hover:translate-x-1 transition-transform inline-flex items-center gap-1">
+                      <span className="text-xs font-semibold text-brand group-hover:translate-x-1 transition-transform inline-flex items-center gap-1">
                         Open Workspace <ArrowRight className="w-3.5 h-3.5" />
                       </span>
                     </div>
 
-                    <p className="text-xs text-[#6B6862] dark:text-[#A1A1A8] line-clamp-2">
+                    <p className="text-xs text-fg-muted line-clamp-2">
                       {c.ai_summary || c.description || "Case chronology, evidence ledger, and AI research store active."}
                     </p>
 
-                    <div className="pt-2 flex items-center justify-between text-[11px] text-[#8C8880] border-t border-[#EAE5DA] dark:border-[#26262B]">
+                    <div className="pt-2 flex items-center justify-between text-[11px] text-fg-subtle border-t border-line ">
                       <span>Jurisdiction: {c.city ? `${c.city}, ` : ""}{c.state || "Delhi • Civil"}</span>
                       <span>Next Step: Review response notice draft</span>
                     </div>
                   </Link>
                 ))
               ) : (
-                <div className="p-12 text-center rounded-3xl bg-[#FBF9F5] dark:bg-[#151518] border border-[#DED8CD] dark:border-[#26262B] space-y-3">
-                  <span className="font-serif text-2xl text-[#8C8880]">✦</span>
-                  <h4 className="font-serif text-lg font-bold text-[#171717] dark:text-[#F5F5F5]">No cases registered yet</h4>
-                  <p className="text-xs text-[#6B6862] dark:text-[#A1A1A8]">Create your first case to track documents, deadlines, and evidence.</p>
+                <div className="p-12 text-center rounded-3xl bg-surface border border-line space-y-3">
+                  <span className="font-serif text-2xl text-fg-subtle">✦</span>
+                  <h4 className="font-serif text-lg font-medium text-fg ">No cases registered yet</h4>
+                  <p className="text-xs text-fg-muted ">Create your first case to track documents, deadlines, and evidence.</p>
                   <Link
                     href="/cases/new"
-                    className="inline-block px-5 py-2.5 rounded-full bg-[#171717] dark:bg-[#F5F5F5] text-white dark:text-[#171717] text-xs font-semibold"
+                    className="inline-block px-5 py-2.5 rounded-full bg-ink text-on-ink text-xs font-semibold"
                   >
                     Start First Case
                   </Link>
@@ -368,10 +368,10 @@ export default function DashboardPage() {
                   {[1, 2].map((i) => (
                     <div key={i} className="paper-card p-5 space-y-3 animate-pulse">
                       <div className="flex items-center gap-3">
-                        <div className="w-10 h-10 rounded-2xl bg-slate-200 dark:bg-slate-800"></div>
+                        <div className="w-10 h-10 rounded-2xl bg-line "></div>
                         <div className="space-y-1.5 flex-1">
-                          <div className="h-5 bg-slate-200 dark:bg-slate-800 rounded w-1/3"></div>
-                          <div className="h-3 bg-slate-200 dark:bg-slate-800 rounded w-1/4"></div>
+                          <div className="h-5 bg-line rounded w-1/3"></div>
+                          <div className="h-3 bg-line rounded w-1/4"></div>
                         </div>
                       </div>
                     </div>
@@ -386,32 +386,32 @@ export default function DashboardPage() {
                   >
                     <div className="flex items-start justify-between gap-3">
                       <div className="flex items-center gap-3">
-                        <div className="w-10 h-10 rounded-2xl bg-[#EEF0FC] dark:bg-[#1E1B4B] text-[#4F46E5] flex items-center justify-center font-bold">
+                        <div className="w-10 h-10 rounded-2xl bg-brand-subtle text-brand flex items-center justify-center font-bold">
                           <FileText className="w-5 h-5" />
                         </div>
                         <div>
-                          <h4 className="font-serif text-base font-bold text-[#171717] dark:text-[#F5F5F5] group-hover:text-[#4F46E5] transition-colors">
+                          <h4 className="font-serif text-base font-medium text-fg group-hover:text-brand transition-colors">
                             {doc.name || doc.original_filename}
                           </h4>
-                          <span className="text-[11px] text-[#6B6862] dark:text-[#A1A1A8]">
+                          <span className="text-[11px] text-fg-muted ">
                             {doc.file_type || "Legal Document"} • {doc.status}
                           </span>
                         </div>
                       </div>
-                      <span className="text-xs font-semibold text-[#4F46E5] group-hover:translate-x-1 transition-transform inline-flex items-center gap-1">
+                      <span className="text-xs font-semibold text-brand group-hover:translate-x-1 transition-transform inline-flex items-center gap-1">
                         View Analysis <ArrowRight className="w-3.5 h-3.5" />
                       </span>
                     </div>
                   </Link>
                 ))
               ) : (
-                <div className="p-12 text-center rounded-3xl bg-[#FBF9F5] dark:bg-[#151518] border border-[#DED8CD] dark:border-[#26262B] space-y-3">
-                  <span className="font-serif text-2xl text-[#8C8880]">✦</span>
-                  <h4 className="font-serif text-lg font-bold text-[#171717] dark:text-[#F5F5F5]">No documents uploaded yet</h4>
-                  <p className="text-xs text-[#6B6862] dark:text-[#A1A1A8]">Upload a contract, lease, or notice for instant AI clause extraction.</p>
+                <div className="p-12 text-center rounded-3xl bg-surface border border-line space-y-3">
+                  <span className="font-serif text-2xl text-fg-subtle">✦</span>
+                  <h4 className="font-serif text-lg font-medium text-fg ">No documents uploaded yet</h4>
+                  <p className="text-xs text-fg-muted ">Upload a contract, lease, or notice for instant AI clause extraction.</p>
                   <Link
                     href="/upload"
-                    className="inline-block px-5 py-2.5 rounded-full bg-[#171717] dark:bg-[#F5F5F5] text-white dark:text-[#171717] text-xs font-semibold"
+                    className="inline-block px-5 py-2.5 rounded-full bg-ink text-on-ink text-xs font-semibold"
                   >
                     Upload Document
                   </Link>
@@ -423,13 +423,13 @@ export default function DashboardPage() {
           {/* Deadlines Tab */}
           {activeTab === "deadlines" && (
             <div className="paper-card p-6 space-y-4">
-              <div className="flex items-center justify-between pb-3 border-b border-[#EAE5DA] dark:border-[#26262B]">
-                <h4 className="font-serif text-base font-bold text-[#171717] dark:text-[#F5F5F5]">Limitation Act & Notice Schedule</h4>
-                <span className="text-xs font-semibold text-[#D95C55]">1 Statutory Cure Window</span>
+              <div className="flex items-center justify-between pb-3 border-b border-line ">
+                <h4 className="font-serif text-base font-medium text-fg ">Limitation Act & Notice Schedule</h4>
+                <span className="text-xs font-semibold text-danger">1 Statutory Cure Window</span>
               </div>
-              <div className="p-4 rounded-2xl bg-[#FAEDED] dark:bg-[#251515] border border-[#F7D1CF] dark:border-[#3D2222] space-y-1 text-xs">
-                <span className="font-bold text-[#9A3C36] dark:text-[#FCA5A5]">Section 106 Notice — Security Deposit Refund</span>
-                <p className="text-[#9A3C36] dark:text-[#FCA5A5]">15-day statutory cure window expires on 9th Oct 2026. If refund is not disbursed, initiate DLSA conciliation or summary suit under Order 37 CPC.</p>
+              <div className="p-4 rounded-2xl bg-danger-subtle border border-danger-line space-y-1 text-xs">
+                <span className="font-bold text-danger ">Section 106 Notice — Security Deposit Refund</span>
+                <p className="text-danger ">15-day statutory cure window expires on 9th Oct 2026. If refund is not disbursed, initiate DLSA conciliation or summary suit under Order 37 CPC.</p>
               </div>
             </div>
           )}
@@ -437,17 +437,17 @@ export default function DashboardPage() {
           {/* Research Tab */}
           {activeTab === "research" && (
             <div className="paper-card p-6 space-y-4">
-              <div className="flex items-center justify-between pb-3 border-b border-[#EAE5DA] dark:border-[#26262B]">
-                <h4 className="font-serif text-base font-bold text-[#171717] dark:text-[#F5F5F5]">Bookmarked Case-Law & Bare Acts</h4>
-                <Link href="/caselaw" className="text-xs text-[#0F9F9A] font-semibold hover:underline">Search Library →</Link>
+              <div className="flex items-center justify-between pb-3 border-b border-line ">
+                <h4 className="font-serif text-base font-medium text-fg ">Bookmarked Case-Law & Bare Acts</h4>
+                <Link href="/caselaw" className="text-xs text-brand font-semibold hover:underline">Search Library →</Link>
               </div>
               <div className="space-y-2 text-xs">
-                <div className="p-3.5 rounded-2xl bg-[#ECF9F8] dark:bg-[#132A29] border border-[#B2E7E5] dark:border-[#1E4D4B] flex items-center justify-between">
+                <div className="p-3.5 rounded-2xl bg-brand-subtle border border-brand-line flex items-center justify-between">
                   <div>
-                    <span className="font-bold text-[#0D8682] dark:text-[#2DD4BF]">Supreme Court of India • Kailash Nath Associates v. DDA (2015)</span>
-                    <p className="text-[#0D8682] dark:text-[#2DD4BF] text-[11px]">Strict proof of damage required under Section 74 before earnest money can be forfeited.</p>
+                    <span className="font-bold text-brand ">Supreme Court of India • Kailash Nath Associates v. DDA (2015)</span>
+                    <p className="text-brand text-[11px]">Strict proof of damage required under Section 74 before earnest money can be forfeited.</p>
                   </div>
-                  <Link href="/caselaw" className="text-[#0F9F9A] dark:text-[#2DD4BF] font-bold text-xs">Read Ratio →</Link>
+                  <Link href="/caselaw" className="text-brand font-bold text-xs">Read Ratio →</Link>
                 </div>
               </div>
             </div>

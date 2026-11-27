@@ -1,92 +1,102 @@
-import type { Metadata } from "next";
-import { Outfit, Newsreader, JetBrains_Mono } from "next/font/google";
+import type { Metadata, Viewport } from "next";
+import { Inter, Newsreader, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import { Toaster } from "react-hot-toast";
 import { Navbar } from "@/components/Navbar";
 import { MobileBottomNav } from "@/components/MobileBottomNav";
 import { CommandPalette } from "@/components/CommandPalette";
 import { Footer } from "@/components/Footer";
+import { AuthProvider, AuthGate } from "@/components/AuthProvider";
 
-const outfit = Outfit({
+const inter = Inter({
   subsets: ["latin"],
-  variable: "--font-outfit",
+  variable: "--font-inter",
   display: "swap",
 });
 
 const newsreader = Newsreader({
   subsets: ["latin"],
   style: ["normal", "italic"],
-  weight: ["400", "500", "600"],
+  weight: ["400", "500"],
   variable: "--font-newsreader",
   display: "swap",
 });
 
 const jetbrainsMono = JetBrains_Mono({
   subsets: ["latin"],
-  variable: "--font-mono",
+  variable: "--font-jetbrains",
   display: "swap",
 });
 
 export const metadata: Metadata = {
-  title: "LEGAL AI — AI-Powered Legal Intelligence for India",
+  title: {
+    default: "LegalSaathi — Your digital legal companion",
+    template: "%s · LegalSaathi",
+  },
   description:
-    "Understand the law. Know what to do next. Plain-language document intelligence, statutory verification, and advocate collaboration.",
+    "Understand your legal situation, organise evidence, research Indian law and draft documents — in plain language and 11 Indian languages.",
   keywords: [
-    "legal assistance India",
-    "Indian law AI",
+    "legal help India",
+    "Indian law",
     "case workspace",
-    "legal RAG",
     "evidence locker",
+    "rental agreement",
+    "consumer complaint",
     "Hindi legal explanation",
-    "Tamil legal",
-    "DPDP compliance",
+    "legal aid",
   ],
   openGraph: {
-    title: "LEGAL AI — AI-Powered Legal Intelligence for India",
-    description: "Understand the law. Know what to do next. Digital Legal Intelligence & Access Platform for India.",
+    title: "LegalSaathi — Your digital legal companion",
+    description: "Understand the law. Know what to do next.",
     type: "website",
   },
 };
 
-export default function RootLayout({
-  children,
-}: Readonly<{ children: React.ReactNode }>) {
+export const viewport: Viewport = {
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#fafaf9" },
+    { media: "(prefers-color-scheme: dark)", color: "#0b0b0c" },
+  ],
+};
+
+const themeScript = `(function(){try{var t=localStorage.getItem('theme');var d=t==='dark'||(!t&&matchMedia('(prefers-color-scheme: dark)').matches);document.documentElement.classList.toggle('dark',d);}catch(e){}})();`;
+
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className={`${outfit.variable} ${newsreader.variable} ${jetbrainsMono.variable}`} suppressHydrationWarning>
+    <html
+      lang="en"
+      className={`${inter.variable} ${newsreader.variable} ${jetbrainsMono.variable}`}
+      suppressHydrationWarning
+    >
       <head>
-        <script
-          dangerouslySetInnerHTML={{
-            __html: `
-              (function() {
-                try {
-                  var theme = localStorage.getItem('theme');
-                  if (theme === 'dark' || (!theme && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
-                    document.documentElement.classList.add('dark');
-                  } else {
-                    document.documentElement.classList.remove('dark');
-                  }
-                } catch (e) {}
-              })();
-            `,
-          }}
-        />
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>
-      <body className="antialiased min-h-screen bg-[var(--bg)] text-[var(--text-primary)] flex flex-col font-sans transition-colors duration-150">
-        <Navbar />
-        <main className="flex-1 flex flex-col min-h-0 w-full">{children}</main>
-        <Footer />
-        <MobileBottomNav />
-        <CommandPalette />
+      <body className="flex min-h-screen flex-col bg-canvas font-sans text-fg antialiased">
+        <a
+          href="#main"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-3 focus:z-50 focus:rounded-md focus:bg-ink focus:px-3 focus:py-2 focus:text-sm focus:text-on-ink"
+        >
+          Skip to content
+        </a>
+        <AuthProvider>
+          <Navbar />
+          <main id="main" className="flex min-h-0 w-full flex-1 flex-col">
+            <AuthGate>{children}</AuthGate>
+          </main>
+          <Footer />
+          <MobileBottomNav />
+          <CommandPalette />
+        </AuthProvider>
         <Toaster
-          position="top-right"
+          position="bottom-right"
           toastOptions={{
             style: {
-              background: "var(--surface)",
-              color: "var(--text-primary)",
-              border: "1px solid var(--border)",
-              borderRadius: "12px",
-              boxShadow: "0 4px 12px rgba(0,0,0,0.08)",
+              background: "var(--ink)",
+              color: "var(--on-ink)",
+              borderRadius: "10px",
               fontSize: "13px",
+              padding: "10px 14px",
+              boxShadow: "var(--shadow-lg)",
             },
           }}
         />

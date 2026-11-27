@@ -68,22 +68,22 @@ export function SearchModal({ open, onClose }: SearchModalProps) {
 
   return (
     <div className="fixed inset-0 z-50 flex items-start justify-center pt-20 px-4 bg-black/40 backdrop-blur-xs">
-      <div className="w-full max-w-2xl bg-[#FDFAF5] rounded-2xl shadow-2xl border border-[#DDD5C7] overflow-hidden flex flex-col max-h-[80vh]">
+      <div className="w-full max-w-2xl bg-surface rounded-2xl shadow-2xl border border-line overflow-hidden flex flex-col max-h-[80vh]">
         {/* Search Input Bar */}
-        <div className="flex items-center px-4 py-3 border-b border-[#E6DFD5] bg-[#FAF7F2]">
-          <Search className="w-5 h-5 text-[#8C7A63] mr-3" />
+        <div className="flex items-center px-4 py-3 border-b border-line bg-surface">
+          <Search className="w-5 h-5 text-fg-muted mr-3" />
           <input
             ref={inputRef}
             type="text"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder="Search cases, agreements, evidence, or legal notes..."
-            className="flex-1 bg-transparent text-[#1A2B49] text-sm focus:outline-none placeholder-[#9C9488]"
+            className="flex-1 bg-transparent text-fg text-sm focus:outline-none placeholder-fg-subtle"
           />
-          {loading && <Loader2 className="w-4 h-4 text-[#8C7A63] animate-spin mr-2" />}
+          {loading && <Loader2 className="w-4 h-4 text-fg-muted animate-spin mr-2" />}
           <button
             onClick={onClose}
-            className="p-1 rounded-md text-[#8C7A63] hover:text-[#1A2B49] hover:bg-[#EFE8DD] transition-colors"
+            className="p-1 rounded-md text-fg-muted hover:text-fg hover:bg-hover transition-colors"
           >
             <X className="w-5 h-5" />
           </button>
@@ -92,7 +92,7 @@ export function SearchModal({ open, onClose }: SearchModalProps) {
         {/* Results Area */}
         <div className="overflow-y-auto p-4 space-y-4">
           {!query.trim() && (
-            <div className="text-center py-8 text-[#8C7A63] text-xs">
+            <div className="text-center py-8 text-fg-muted text-xs">
               Type at least 2 characters to search across your cases, uploaded documents, evidence, and drafts.
             </div>
           )}
@@ -102,7 +102,7 @@ export function SearchModal({ open, onClose }: SearchModalProps) {
               {/* Cases */}
               {results.cases.length > 0 && (
                 <div>
-                  <h4 className="text-[11px] font-bold text-[#8C7A63] uppercase tracking-wider mb-2 flex items-center gap-1.5">
+                  <h4 className="text-[11px] font-bold text-fg-muted uppercase tracking-wider mb-2 flex items-center gap-1.5">
                     <Briefcase className="w-3.5 h-3.5" /> Cases ({results.cases.length})
                   </h4>
                   <div className="space-y-1.5">
@@ -111,16 +111,16 @@ export function SearchModal({ open, onClose }: SearchModalProps) {
                         key={c.id}
                         href={`/cases/${c.id}`}
                         onClick={onClose}
-                        className="flex items-center justify-between p-2.5 rounded-xl bg-white border border-[#EBE4D8] hover:border-[#C8B99A] hover:bg-[#F9F5EE] transition-all"
+                        className="flex items-center justify-between p-2.5 rounded-xl bg-surface border border-line hover:border-line-strong hover:bg-canvas transition-all"
                       >
                         <div>
-                          <p className="text-sm font-semibold text-[#1A2B49]">{c.title}</p>
-                          <p className="text-xs text-[#706E6B]">{c.issue_type}</p>
+                          <p className="text-sm font-semibold text-fg">{c.title}</p>
+                          <p className="text-xs text-fg-muted">{c.issue_type}</p>
                         </div>
                         <span className={`text-[10px] px-2 py-0.5 rounded-full font-medium ${
-                          c.urgency === "critical" ? "bg-red-100 text-red-700" :
-                          c.urgency === "high" ? "bg-amber-100 text-amber-700" :
-                          "bg-blue-100 text-blue-700"
+                          c.urgency === "critical" ? "bg-danger-subtle text-danger" :
+                          c.urgency === "high" ? "bg-warning-subtle text-warning" :
+                          "bg-brand-subtle text-brand"
                         }`}>
                           {c.urgency.toUpperCase()}
                         </span>
@@ -133,7 +133,7 @@ export function SearchModal({ open, onClose }: SearchModalProps) {
               {/* Documents */}
               {results.documents.length > 0 && (
                 <div>
-                  <h4 className="text-[11px] font-bold text-[#8C7A63] uppercase tracking-wider mb-2 flex items-center gap-1.5">
+                  <h4 className="text-[11px] font-bold text-fg-muted uppercase tracking-wider mb-2 flex items-center gap-1.5">
                     <FileText className="w-3.5 h-3.5" /> Uploaded Documents ({results.documents.length})
                   </h4>
                   <div className="space-y-1.5">
@@ -142,10 +142,10 @@ export function SearchModal({ open, onClose }: SearchModalProps) {
                         key={d.id}
                         href={`/analyze?id=${d.id}`}
                         onClick={onClose}
-                        className="flex items-center justify-between p-2.5 rounded-xl bg-white border border-[#EBE4D8] hover:border-[#C8B99A] hover:bg-[#F9F5EE] transition-all"
+                        className="flex items-center justify-between p-2.5 rounded-xl bg-surface border border-line hover:border-line-strong hover:bg-canvas transition-all"
                       >
-                        <p className="text-sm font-medium text-[#1A2B49]">{d.name}</p>
-                        <span className="text-[10px] text-[#8C7A63] font-mono">{d.status}</span>
+                        <p className="text-sm font-medium text-fg">{d.name}</p>
+                        <span className="text-[10px] text-fg-muted font-mono">{d.status}</span>
                       </Link>
                     ))}
                   </div>
@@ -155,7 +155,7 @@ export function SearchModal({ open, onClose }: SearchModalProps) {
               {/* Evidence */}
               {results.evidence.length > 0 && (
                 <div>
-                  <h4 className="text-[11px] font-bold text-[#8C7A63] uppercase tracking-wider mb-2 flex items-center gap-1.5">
+                  <h4 className="text-[11px] font-bold text-fg-muted uppercase tracking-wider mb-2 flex items-center gap-1.5">
                     <Shield className="w-3.5 h-3.5" /> Evidence Records ({results.evidence.length})
                   </h4>
                   <div className="space-y-1.5">
@@ -164,10 +164,10 @@ export function SearchModal({ open, onClose }: SearchModalProps) {
                         key={e.id}
                         href={`/cases/${e.case_id}?tab=evidence`}
                         onClick={onClose}
-                        className="flex items-center justify-between p-2.5 rounded-xl bg-white border border-[#EBE4D8] hover:border-[#C8B99A] hover:bg-[#F9F5EE] transition-all"
+                        className="flex items-center justify-between p-2.5 rounded-xl bg-surface border border-line hover:border-line-strong hover:bg-canvas transition-all"
                       >
-                        <p className="text-sm font-medium text-[#1A2B49]">{e.name}</p>
-                        <span className="text-[10px] bg-[#EFE8DD] text-[#55524E] px-2 py-0.5 rounded">{e.evidence_type}</span>
+                        <p className="text-sm font-medium text-fg">{e.name}</p>
+                        <span className="text-[10px] bg-subtle text-fg-muted px-2 py-0.5 rounded">{e.evidence_type}</span>
                       </Link>
                     ))}
                   </div>
@@ -177,17 +177,17 @@ export function SearchModal({ open, onClose }: SearchModalProps) {
               {/* Drafts */}
               {results.drafts.length > 0 && (
                 <div>
-                  <h4 className="text-[11px] font-bold text-[#8C7A63] uppercase tracking-wider mb-2 flex items-center gap-1.5">
+                  <h4 className="text-[11px] font-bold text-fg-muted uppercase tracking-wider mb-2 flex items-center gap-1.5">
                     <FileCheck className="w-3.5 h-3.5" /> Generated Drafts ({results.drafts.length})
                   </h4>
                   <div className="space-y-1.5">
                     {results.drafts.map((dr) => (
                       <div
                         key={dr.id}
-                        className="flex items-center justify-between p-2.5 rounded-xl bg-white border border-[#EBE4D8]"
+                        className="flex items-center justify-between p-2.5 rounded-xl bg-surface border border-line"
                       >
-                        <p className="text-sm font-medium text-[#1A2B49]">{dr.title}</p>
-                        <span className="text-[10px] text-[#8C7A63]">{dr.doc_type}</span>
+                        <p className="text-sm font-medium text-fg">{dr.title}</p>
+                        <span className="text-[10px] text-fg-muted">{dr.doc_type}</span>
                       </div>
                     ))}
                   </div>
@@ -198,7 +198,7 @@ export function SearchModal({ open, onClose }: SearchModalProps) {
                results.documents.length === 0 &&
                results.evidence.length === 0 &&
                results.drafts.length === 0 && (
-                <div className="text-center py-8 text-[#8C7A63] text-xs">
+                <div className="text-center py-8 text-fg-muted text-xs">
                   No records found matching &quot;{query}&quot;.
                 </div>
               )}

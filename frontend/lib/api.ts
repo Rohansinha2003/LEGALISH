@@ -4,7 +4,34 @@
  * Evidence Locker, Timeline, Dual-RAG, Multilingual, and Versioning APIs.
  */
 
-const API_BASE = process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000";
+import { authEnabled, getAccessToken, getSupabase, isPublicPath } from "./supabase";
+
+const normalizeBaseUrl = (value: string) => value.replace(/\/+$/, "");
+const API_BASE = normalizeBaseUrl(process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000");
+
+/** Bearer header for the signed-in user (empty when auth is off or signed out). */
+async function authHeaders(): Promise<Record<string, string>> {
+  const token = await getAccessToken();
+  return token ? { Authorization: `Bearer ${token}` } : {};
+}
+
+/** Session expired or missing: send the user to sign in and come back afterwards. */
+function handleUnauthorized(status: number) {
+  if (status !== 401 || !authEnabled || typeof window === "undefined") return;
+  // Public pages may make optional signed-in calls; let them handle the error themselves.
+  if (isPublicPath(window.location.pathname)) return;
+  const next = window.location.pathname + window.location.search;
+  // The server rejected our token (expired, revoked or invalid). Drop the local session first,
+  // otherwise /login would see it and bounce straight back here in a loop.
+  const go = () => {
+    // Not a component (no router here); a full navigation also clears stale in-memory state.
+    // eslint-disable-next-line @next/next/no-location-assign-relative-destination
+    window.location.assign(`/login?next=${encodeURIComponent(next)}`);
+  };
+  const sb = getSupabase();
+  if (sb) sb.auth.signOut({ scope: "local" }).finally(go);
+  else go();
+}
 
 class ApiError extends Error {
   constructor(public status: number, message: string) {
@@ -17,16 +44,18 @@ async function request<T>(
   path: string,
   options: RequestInit = {},
 ): Promise<T> {
-  const url = `${API_BASE}${path}`;
+  const url = `${API_BASE}${path.startsWith("/") ? path : `/${path}`}`;
   const res = await fetch(url, {
     ...options,
     headers: {
       "Content-Type": "application/json",
+      ...(await authHeaders()),
       ...options.headers,
     },
   });
 
   if (!res.ok) {
+    handleUnauthorized(res.status);
     const body = await res.json().catch(() => ({ detail: "Unknown error" }));
     throw new ApiError(res.status, body.detail || `Request failed: ${res.status}`);
   }
@@ -43,9 +72,11 @@ export const documentsApi = {
     form.append("file", file);
     const res = await fetch(`${API_BASE}/api/v1/documents/upload`, {
       method: "POST",
+      headers: await authHeaders(),
       body: form,
     });
     if (!res.ok) {
+      handleUnauthorized(res.status);
       const body = await res.json().catch(() => ({ detail: "Upload failed" }));
       throw new ApiError(res.status, body.detail);
     }

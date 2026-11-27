@@ -101,31 +101,31 @@ export default function NewCaseWizardPage() {
     <div className="max-w-3xl mx-auto px-4 sm:px-6 py-10">
       {/* Wizard Header */}
       <div className="text-center space-y-2 mb-8">
-        <span className="text-[11px] font-bold uppercase tracking-wider text-[#8C6D23] bg-[#E6C687]/20 px-3 py-1 rounded-full">
+        <span className="text-[11px] font-bold uppercase tracking-wider text-brand bg-brand-subtle px-3 py-1 rounded-full">
           Step {step} of 5
         </span>
-        <h1 className="font-serif text-2xl sm:text-3xl font-bold text-[#1A2B49]">
+        <h1 className="font-serif text-2xl sm:text-3xl font-medium text-fg">
           Start a New Case
         </h1>
-        <p className="text-xs text-[#706E6B] max-w-lg mx-auto">
+        <p className="text-xs text-fg-muted max-w-lg mx-auto">
           We will organize your documents, calculate your timeline, detect urgency, and ground everything in Indian law.
         </p>
 
         {/* Progress bar */}
-        <div className="w-full bg-[#E6DFD5] h-1.5 rounded-full overflow-hidden mt-4">
+        <div className="w-full bg-line h-1.5 rounded-full overflow-hidden mt-4">
           <div
-            className="bg-[#1A2B49] h-full transition-all duration-300"
+            className="bg-ink h-full transition-all duration-300"
             style={{ width: `${(step / 5) * 100}%` }}
           />
         </div>
       </div>
 
       {/* Wizard Steps Container */}
-      <div className="bg-white rounded-3xl p-6 sm:p-8 border border-[#E6DFD5] shadow-md space-y-6">
+      <div className="bg-surface rounded-3xl p-6 sm:p-8 border border-line shadow-md space-y-6">
         {/* Step 1: Issue Category */}
         {step === 1 && (
           <div className="space-y-4">
-            <h2 className="font-serif text-lg font-bold text-[#1A2B49]">
+            <h2 className="font-serif text-lg font-medium text-fg">
               What is your issue or dispute about?
             </h2>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -136,15 +136,15 @@ export default function NewCaseWizardPage() {
                   onClick={() => setIssueType(cat.id)}
                   className={`p-4 rounded-2xl border text-left transition-all cursor-pointer ${
                     issueType === cat.id
-                      ? "border-[#1A2B49] bg-[#F7F2E8] shadow-xs"
-                      : "border-[#EAE2D5] bg-white hover:border-[#C8B99A]"
+                      ? "border-fg bg-canvas shadow-xs"
+                      : "border-line bg-surface hover:border-line-strong"
                   }`}
                 >
                   <div className="flex items-center justify-between mb-1">
-                    <span className="font-semibold text-sm text-[#1A2B49]">{cat.label}</span>
-                    {issueType === cat.id && <CheckCircle2 className="w-4 h-4 text-[#8C6D23]" />}
+                    <span className="font-semibold text-sm text-fg">{cat.label}</span>
+                    {issueType === cat.id && <CheckCircle2 className="w-4 h-4 text-brand" />}
                   </div>
-                  <p className="text-xs text-[#706E6B]">{cat.desc}</p>
+                  <p className="text-xs text-fg-muted">{cat.desc}</p>
                 </button>
               ))}
             </div>
@@ -156,10 +156,10 @@ export default function NewCaseWizardPage() {
           <div className="space-y-4">
             <div className="flex items-center justify-between">
               <div>
-                <h2 className="font-serif text-lg font-bold text-[#1A2B49]">
+                <h2 className="font-serif text-lg font-medium text-fg">
                   What happened?
                 </h2>
-                <p className="text-xs text-[#706E6B]">
+                <p className="text-xs text-fg-muted">
                   Describe in your own everyday words. No legal terminology needed.
                 </p>
               </div>
@@ -173,11 +173,11 @@ export default function NewCaseWizardPage() {
               value={description}
               onChange={(e) => setDescription(e.target.value)}
               placeholder="e.g., I was renting a 2BHK flat in Indiranagar, Bangalore. I vacated on 31st December after giving 30 days notice. The landlord has refused to return my Rs 45,000 security deposit claiming painting costs without showing any bills or invoices..."
-              className="w-full p-4 rounded-2xl border border-[#DDD5C7] bg-[#FDFAF5] text-sm text-[#1A2B49] focus:outline-none focus:border-[#1A2B49] placeholder-[#9C9488]"
+              className="w-full p-4 rounded-2xl border border-line bg-surface text-sm text-fg focus:outline-none focus:border-fg placeholder-fg-subtle"
             />
 
             <div>
-              <label className="block text-xs font-semibold text-[#55524E] mb-1">
+              <label className="block text-xs font-semibold text-fg-muted mb-1">
                 Optional: Give this case a nickname
               </label>
               <input
@@ -185,7 +185,7 @@ export default function NewCaseWizardPage() {
                 value={title}
                 onChange={(e) => setTitle(e.target.value)}
                 placeholder="e.g., Indiranagar Flat Security Deposit Dispute"
-                className="w-full p-3 rounded-xl border border-[#DDD5C7] bg-[#FDFAF5] text-sm text-[#1A2B49] focus:outline-none focus:border-[#1A2B49]"
+                className="w-full p-3 rounded-xl border border-line bg-surface text-sm text-fg focus:outline-none focus:border-fg"
               />
             </div>
           </div>
@@ -194,20 +194,20 @@ export default function NewCaseWizardPage() {
         {/* Step 3: Location / Jurisdiction */}
         {step === 3 && (
           <div className="space-y-4">
-            <h2 className="font-serif text-lg font-bold text-[#1A2B49] flex items-center gap-2">
-              <MapPin className="w-5 h-5 text-[#8C6D23]" /> Where did this happen?
+            <h2 className="font-serif text-lg font-medium text-fg flex items-center gap-2">
+              <MapPin className="w-5 h-5 text-brand" /> Where did this happen?
             </h2>
-            <p className="text-xs text-[#706E6B]">
+            <p className="text-xs text-fg-muted">
               State laws vary across India (e.g. Rent Control Acts, Stamp Acts, Shop & Establishment Acts).
             </p>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
-                <label className="block text-xs font-semibold text-[#55524E] mb-1">State</label>
+                <label className="block text-xs font-semibold text-fg-muted mb-1">State</label>
                 <select
                   value={state}
                   onChange={(e) => setState(e.target.value)}
-                  className="w-full p-3 rounded-xl border border-[#DDD5C7] bg-[#FDFAF5] text-sm text-[#1A2B49] focus:outline-none focus:border-[#1A2B49]"
+                  className="w-full p-3 rounded-xl border border-line bg-surface text-sm text-fg focus:outline-none focus:border-fg"
                 >
                   {INDIAN_STATES.map((st) => (
                     <option key={st} value={st}>{st}</option>
@@ -216,13 +216,13 @@ export default function NewCaseWizardPage() {
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-[#55524E] mb-1">City or District (Optional)</label>
+                <label className="block text-xs font-semibold text-fg-muted mb-1">City or District (Optional)</label>
                 <input
                   type="text"
                   value={city}
                   onChange={(e) => setCity(e.target.value)}
                   placeholder="e.g., Bangalore Urban / Mumbai Suburban"
-                  className="w-full p-3 rounded-xl border border-[#DDD5C7] bg-[#FDFAF5] text-sm text-[#1A2B49] focus:outline-none focus:border-[#1A2B49]"
+                  className="w-full p-3 rounded-xl border border-line bg-surface text-sm text-fg focus:outline-none focus:border-fg"
                 />
               </div>
             </div>
@@ -232,32 +232,32 @@ export default function NewCaseWizardPage() {
         {/* Step 4: Dates & Timeline */}
         {step === 4 && (
           <div className="space-y-4">
-            <h2 className="font-serif text-lg font-bold text-[#1A2B49] flex items-center gap-2">
-              <Calendar className="w-5 h-5 text-[#8C6D23]" /> When did this happen or start?
+            <h2 className="font-serif text-lg font-medium text-fg flex items-center gap-2">
+              <Calendar className="w-5 h-5 text-brand" /> When did this happen or start?
             </h2>
-            <p className="text-xs text-[#706E6B]">
+            <p className="text-xs text-fg-muted">
               Helps us assess statutory limitation periods and notice deadlines.
             </p>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
-                <label className="block text-xs font-semibold text-[#55524E] mb-1">Exact Date (if known)</label>
+                <label className="block text-xs font-semibold text-fg-muted mb-1">Exact Date (if known)</label>
                 <input
                   type="date"
                   value={incidentDate}
                   onChange={(e) => setIncidentDate(e.target.value)}
-                  className="w-full p-3 rounded-xl border border-[#DDD5C7] bg-[#FDFAF5] text-sm text-[#1A2B49] focus:outline-none focus:border-[#1A2B49]"
+                  className="w-full p-3 rounded-xl border border-line bg-surface text-sm text-fg focus:outline-none focus:border-fg"
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-[#55524E] mb-1">Or Approximate Period</label>
+                <label className="block text-xs font-semibold text-fg-muted mb-1">Or Approximate Period</label>
                 <input
                   type="text"
                   value={incidentDateApprox}
                   onChange={(e) => setIncidentDateApprox(e.target.value)}
                   placeholder="e.g., Early January 2026 or around Diwali"
-                  className="w-full p-3 rounded-xl border border-[#DDD5C7] bg-[#FDFAF5] text-sm text-[#1A2B49] focus:outline-none focus:border-[#1A2B49]"
+                  className="w-full p-3 rounded-xl border border-line bg-surface text-sm text-fg focus:outline-none focus:border-fg"
                 />
               </div>
             </div>
@@ -267,7 +267,7 @@ export default function NewCaseWizardPage() {
         {/* Step 5: Desired Outcome */}
         {step === 5 && (
           <div className="space-y-4">
-            <h2 className="font-serif text-lg font-bold text-[#1A2B49]">
+            <h2 className="font-serif text-lg font-medium text-fg">
               What outcome are you hoping for?
             </h2>
             <div className="space-y-2">
@@ -278,12 +278,12 @@ export default function NewCaseWizardPage() {
                   onClick={() => setDesiredOutcome(outcome)}
                   className={`w-full p-3.5 rounded-xl border text-left text-sm transition-all flex items-center justify-between cursor-pointer ${
                     desiredOutcome === outcome
-                      ? "border-[#1A2B49] bg-[#F7F2E8] font-semibold text-[#1A2B49]"
-                      : "border-[#EAE2D5] bg-white text-[#55524E] hover:border-[#C8B99A]"
+                      ? "border-fg bg-canvas font-semibold text-fg"
+                      : "border-line bg-surface text-fg-muted hover:border-line-strong"
                   }`}
                 >
                   <span>{outcome}</span>
-                  {desiredOutcome === outcome && <CheckCircle2 className="w-4 h-4 text-[#8C6D23]" />}
+                  {desiredOutcome === outcome && <CheckCircle2 className="w-4 h-4 text-brand" />}
                 </button>
               ))}
             </div>
@@ -291,12 +291,12 @@ export default function NewCaseWizardPage() {
         )}
 
         {/* Navigation Buttons */}
-        <div className="flex items-center justify-between pt-4 border-t border-[#F2ECE3]">
+        <div className="flex items-center justify-between pt-4 border-t border-line">
           {step > 1 ? (
             <button
               type="button"
               onClick={handleBack}
-              className="flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-semibold text-[#55524E] hover:bg-[#F2ECE3] transition-colors cursor-pointer"
+              className="flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-semibold text-fg-muted hover:bg-hover transition-colors cursor-pointer"
             >
               <ArrowLeft className="w-4 h-4" /> Back
             </button>
@@ -306,16 +306,16 @@ export default function NewCaseWizardPage() {
             <button
               type="button"
               onClick={handleNext}
-              className="flex items-center gap-1.5 px-6 py-2.5 rounded-xl bg-[#1A2B49] text-white hover:bg-[#111C30] text-xs font-semibold shadow-md transition-all cursor-pointer"
+              className="flex items-center gap-1.5 px-6 py-2.5 rounded-xl bg-ink text-on-ink hover:bg-ink-hover text-xs font-semibold shadow-md transition-all cursor-pointer"
             >
-              Next Step <ArrowRight className="w-4 h-4 text-[#E6C687]" />
+              Next Step <ArrowRight className="w-4 h-4" />
             </button>
           ) : (
             <button
               type="button"
               onClick={handleSubmit}
               disabled={submitting}
-              className="flex items-center gap-2 px-6 py-2.5 rounded-xl bg-[#8C6D23] text-white hover:bg-[#73581B] text-xs font-semibold shadow-md transition-all cursor-pointer disabled:opacity-50"
+              className="flex items-center gap-2 px-6 py-2.5 rounded-xl bg-ink text-on-ink hover:bg-ink-hover text-xs font-semibold transition-all cursor-pointer disabled:opacity-50"
             >
               {submitting ? (
                 <>

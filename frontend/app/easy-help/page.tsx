@@ -83,19 +83,19 @@ export default function EasyLegalHelpPage() {
   }
 
   return (
-    <div className="min-h-screen bg-[#FAF7F2] pb-20">
+    <div className="min-h-screen bg-surface pb-20">
       {/* High Accessibility Hero */}
-      <section className="bg-[#1A2B49] text-white py-12 px-4 sm:px-6 lg:px-8 border-b-4 border-[#C29B38]">
+      <section className="bg-canvas text-fg py-12 px-4 sm:px-6 lg:px-8 border-b border-line">
         <div className="max-w-4xl mx-auto text-center space-y-4">
-          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#E6C687]/20 border border-[#E6C687]/40 text-[#E6C687] text-xs font-bold uppercase tracking-wider">
+          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-brand-subtle border border-brand-line text-brand text-xs font-bold uppercase tracking-wider">
             <Sparkles className="w-3.5 h-3.5" />
             {language === "hi" ? "सरल कानूनी सहायता (कम साक्षरता अनुकूल)" : "Easy Legal Help Mode (Plain Audio-First)"}
           </div>
 
-          <h1 className="font-serif text-3xl sm:text-5xl font-bold tracking-tight">
+          <h1 className="font-serif text-3xl sm:text-5xl font-medium tracking-tight">
             {language === "hi" ? "बोलकर अपनी कानूनी समस्या बताएं" : "Speak Your Legal Problem Simply"}
           </h1>
-          <p className="text-base sm:text-lg text-[#E2DACB] max-w-2xl mx-auto leading-relaxed">
+          <p className="text-base sm:text-lg text-fg-muted max-w-2xl mx-auto leading-relaxed">
             {language === "hi"
               ? "कानूनी भाषा को आसान बोलचाल की भाषा में समझें। बिना किसी जटिल शब्द के सीधा रास्ता जानिए।"
               : "Understand your rights in simple, everyday language without complex legal jargon."}
@@ -110,8 +110,8 @@ export default function EasyLegalHelpPage() {
               }}
               className={`px-5 py-2 rounded-xl text-sm font-bold transition-all cursor-pointer ${
                 language === "hi"
-                  ? "bg-[#C29B38] text-[#1A2B49] shadow-md scale-105"
-                  : "bg-white/10 text-white hover:bg-white/20"
+                  ? "bg-brand text-fg shadow-md scale-105"
+                  : "bg-surface text-fg hover:bg-hover"
               }`}
             >
               🇮🇳 हिंदी (सरल भाषा)
@@ -123,8 +123,8 @@ export default function EasyLegalHelpPage() {
               }}
               className={`px-5 py-2 rounded-xl text-sm font-bold transition-all cursor-pointer ${
                 language === "en"
-                  ? "bg-[#C29B38] text-[#1A2B49] shadow-md scale-105"
-                  : "bg-white/10 text-white hover:bg-white/20"
+                  ? "bg-brand text-fg shadow-md scale-105"
+                  : "bg-surface text-fg hover:bg-hover"
               }`}
             >
               Simple Indian English
@@ -136,24 +136,24 @@ export default function EasyLegalHelpPage() {
       {/* Main Container */}
       <main className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 mt-10 space-y-8">
         {/* Big Microphone Card */}
-        <div className="bg-white rounded-3xl p-8 border-2 border-[#E6DFD5] shadow-md text-center space-y-6">
+        <div className="bg-surface rounded-3xl p-8 border-2 border-line shadow-md text-center space-y-6">
           <div className="flex flex-col items-center justify-center">
             <button
               onClick={simulateMicrophoneInput}
               disabled={isRecording || loading}
               className={`w-28 h-28 rounded-full flex flex-col items-center justify-center transition-all cursor-pointer shadow-lg ${
                 isRecording
-                  ? "bg-red-600 text-white animate-pulse ring-8 ring-red-100 scale-110"
-                  : "bg-[#1A2B49] hover:bg-[#111C30] text-[#E6C687] hover:scale-105 ring-8 ring-[#EAE2D5]"
+                  ? "bg-danger text-on-ink animate-pulse ring-8 ring-danger scale-110"
+                  : "bg-ink hover:bg-ink-hover text-on-ink hover:scale-105 ring-8 ring-line"
               }`}
             >
               <Mic className="w-10 h-10" />
-              <span className="text-[11px] font-bold mt-1 text-white uppercase tracking-wider">
+              <span className="text-[11px] font-bold mt-1 text-on-ink uppercase tracking-wider">
                 {isRecording ? (language === "hi" ? "सुन रहे हैं..." : "Listening...") : (language === "hi" ? "बोलें" : "Tap to Speak")}
               </span>
             </button>
 
-            <p className="text-xs text-[#706E6B] mt-4 font-medium">
+            <p className="text-xs text-fg-muted mt-4 font-medium">
               {language === "hi"
                 ? "माइक दबाकर बोलें या नीचे दिए गए आम कानूनी प्रश्नों पर क्लिक करें"
                 : "Tap the microphone to speak or click an everyday example below"}
@@ -185,7 +185,7 @@ export default function EasyLegalHelpPage() {
               <button
                 key={idx}
                 onClick={() => handleAskQuestion(language === "hi" ? p.q_hi : p.q_en)}
-                className="text-xs px-3.5 py-2 rounded-xl border border-[#DDD5C7] bg-[#FAF7F2] hover:bg-[#EFE8DD] text-[#1A2B49] font-medium transition-colors cursor-pointer"
+                className="text-xs px-3.5 py-2 rounded-xl border border-line bg-surface hover:bg-hover text-fg font-medium transition-colors cursor-pointer"
               >
                 {language === "hi" ? p.hi : p.en}
               </button>
@@ -195,24 +195,24 @@ export default function EasyLegalHelpPage() {
 
         {/* Spoken Response & Large Action Box */}
         {response && (
-          <div className="bg-white rounded-3xl border-2 border-[#C29B38]/50 shadow-lg overflow-hidden space-y-0">
+          <div className="bg-surface rounded-3xl border-2 border-brand-line shadow-lg overflow-hidden space-y-0">
             {/* Audio Header Bar */}
-            <div className="bg-[#FAF7F2] p-6 border-b border-[#E6DFD5] flex items-center justify-between gap-4">
+            <div className="bg-surface p-6 border-b border-line flex items-center justify-between gap-4">
               <div className="flex items-center gap-3">
                 <button
                   onClick={toggleSpeech}
                   className={`w-12 h-12 rounded-2xl flex items-center justify-center transition-all cursor-pointer ${
-                    isPlayingAudio ? "bg-[#C29B38] text-[#1A2B49] scale-105" : "bg-[#1A2B49] text-white hover:bg-[#111C30]"
+                    isPlayingAudio ? "bg-brand text-fg scale-105" : "bg-ink text-on-ink hover:bg-ink-hover"
                   }`}
                   title={isPlayingAudio ? "Stop Audio" : "Listen Spoken Audio"}
                 >
-                  {isPlayingAudio ? <VolumeX className="w-6 h-6" /> : <Volume2 className="w-6 h-6 text-[#E6C687]" />}
+                  {isPlayingAudio ? <VolumeX className="w-6 h-6" /> : <Volume2 className="w-6 h-6 text-brand" />}
                 </button>
                 <div>
-                  <h3 className="font-serif text-lg font-bold text-[#1A2B49]">
+                  <h3 className="font-serif text-lg font-medium text-fg">
                     {language === "hi" ? "सरल आवाज में जवाब" : "Plain Spoken Guidance"}
                   </h3>
-                  <p className="text-xs text-[#706E6B]">
+                  <p className="text-xs text-fg-muted">
                     {isPlayingAudio
                       ? (language === "hi" ? "आवाज बज रही है... (रोकने के लिए दबाएं)" : "Speaking guidance aloud...")
                       : (language === "hi" ? "दोबारा सुनने के लिए स्पीकर बटन दबाएं" : "Press speaker to hear aloud")}
@@ -220,7 +220,7 @@ export default function EasyLegalHelpPage() {
                 </div>
               </div>
 
-              <span className="text-xs font-bold px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 border border-emerald-200">
+              <span className="text-xs font-bold px-3 py-1 rounded-full bg-success-subtle text-success border border-success-line">
                 {language === "hi" ? "आसान भाषा" : "Simplified"}
               </span>
             </div>
@@ -228,25 +228,25 @@ export default function EasyLegalHelpPage() {
             {/* Response Content Body */}
             <div className="p-8 space-y-6">
               {/* Spoken Paragraph with High Legibility */}
-              <div className="p-6 rounded-2xl bg-amber-50/70 border border-amber-200">
-                <p className="text-base sm:text-lg text-[#1A2B49] font-serif leading-relaxed">
+              <div className="p-6 rounded-2xl bg-warning-subtle border border-warning-line">
+                <p className="text-base sm:text-lg text-fg font-serif leading-relaxed">
                   &ldquo;{response.spoken_reply_text}&rdquo;
                 </p>
               </div>
 
               {/* 3 Clear Action Steps */}
               <div>
-                <h4 className="text-sm font-bold text-[#706E6B] uppercase tracking-wider mb-3 flex items-center gap-2">
-                  <CheckCircle2 className="w-4 h-4 text-emerald-700" />
+                <h4 className="text-sm font-bold text-fg-muted uppercase tracking-wider mb-3 flex items-center gap-2">
+                  <CheckCircle2 className="w-4 h-4 text-success" />
                   {language === "hi" ? "आपको क्या करना चाहिए (कदम दर कदम)" : "What You Should Do (Step-by-Step)"}
                 </h4>
-                <div className="p-5 rounded-2xl bg-[#FAF7F2] border border-[#E6DFD5] space-y-2.5">
+                <div className="p-5 rounded-2xl bg-surface border border-line space-y-2.5">
                   {response.display_summary.split("\n").map((line, idx) => (
                     <div key={idx} className="flex items-start gap-3">
-                      <span className="w-6 h-6 rounded-full bg-[#1A2B49] text-white flex items-center justify-center text-xs font-bold shrink-0 mt-0.5">
+                      <span className="w-6 h-6 rounded-full bg-ink text-on-ink flex items-center justify-center text-xs font-bold shrink-0 mt-0.5">
                         {idx + 1}
                       </span>
-                      <p className="text-sm font-semibold text-[#2A2826] leading-snug">
+                      <p className="text-sm font-semibold text-fg leading-snug">
                         {line.replace(/^\d+\.\s*/, "")}
                       </p>
                     </div>
@@ -256,15 +256,15 @@ export default function EasyLegalHelpPage() {
 
               {/* Immediate Next Step */}
               {response.procedural_next_step && (
-                <div className="p-4 rounded-xl border border-emerald-200 bg-emerald-50/60 flex items-center gap-3">
-                  <div className="w-8 h-8 rounded-lg bg-emerald-700 text-white flex items-center justify-center shrink-0">
+                <div className="p-4 rounded-xl border border-success-line bg-success-subtle flex items-center gap-3">
+                  <div className="w-8 h-8 rounded-lg bg-success text-on-ink flex items-center justify-center shrink-0">
                     <ArrowRight className="w-4 h-4" />
                   </div>
                   <div>
-                    <span className="text-[11px] font-bold text-emerald-900 uppercase tracking-wider">
+                    <span className="text-[11px] font-bold text-success uppercase tracking-wider">
                       {language === "hi" ? "पहला जरूरी कदम" : "Immediate First Step"}
                     </span>
-                    <p className="text-xs font-semibold text-emerald-950">
+                    <p className="text-xs font-semibold text-success">
                       {response.procedural_next_step}
                     </p>
                   </div>
@@ -272,7 +272,7 @@ export default function EasyLegalHelpPage() {
               )}
 
               {/* Legal Disclaimer */}
-              <p className="text-xs text-[#706E6B] italic border-t border-[#E6DFD5] pt-4">
+              <p className="text-xs text-fg-muted italic border-t border-line pt-4">
                 {response.disclaimer}
               </p>
             </div>
@@ -280,15 +280,15 @@ export default function EasyLegalHelpPage() {
         )}
 
         {/* Free Legal Aid & NALSA Emergency Box */}
-        <div className="bg-[#FAF7F2] rounded-3xl p-6 sm:p-8 border-2 border-[#E6DFD5] flex flex-col sm:flex-row items-center justify-between gap-6">
+        <div className="bg-surface rounded-3xl p-6 sm:p-8 border-2 border-line flex flex-col sm:flex-row items-center justify-between gap-6">
           <div className="space-y-1 text-center sm:text-left">
-            <span className="text-[10px] font-bold px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 uppercase tracking-wider">
+            <span className="text-[10px] font-bold px-2 py-0.5 rounded bg-success-subtle text-success uppercase tracking-wider">
               {language === "hi" ? "मुफ्त सरकारी कानूनी मदद" : "Free Legal Aid Available"}
             </span>
-            <h3 className="font-serif text-xl font-bold text-[#1A2B49]">
+            <h3 className="font-serif text-xl font-medium text-fg">
               {language === "hi" ? "क्या आपको वकील की फीस देने में परेशानी है?" : "Need Help Paying Lawyer Fees?"}
             </h3>
-            <p className="text-xs text-[#55524E] max-w-lg">
+            <p className="text-xs text-fg-muted max-w-lg">
               {language === "hi"
                 ? "नालसा (NALSA) और जिला विधिक सेवा प्राधिकरण (DLSA) के तहत महिलाएं, बच्चे, मजदूर और कम आय वाले नागरिक मुफ्त सरकारी वकील के हकदार हैं।"
                 : "Under Section 12 of the Legal Services Authorities Act, eligible citizens can get a government-appointed free advocate."}
@@ -298,14 +298,14 @@ export default function EasyLegalHelpPage() {
           <div className="flex flex-col sm:flex-row items-center gap-3 shrink-0">
             <a
               href="tel:15100"
-              className="px-5 py-3 rounded-2xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold flex items-center gap-2 shadow-xs transition-colors"
+              className="px-5 py-3 rounded-2xl bg-success hover:bg-success text-on-ink text-xs font-bold flex items-center gap-2 shadow-xs transition-colors"
             >
               <PhoneCall className="w-4 h-4" />
               <span>NALSA Helpline: 15100</span>
             </a>
             <a
               href="/legal-aid"
-              className="px-5 py-3 rounded-2xl bg-[#1A2B49] hover:bg-[#111C30] text-white text-xs font-bold transition-colors"
+              className="px-5 py-3 rounded-2xl bg-ink hover:bg-ink-hover text-on-ink text-xs font-bold transition-colors"
             >
               {language === "hi" ? "पात्रता जांचें" : "Check Eligibility"}
             </a>

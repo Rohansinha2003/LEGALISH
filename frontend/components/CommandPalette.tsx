@@ -71,7 +71,7 @@ export function CommandPalette({ isOpen: propIsOpen, onClose: propOnClose }: Com
     {
       id: "ask-ai",
       category: "Actions",
-      title: "Ask Legal AI Copilot",
+      title: "Ask a legal question",
       subtitle: "Ask any legal question in plain language",
       icon: Sparkles,
       href: "/chat",
@@ -222,14 +222,14 @@ export function CommandPalette({ isOpen: propIsOpen, onClose: propOnClose }: Com
   const categories = Array.from(new Set(filteredItems.map((i) => i.category)));
 
   return (
-    <div className="fixed inset-0 z-50 flex items-start justify-center pt-16 sm:pt-24 px-4 bg-slate-900/40 backdrop-blur-xs">
+    <div className="fixed inset-0 z-50 flex items-start justify-center pt-16 sm:pt-24 px-4 bg-ink/40 backdrop-blur-xs">
       <div
-        className="w-full max-w-2xl bg-[var(--surface)] text-[var(--text-primary)] rounded-2xl border border-[var(--border)] shadow-2xl overflow-hidden flex flex-col max-h-[80vh] animate-in fade-in zoom-in-95 duration-150"
+        className="w-full max-w-2xl bg-surface text-fg rounded-2xl border border-line shadow-2xl overflow-hidden flex flex-col max-h-[80vh] animate-in fade-in zoom-in-95 duration-150"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Search Input Bar */}
-        <div className="flex items-center gap-3 px-4 py-3.5 border-b border-[var(--border)]">
-          <Search className="w-5 h-5 text-[var(--text-muted)] shrink-0" />
+        <div className="flex items-center gap-3 px-4 py-3.5 border-b border-line">
+          <Search className="w-5 h-5 text-fg-subtle shrink-0" />
           <input
             ref={inputRef}
             type="text"
@@ -239,14 +239,14 @@ export function CommandPalette({ isOpen: propIsOpen, onClose: propOnClose }: Com
               setSelectedIndex(0);
             }}
             placeholder="Type a command, search cases, or ask a question..."
-            className="flex-1 text-sm bg-transparent outline-none text-[var(--text-primary)] placeholder:text-[var(--text-muted)]"
+            className="flex-1 text-sm bg-transparent outline-none text-fg placeholder:text-fg-subtle"
           />
-          <kbd className="hidden sm:inline-flex items-center gap-0.5 px-2 py-0.5 text-[10px] font-mono font-medium text-[var(--text-muted)] bg-[var(--surface-secondary)] rounded border border-[var(--border)]">
+          <kbd className="hidden sm:inline-flex items-center gap-0.5 px-2 py-0.5 text-[10px] font-mono font-medium text-fg-subtle bg-subtle rounded border border-line">
             ESC
           </kbd>
           <button
             onClick={handleClose}
-            className="p-1 rounded-md text-[var(--text-muted)] hover:text-[var(--text-primary)] hover:bg-[var(--surface-secondary)] cursor-pointer"
+            className="p-1 rounded-md text-fg-subtle hover:text-fg hover:bg-subtle cursor-pointer"
           >
             <X className="w-4 h-4" />
           </button>
@@ -255,7 +255,7 @@ export function CommandPalette({ isOpen: propIsOpen, onClose: propOnClose }: Com
         {/* Results List */}
         <div className="flex-1 overflow-y-auto p-2 space-y-4">
           {filteredItems.length === 0 ? (
-            <div className="py-12 text-center text-slate-400 text-xs">
+            <div className="py-12 text-center text-fg-subtle text-xs">
               No matching actions or documents found for &ldquo;{query}&rdquo;.
             </div>
           ) : (
@@ -263,7 +263,7 @@ export function CommandPalette({ isOpen: propIsOpen, onClose: propOnClose }: Com
               const itemsInCat = filteredItems.filter((i) => i.category === cat);
               return (
                 <div key={cat} className="space-y-1">
-                  <div className="px-3 py-1 text-[11px] font-semibold text-slate-400 uppercase tracking-wider">
+                  <div className="px-3 py-1 text-[11px] font-semibold text-fg-subtle uppercase tracking-wider">
                     {cat}
                   </div>
                   {itemsInCat.map((item) => {
@@ -277,28 +277,28 @@ export function CommandPalette({ isOpen: propIsOpen, onClose: propOnClose }: Com
                         onMouseEnter={() => setSelectedIndex(globalIdx)}
                         className={`flex items-center justify-between px-3.5 py-2.5 rounded-xl cursor-pointer transition-colors ${
                           isSelected
-                            ? "bg-slate-100 text-slate-900"
-                            : "text-slate-700 hover:bg-slate-50"
+                            ? "bg-subtle text-fg"
+                            : "text-fg-muted hover:bg-subtle"
                         }`}
                       >
                         <div className="flex items-center gap-3 truncate">
                           <div
                             className={`w-8 h-8 rounded-lg flex items-center justify-center shrink-0 ${
-                              isSelected ? "bg-white text-indigo-600 shadow-xs" : "bg-slate-100 text-slate-500"
+                              isSelected ? "bg-surface text-brand shadow-xs" : "bg-subtle text-fg-subtle"
                             }`}
                           >
                             <Icon className="w-4 h-4" />
                           </div>
                           <div className="truncate">
-                            <p className="text-xs font-semibold text-slate-900 truncate">{item.title}</p>
+                            <p className="text-xs font-semibold text-fg truncate">{item.title}</p>
                             {item.subtitle && (
-                              <p className="text-[11px] text-slate-500 truncate">{item.subtitle}</p>
+                              <p className="text-[11px] text-fg-subtle truncate">{item.subtitle}</p>
                             )}
                           </div>
                         </div>
 
                         {isSelected && (
-                          <ArrowRight className="w-3.5 h-3.5 text-slate-400 shrink-0 ml-2" />
+                          <ArrowRight className="w-3.5 h-3.5 text-fg-subtle shrink-0 ml-2" />
                         )}
                       </div>
                     );
@@ -310,17 +310,17 @@ export function CommandPalette({ isOpen: propIsOpen, onClose: propOnClose }: Com
         </div>
 
         {/* Footer shortcuts hint */}
-        <div className="flex items-center justify-between px-4 py-2 bg-slate-50 border-t border-slate-100 text-[11px] text-slate-500">
+        <div className="flex items-center justify-between px-4 py-2 bg-surface border-t border-line text-[11px] text-fg-subtle">
           <div className="flex items-center gap-3">
             <span className="flex items-center gap-1">
-              <kbd className="px-1.5 py-0.5 rounded bg-white border border-slate-200 font-mono text-[9px]">↑</kbd>
-              <kbd className="px-1.5 py-0.5 rounded bg-white border border-slate-200 font-mono text-[9px]">↓</kbd> to navigate
+              <kbd className="px-1.5 py-0.5 rounded bg-surface border border-line font-mono text-[9px]">↑</kbd>
+              <kbd className="px-1.5 py-0.5 rounded bg-surface border border-line font-mono text-[9px]">↓</kbd> to navigate
             </span>
             <span className="flex items-center gap-1">
-              <kbd className="px-1.5 py-0.5 rounded bg-white border border-slate-200 font-mono text-[9px]">↵</kbd> to select
+              <kbd className="px-1.5 py-0.5 rounded bg-surface border border-line font-mono text-[9px]">↵</kbd> to select
             </span>
           </div>
-          <span>LegalSaathi V4 Command Center</span>
+          <span>LegalSaathi</span>
         </div>
       </div>
     </div>

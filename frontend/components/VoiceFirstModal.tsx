@@ -138,25 +138,25 @@ export function VoiceFirstModal({ open, onClose }: VoiceFirstModalProps) {
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 backdrop-blur-xs">
-      <div className="bg-[#FAF7F2] rounded-3xl border border-[#E6DFD5] p-6 sm:p-8 max-w-lg w-full shadow-2xl relative space-y-6 animate-in fade-in zoom-in-95 duration-150">
+      <div className="bg-surface rounded-3xl border border-line p-6 sm:p-8 max-w-lg w-full shadow-2xl relative space-y-6 animate-in fade-in zoom-in-95 duration-150">
         {/* Close Button */}
         <button
           onClick={onClose}
-          className="absolute top-5 right-5 p-1.5 rounded-full text-[#706E6B] hover:text-[#1A2B49] hover:bg-[#EAE2D5] transition-colors cursor-pointer"
+          className="absolute top-5 right-5 p-1.5 rounded-full text-fg-muted hover:text-fg hover:bg-line transition-colors cursor-pointer"
         >
           <X className="w-5 h-5" />
         </button>
 
         {/* Header */}
         <div className="text-center space-y-2">
-          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-[#E6C687]/30 text-[#8C6D23] border border-[#E6C687]/50">
+          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-brand-subtle text-brand border border-brand-line">
             <Sparkles className="w-3.5 h-3.5" />
             Voice-First Legal Companion
           </div>
-          <h3 className="font-serif text-2xl font-bold text-[#1A2B49]">
+          <h3 className="font-serif text-2xl font-medium text-fg">
             Talk to LegalSaathi
           </h3>
-          <p className="text-xs text-[#55524E]">
+          <p className="text-xs text-fg-muted">
             Speak your legal issue naturally in Hindi or Indian English.
           </p>
         </div>
@@ -166,7 +166,7 @@ export function VoiceFirstModal({ open, onClose }: VoiceFirstModalProps) {
           <button
             onClick={() => setLang("hi-IN")}
             className={`px-3 py-1 rounded-full text-xs font-medium cursor-pointer ${
-              lang === "hi-IN" ? "bg-[#1A2B49] text-white" : "bg-[#F3EDE3] text-[#55524E]"
+              lang === "hi-IN" ? "bg-ink text-on-ink" : "bg-subtle text-fg-muted"
             }`}
           >
             हिंदी (Hindi)
@@ -174,7 +174,7 @@ export function VoiceFirstModal({ open, onClose }: VoiceFirstModalProps) {
           <button
             onClick={() => setLang("en-IN")}
             className={`px-3 py-1 rounded-full text-xs font-medium cursor-pointer ${
-              lang === "en-IN" ? "bg-[#1A2B49] text-white" : "bg-[#F3EDE3] text-[#55524E]"
+              lang === "en-IN" ? "bg-ink text-on-ink" : "bg-subtle text-fg-muted"
             }`}
           >
             English (India)
@@ -188,20 +188,20 @@ export function VoiceFirstModal({ open, onClose }: VoiceFirstModalProps) {
             onClick={toggleListen}
             className={`w-24 h-24 rounded-full flex items-center justify-center transition-all cursor-pointer shadow-lg ${
               listening
-                ? "bg-red-500 text-white animate-pulse ring-8 ring-red-200"
-                : "bg-[#1A2B49] hover:bg-[#111C30] text-[#E6C687] hover:scale-105"
+                ? "bg-danger text-on-ink animate-pulse ring-8 ring-danger"
+                : "bg-ink hover:bg-ink-hover text-brand hover:scale-105"
             }`}
           >
             {listening ? <MicOff className="w-10 h-10" /> : <Mic className="w-10 h-10" />}
           </button>
-          <span className="text-xs font-medium text-[#706E6B]">
+          <span className="text-xs font-medium text-fg-muted">
             {listening ? "Listening... Speak now" : "Tap microphone to speak"}
           </span>
         </div>
 
         {/* Quick Sample Prompts */}
         <div className="space-y-1.5">
-          <span className="text-[10px] uppercase font-bold text-[#706E6B] tracking-wider block text-center">
+          <span className="text-[10px] uppercase font-bold text-fg-muted tracking-wider block text-center">
             Or tap a common question:
           </span>
           <div className="flex flex-wrap gap-1.5 justify-center">
@@ -216,7 +216,7 @@ export function VoiceFirstModal({ open, onClose }: VoiceFirstModalProps) {
                   setTranscript(prompt);
                   handleSendVoiceQuery(prompt);
                 }}
-                className="px-2.5 py-1 rounded-lg bg-[#F3EDE3] hover:bg-[#EAE2D5] text-[11px] text-[#1A2B49] transition-colors cursor-pointer"
+                className="px-2.5 py-1 rounded-lg bg-subtle hover:bg-line text-[11px] text-fg transition-colors cursor-pointer"
               >
                 &ldquo;{prompt}&rdquo;
               </button>
@@ -232,41 +232,41 @@ export function VoiceFirstModal({ open, onClose }: VoiceFirstModalProps) {
             value={transcript}
             onChange={(e) => setTranscript(e.target.value)}
             onKeyDown={(e) => e.key === "Enter" && handleSendVoiceQuery()}
-            className="flex-1 px-3.5 py-2.5 rounded-xl border border-[#DDD5C7] bg-[#FDFBF7] text-xs text-[#1A2B49] focus:outline-hidden focus:ring-2 focus:ring-[#8C6D23]/30"
+            className="flex-1 px-3.5 py-2.5 rounded-xl border border-line bg-surface text-xs text-fg focus:outline-hidden focus:ring-2 focus:ring-brand/30"
           />
           <button
             onClick={() => handleSendVoiceQuery()}
             disabled={loading || !transcript.trim()}
-            className="p-2.5 rounded-xl bg-[#1A2B49] text-white hover:bg-[#111C30] disabled:opacity-50 transition-colors cursor-pointer"
+            className="p-2.5 rounded-xl bg-ink text-on-ink hover:bg-ink-hover disabled:opacity-50 transition-colors cursor-pointer"
           >
-            {loading ? <Loader2 className="w-4 h-4 animate-spin text-[#E6C687]" /> : <Send className="w-4 h-4" />}
+            {loading ? <Loader2 className="w-4 h-4 animate-spin text-brand" /> : <Send className="w-4 h-4" />}
           </button>
         </div>
 
         {/* Spoken Response Card */}
         {response && (
-          <div className="p-4 rounded-2xl bg-[#F7F2E8] border border-[#E6DFD5] space-y-2 animate-in fade-in">
+          <div className="p-4 rounded-2xl bg-canvas border border-line space-y-2 animate-in fade-in">
             <div className="flex items-center justify-between">
-              <span className="text-xs font-bold text-[#1A2B49] flex items-center gap-1.5">
-                <Scale className="w-4 h-4 text-[#8C6D23]" />
+              <span className="text-xs font-bold text-fg flex items-center gap-1.5">
+                <Scale className="w-4 h-4 text-brand" />
                 LegalSaathi Spoken Guidance:
               </span>
               <button
                 onClick={toggleSpeak}
-                className="p-1 rounded-lg text-[#8C6D23] hover:bg-[#EAE2D5] transition-colors"
+                className="p-1 rounded-lg text-brand hover:bg-line transition-colors"
                 title={speaking ? "Stop reading" : "Read aloud again"}
               >
-                {speaking ? <VolumeX className="w-4 h-4 text-red-500" /> : <Volume2 className="w-4 h-4" />}
+                {speaking ? <VolumeX className="w-4 h-4 text-danger" /> : <Volume2 className="w-4 h-4" />}
               </button>
             </div>
-            <p className="text-xs text-[#55524E] leading-relaxed">
+            <p className="text-xs text-fg-muted leading-relaxed">
               {response}
             </p>
           </div>
         )}
 
         {/* Disclaimer */}
-        <p className="text-[10px] text-center text-[#706E6B] leading-tight pt-2 border-t border-[#EAE2D5]">
+        <p className="text-[10px] text-center text-fg-muted leading-tight pt-2 border-t border-line">
           LegalSaathi AI provides legal information grounded in Indian statutes. It does not replace professional legal representation by an advocate.
         </p>
       </div>

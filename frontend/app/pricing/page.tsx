@@ -159,18 +159,18 @@ export default function PricingPage() {
   };
 
   return (
-    <div className="min-h-screen bg-[#FAF7F2] py-12 px-4 sm:px-6 lg:px-8">
+    <div className="min-h-screen bg-surface py-12 px-4 sm:px-6 lg:px-8">
       <div className="max-w-7xl mx-auto space-y-12">
         {/* Header */}
         <div className="text-center max-w-3xl mx-auto space-y-4">
-          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-[#E6C687]/30 text-[#8C6D23] border border-[#E6C687]/50">
+          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-brand-subtle text-brand border border-brand-line">
             <Sparkles className="w-3.5 h-3.5" />
             Transparent, Accessible Legal Access
           </div>
-          <h1 className="font-serif text-4xl sm:text-5xl font-bold text-[#1A2B49] tracking-tight">
+          <h1 className="font-serif text-4xl sm:text-5xl font-medium text-fg tracking-tight">
             Plans for Citizens, Advocates & NGOs
           </h1>
-          <p className="text-sm sm:text-base text-[#55524E] leading-relaxed">
+          <p className="text-sm sm:text-base text-fg-muted leading-relaxed">
             Essential legal aid discovery, statutory procedural guidance, and glossary terms remain 100% free forever. Upgrade for multi-agent case intelligence, contract redlining, and dossier exports.
           </p>
         </div>
@@ -178,7 +178,7 @@ export default function PricingPage() {
         {/* Pricing Cards */}
         {loading ? (
           <div className="flex items-center justify-center py-20">
-            <Loader2 className="w-8 h-8 animate-spin text-[#8C6D23]" />
+            <Loader2 className="w-8 h-8 animate-spin text-brand" />
           </div>
         ) : (
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
@@ -187,53 +187,53 @@ export default function PricingPage() {
               return (
                 <div
                   key={plan.id}
-                  className={`rounded-2xl bg-[#FDFBF7] p-6 flex flex-col justify-between transition-all ${
+                  className={`rounded-2xl bg-surface p-6 flex flex-col justify-between transition-all ${
                     isPopular
-                      ? "border-2 border-[#8C6D23] shadow-md relative"
-                      : "border border-[#E6DFD5] shadow-xs hover:border-[#D5CCBE]"
+                      ? "border-2 border-brand shadow-md relative"
+                      : "border border-line shadow-xs hover:border-line"
                   }`}
                 >
                   {isPopular && (
-                    <div className="absolute -top-3 left-1/2 -translate-x-1/2 px-3 py-0.5 rounded-full bg-[#1A2B49] text-[#FAF7F2] text-[10px] font-bold uppercase tracking-wider shadow-xs">
+                    <div className="absolute -top-3 left-1/2 -translate-x-1/2 px-3 py-0.5 rounded-full bg-ink text-on-ink text-[10px] font-bold uppercase tracking-wider shadow-xs">
                       Most Popular
                     </div>
                   )}
 
                   <div className="space-y-4">
                     <div>
-                      <h3 className="font-serif text-lg font-bold text-[#1A2B49]">{plan.name}</h3>
+                      <h3 className="font-serif text-lg font-medium text-fg">{plan.name}</h3>
                       <div className="mt-3 flex items-baseline gap-1">
-                        <span className="text-3xl font-bold text-[#1A2B49] font-serif">
+                        <span className="text-3xl font-medium text-fg font-serif">
                           ₹{plan.price_inr_monthly}
                         </span>
-                        <span className="text-xs text-[#706E6B]">/month</span>
+                        <span className="text-xs text-fg-muted">/month</span>
                       </div>
                     </div>
 
-                    <div className="py-2 border-y border-[#EAE2D5] space-y-1 text-xs text-[#55524E]">
+                    <div className="py-2 border-y border-line space-y-1 text-xs text-fg-muted">
                       <div className="flex justify-between">
                         <span>Documents:</span>
-                        <strong className="text-[#1A2B49]">{plan.document_limit} files</strong>
+                        <strong className="text-fg">{plan.document_limit} files</strong>
                       </div>
                       <div className="flex justify-between">
                         <span>AI Requests:</span>
-                        <strong className="text-[#1A2B49]">{plan.ai_requests_limit} calls</strong>
+                        <strong className="text-fg">{plan.ai_requests_limit} calls</strong>
                       </div>
                       <div className="flex justify-between">
                         <span>Voice Minutes:</span>
-                        <strong className="text-[#1A2B49]">{plan.voice_minutes_limit} min</strong>
+                        <strong className="text-fg">{plan.voice_minutes_limit} min</strong>
                       </div>
                     </div>
 
                     {/* Features list */}
                     <div className="space-y-2.5 pt-2">
-                      <span className="text-[11px] font-bold uppercase tracking-wider text-[#706E6B]">
+                      <span className="text-[11px] font-bold uppercase tracking-wider text-fg-muted">
                         What&apos;s Included:
                       </span>
-                      <ul className="space-y-2 text-xs text-[#55524E]">
+                      <ul className="space-y-2 text-xs text-fg-muted">
                         {plan.features.map((feat, i) => (
                           <li key={i} className="flex items-start gap-2">
-                            <Check className="w-4 h-4 text-[#15803D] shrink-0 mt-0.5" />
+                            <Check className="w-4 h-4 text-success shrink-0 mt-0.5" />
                             <span>{feat}</span>
                           </li>
                         ))}
@@ -241,16 +241,16 @@ export default function PricingPage() {
                     </div>
                   </div>
 
-                  <div className="pt-6 mt-6 border-t border-[#EAE2D5]">
+                  <div className="pt-6 mt-6 border-t border-line">
                     <button
                       onClick={() => handleCheckout(plan)}
                       disabled={checkingOut}
                       className={`w-full py-2.5 px-4 rounded-xl text-xs font-semibold transition-colors cursor-pointer flex items-center justify-center gap-2 ${
                         isPopular
-                          ? "bg-[#1A2B49] hover:bg-[#111C30] text-white shadow-xs"
+                          ? "bg-ink hover:bg-ink-hover text-on-ink shadow-xs"
                           : plan.price_inr_monthly === 0
-                          ? "bg-[#F3EDE3] hover:bg-[#EAE2D5] text-[#1A2B49]"
-                          : "border border-[#1A2B49] text-[#1A2B49] hover:bg-[#F3EDE3]"
+                          ? "bg-subtle hover:bg-line text-fg"
+                          : "border border-fg text-fg hover:bg-hover"
                       }`}
                     >
                       {checkingOut && selectedPlan?.id === plan.id ? (
@@ -272,29 +272,29 @@ export default function PricingPage() {
         )}
 
         {/* NGO / Organization Multi-Tenant Section */}
-        <div className="bg-[#1A2B49] rounded-3xl p-8 sm:p-10 text-white relative overflow-hidden shadow-lg">
+        <div className="bg-subtle border border-line rounded-3xl p-8 sm:p-10 text-fg relative overflow-hidden">
           <div className="max-w-2xl space-y-4 relative z-10">
-            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-[#FAF7F2]/10 text-[#E6C687] border border-[#E6C687]/30">
+            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-surface/10 text-brand border border-brand-line">
               <Building className="w-3.5 h-3.5" />
               Institutions & Non-Profits
             </div>
-            <h2 className="font-serif text-2xl sm:text-3xl font-bold text-[#FAF7F2]">
+            <h2 className="font-serif text-2xl sm:text-3xl font-medium text-fg">
               Are you a Legal Aid Clinic, NGO, or Pro-Bono Foundation?
             </h2>
-            <p className="text-xs sm:text-sm text-[#D5CCBE] leading-relaxed">
+            <p className="text-xs sm:text-sm text-fg-muted leading-relaxed">
               We provide subsidized and grant-funded multi-seat licenses for registered legal aid clinics, state legal service volunteers, and civil society organizations in India.
             </p>
             <div className="pt-2 flex flex-wrap gap-4">
               <button
                 onClick={() => setShowOrgModal(true)}
-                className="px-5 py-2.5 rounded-xl bg-[#E6C687] hover:bg-[#D9B56F] text-[#1A2B49] text-xs font-bold transition-colors shadow-xs cursor-pointer inline-flex items-center gap-2"
+                className="px-5 py-2.5 rounded-xl bg-brand hover:bg-brand-hover text-fg text-xs font-bold transition-colors shadow-xs cursor-pointer inline-flex items-center gap-2"
               >
                 Register Organization Workspace
                 <ArrowRight className="w-3.5 h-3.5" />
               </button>
               <Link
                 href="/legal-aid"
-                className="px-5 py-2.5 rounded-xl border border-white/20 hover:bg-white/10 text-white text-xs font-semibold transition-colors"
+                className="px-5 py-2.5 rounded-xl border border-line hover:bg-hover text-fg text-xs font-semibold transition-colors"
               >
                 View Section 12 NALSA Criteria
               </Link>
@@ -305,16 +305,16 @@ export default function PricingPage() {
         {/* Org Creation Modal */}
         {showOrgModal && (
           <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 backdrop-blur-xs">
-            <div className="bg-[#FAF7F2] rounded-2xl border border-[#E6DFD5] p-6 max-w-md w-full shadow-xl space-y-4">
-              <h3 className="font-serif text-lg font-bold text-[#1A2B49]">
+            <div className="bg-surface rounded-2xl border border-line p-6 max-w-md w-full shadow-xl space-y-4">
+              <h3 className="font-serif text-lg font-medium text-fg">
                 Register NGO or Legal Clinic
               </h3>
-              <p className="text-xs text-[#55524E]">
+              <p className="text-xs text-fg-muted">
                 Create a shared workspace for your caseworkers, legal fellows, and advocates.
               </p>
               <form onSubmit={handleCreateOrg} className="space-y-3 pt-2">
                 <div>
-                  <label className="block text-xs font-semibold text-[#1A2B49] mb-1">
+                  <label className="block text-xs font-semibold text-fg mb-1">
                     Organization Name
                   </label>
                   <input
@@ -323,11 +323,11 @@ export default function PricingPage() {
                     placeholder="e.g. Nyaya Sahayata Foundation"
                     value={orgName}
                     onChange={(e) => setOrgName(e.target.value)}
-                    className="w-full px-3 py-2 rounded-xl border border-[#DDD5C7] bg-[#FDFBF7] text-xs text-[#1A2B49]"
+                    className="w-full px-3 py-2 rounded-xl border border-line bg-surface text-xs text-fg"
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-semibold text-[#1A2B49] mb-1">
+                  <label className="block text-xs font-semibold text-fg mb-1">
                     Official Contact Email
                   </label>
                   <input
@@ -336,11 +336,11 @@ export default function PricingPage() {
                     placeholder="contact@nyayasahayata.org"
                     value={orgEmail}
                     onChange={(e) => setOrgEmail(e.target.value)}
-                    className="w-full px-3 py-2 rounded-xl border border-[#DDD5C7] bg-[#FDFBF7] text-xs text-[#1A2B49]"
+                    className="w-full px-3 py-2 rounded-xl border border-line bg-surface text-xs text-fg"
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-semibold text-[#1A2B49] mb-1">
+                  <label className="block text-xs font-semibold text-fg mb-1">
                     Workspace URL Slug
                   </label>
                   <input
@@ -348,7 +348,7 @@ export default function PricingPage() {
                     placeholder="nyaya-sahayata"
                     value={orgSlug}
                     onChange={(e) => setOrgSlug(e.target.value)}
-                    className="w-full px-3 py-2 rounded-xl border border-[#DDD5C7] bg-[#FDFBF7] text-xs text-[#1A2B49]"
+                    className="w-full px-3 py-2 rounded-xl border border-line bg-surface text-xs text-fg"
                   />
                 </div>
 
@@ -356,14 +356,14 @@ export default function PricingPage() {
                   <button
                     type="button"
                     onClick={() => setShowOrgModal(false)}
-                    className="px-4 py-2 rounded-xl border border-[#DDD5C7] text-xs text-[#55524E] hover:bg-[#EFE8DD]"
+                    className="px-4 py-2 rounded-xl border border-line text-xs text-fg-muted hover:bg-hover"
                   >
                     Cancel
                   </button>
                   <button
                     type="submit"
                     disabled={creatingOrg}
-                    className="px-4 py-2 rounded-xl bg-[#1A2B49] text-white text-xs font-semibold hover:bg-[#111C30]"
+                    className="px-4 py-2 rounded-xl bg-ink text-on-ink text-xs font-semibold hover:bg-ink-hover"
                   >
                     {creatingOrg ? "Creating..." : "Create Organization"}
                   </button>

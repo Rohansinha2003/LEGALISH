@@ -358,8 +358,8 @@ export default function CaseWorkspacePage({ params }: { params: Promise<{ id: st
   if (loading) {
     return (
       <div className="flex items-center justify-center min-h-[60vh]">
-        <div className="flex items-center gap-3 text-[#1A2B49] text-sm font-semibold">
-          <Loader2 className="w-6 h-6 animate-spin text-[#8C6D23]" />
+        <div className="flex items-center gap-3 text-fg text-sm font-semibold">
+          <Loader2 className="w-6 h-6 animate-spin text-brand" />
           Loading case workspace...
         </div>
       </div>
@@ -369,9 +369,9 @@ export default function CaseWorkspacePage({ params }: { params: Promise<{ id: st
   if (!workspace) {
     return (
       <div className="max-w-xl mx-auto py-16 text-center space-y-4">
-        <h2 className="font-serif text-xl font-bold text-[#1A2B49]">Case Not Found</h2>
-        <p className="text-xs text-[#706E6B]">The requested case does not exist or you do not have permission to view it.</p>
-        <Link href="/dashboard" className="inline-block px-4 py-2 rounded-xl bg-[#1A2B49] text-white text-xs font-semibold">
+        <h2 className="font-serif text-xl font-medium text-fg">Case Not Found</h2>
+        <p className="text-xs text-fg-muted">The requested case does not exist or you do not have permission to view it.</p>
+        <Link href="/dashboard" className="inline-block px-4 py-2 rounded-xl bg-ink text-on-ink text-xs font-semibold">
           Back to Dashboard
         </Link>
       </div>
@@ -381,20 +381,20 @@ export default function CaseWorkspacePage({ params }: { params: Promise<{ id: st
   const isCritical = workspace.urgency === "critical";
 
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-6">
+    <div className="w-full min-w-0 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-6">
       {/* Critical Emergency Banner if high risk */}
       {isCritical && (
-        <div className="p-4 rounded-2xl bg-red-50 border border-red-200 text-red-900 flex items-start gap-3 shadow-xs">
-          <AlertTriangle className="w-5 h-5 text-red-600 shrink-0 mt-0.5" />
+        <div className="p-4 rounded-2xl bg-danger-subtle border border-danger-line text-danger flex items-start gap-3 shadow-xs">
+          <AlertTriangle className="w-5 h-5 text-danger shrink-0 mt-0.5" />
           <div className="space-y-1 text-xs">
-            <h4 className="font-bold text-sm text-red-800">This matter may require immediate human advocate assistance</h4>
-            <p className="text-red-700">
+            <h4 className="font-bold text-sm text-danger">This matter may require immediate human advocate assistance</h4>
+            <p className="text-danger">
               {workspace.urgency_reason || "Critical statutory deadline or imminent eviction threat detected."} Preserve all written receipts and communications immediately.
             </p>
             <div className="flex items-center gap-3 pt-1">
               <button
                 onClick={() => setActiveTab("lawyer")}
-                className="font-bold underline text-red-900 hover:text-red-700"
+                className="font-bold underline text-danger hover:text-danger"
               >
                 Prepare Lawyer Package →
               </button>
@@ -404,9 +404,9 @@ export default function CaseWorkspacePage({ params }: { params: Promise<{ id: st
       )}
 
       {/* Case Header */}
-      <div className="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-sm space-y-5">
+      <div className="bg-surface rounded-3xl p-6 sm:p-8 border border-line shadow-sm space-y-5">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-          <div className="space-y-1.5">
+          <div className="min-w-0 space-y-1.5">
             <div className="flex items-center gap-2 flex-wrap">
               <span className="text-base">
                 {workspace.issue_type?.toLowerCase().includes("rent") || workspace.issue_type?.toLowerCase().includes("tenant")
@@ -419,35 +419,35 @@ export default function CaseWorkspacePage({ params }: { params: Promise<{ id: st
                   ? "💼"
                   : "⚖"}
               </span>
-              <span className="text-xs font-bold uppercase tracking-wider bg-indigo-50 text-indigo-700 px-3 py-1 rounded-full border border-indigo-200">
+              <span className="text-xs font-bold uppercase tracking-wider bg-brand-subtle text-brand px-3 py-1 rounded-full border border-brand-line">
                 {workspace.issue_type}
               </span>
-              <span className="inline-flex items-center gap-1.5 text-xs font-bold px-3 py-1 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200">
-                <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
+              <span className="inline-flex items-center gap-1.5 text-xs font-bold px-3 py-1 rounded-full bg-success-subtle text-success border border-success-line">
+                <span className="w-2 h-2 rounded-full bg-success animate-pulse" />
                 Active
               </span>
               <span className={`text-xs font-bold px-3 py-1 rounded-full ${
                 workspace.urgency === "critical"
-                  ? "bg-rose-50 text-rose-800 border border-rose-200"
+                  ? "bg-danger-subtle text-danger border border-danger-line"
                   : workspace.urgency === "high"
-                  ? "bg-amber-50 text-amber-800 border border-amber-200"
-                  : "bg-sky-50 text-sky-800 border border-sky-200"
+                  ? "bg-warning-subtle text-warning border border-warning-line"
+                  : "bg-brand-subtle text-brand border border-brand-line"
               }`}>
                 {workspace.urgency.toUpperCase()} URGENCY
               </span>
             </div>
-            <h1 className="font-serif text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight">
+            <h1 className="font-serif text-2xl sm:text-3xl font-medium text-fg tracking-tight">
               {workspace.title}
             </h1>
-            <p className="text-xs text-slate-500 font-medium">
+            <p className="text-xs text-fg-subtle font-medium">
               {workspace.city ? `${workspace.city} • ` : "Delhi • "} {workspace.state || "India"} • Civil & Statutory Matter • Created {workspace.created_at ? new Date(workspace.created_at).toLocaleDateString() : "Recent"}
             </p>
           </div>
 
-          <div className="flex items-center gap-2">
+          <div className="flex shrink-0 items-center gap-2">
             <button
               onClick={() => setActiveTab("lawyer")}
-              className="px-5 py-2.5 rounded-2xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 text-white text-xs font-semibold transition-all flex items-center gap-2 cursor-pointer shadow-md shadow-emerald-500/10"
+              className="px-5 py-2.5 rounded-2xl bg-success text-on-ink text-xs font-semibold transition-all flex items-center gap-2 cursor-pointer shadow-md "
             >
               <UserCheck className="w-4 h-4" />
               <span>Lawyer Review</span>
@@ -456,19 +456,19 @@ export default function CaseWorkspacePage({ params }: { params: Promise<{ id: st
         </div>
 
         {/* Navigation Tabs with Vibrant Active Indicators */}
-        <div className="flex items-center gap-1.5 border-b border-slate-100 overflow-x-auto pt-2 scrollbar-none">
+        <div className="flex items-center gap-1.5 border-b border-line overflow-x-auto pt-2 scrollbar-none">
           {[
-            { id: "overview", label: "Overview", icon: Briefcase, activeStyle: "border-indigo-600 text-indigo-700 bg-indigo-50/70" },
-            { id: "orchestrator", label: "Multi-Agent AI", icon: Cpu, badge: "V4", activeStyle: "border-purple-600 text-purple-700 bg-purple-50/70" },
-            { id: "facts", label: `Fact Store (${facts.length})`, icon: CheckCircle2, activeStyle: "border-emerald-600 text-emerald-700 bg-emerald-50/70" },
-            { id: "deadlines", label: `Deadlines (${deadlines.length})`, icon: CalendarClock, activeStyle: "border-amber-600 text-amber-700 bg-amber-50/70" },
-            { id: "timeline", label: `Timeline (${workspace.timeline.length})`, icon: Clock, activeStyle: "border-violet-600 text-violet-700 bg-violet-50/70" },
-            { id: "evidence", label: `Evidence (${workspace.evidence.length})`, icon: Shield, activeStyle: "border-cyan-600 text-cyan-700 bg-cyan-50/70" },
-            { id: "documents", label: `Documents (${workspace.documents.length})`, icon: FileText, activeStyle: "border-sky-600 text-sky-700 bg-sky-50/70" },
-            { id: "research", label: "Legal AI & RAG", icon: Sparkles, activeStyle: "border-teal-600 text-teal-700 bg-teal-50/70" },
-            { id: "drafts", label: `Drafts (${workspace.generated_drafts.length})`, icon: FileCheck, activeStyle: "border-pink-600 text-pink-700 bg-pink-50/70" },
-            { id: "lawyer", label: "Lawyer Escalation", icon: UserCheck, activeStyle: "border-emerald-600 text-emerald-700 bg-emerald-50/70" },
-            { id: "notes", label: `Notes (${workspace.notes.length})`, icon: MessageSquare, activeStyle: "border-slate-600 text-slate-700 bg-slate-100" },
+            { id: "overview", label: "Overview", icon: Briefcase, activeStyle: "border-brand text-brand bg-brand-subtle" },
+            { id: "orchestrator", label: "AI analysis", icon: Cpu, activeStyle: "border-brand text-brand bg-brand-subtle" },
+            { id: "facts", label: `Fact Store (${facts.length})`, icon: CheckCircle2, activeStyle: "border-success text-success bg-success-subtle" },
+            { id: "deadlines", label: `Deadlines (${deadlines.length})`, icon: CalendarClock, activeStyle: "border-warning text-warning bg-warning-subtle" },
+            { id: "timeline", label: `Timeline (${workspace.timeline.length})`, icon: Clock, activeStyle: "border-brand text-brand bg-brand-subtle" },
+            { id: "evidence", label: `Evidence (${workspace.evidence.length})`, icon: Shield, activeStyle: "border-brand text-brand bg-brand-subtle" },
+            { id: "documents", label: `Documents (${workspace.documents.length})`, icon: FileText, activeStyle: "border-brand text-brand bg-brand-subtle" },
+            { id: "research", label: "Research", icon: Sparkles, activeStyle: "border-brand text-brand bg-brand-subtle" },
+            { id: "drafts", label: `Drafts (${workspace.generated_drafts.length})`, icon: FileCheck, activeStyle: "border-brand text-brand bg-brand-subtle" },
+            { id: "lawyer", label: "Lawyer Escalation", icon: UserCheck, activeStyle: "border-success text-success bg-success-subtle" },
+            { id: "notes", label: `Notes (${workspace.notes.length})`, icon: MessageSquare, activeStyle: "border-fg text-fg-muted bg-subtle" },
           ].map((tab) => {
             const Icon = tab.icon;
             const active = activeTab === tab.id;
@@ -479,16 +479,11 @@ export default function CaseWorkspacePage({ params }: { params: Promise<{ id: st
                 className={`flex items-center gap-1.5 px-3.5 py-2.5 text-xs font-semibold border-b-2 rounded-t-xl transition-all cursor-pointer whitespace-nowrap ${
                   active
                     ? `${tab.activeStyle} font-bold shadow-xs`
-                    : "border-transparent text-slate-500 hover:text-slate-800 hover:bg-slate-50"
+                    : "border-transparent text-fg-subtle hover:text-fg hover:bg-subtle"
                 }`}
               >
                 <Icon className="w-3.5 h-3.5" />
                 {tab.label}
-                {tab.badge && (
-                  <span className="text-[9px] font-bold px-1.5 py-0.5 rounded-full bg-purple-100 text-purple-700">
-                    {tab.badge}
-                  </span>
-                )}
               </button>
             );
           })}
@@ -500,62 +495,62 @@ export default function CaseWorkspacePage({ params }: { params: Promise<{ id: st
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
           <div className="md:col-span-2 space-y-6">
             {/* Factual Summary Card */}
-            <div className="p-6 rounded-3xl bg-white border border-[#E6DFD5] shadow-xs space-y-3">
+            <div className="p-6 rounded-3xl bg-surface border border-line shadow-xs space-y-3">
               <div className="flex items-center justify-between">
-                <h3 className="font-serif text-base font-bold text-[#1A2B49]">What We Understand</h3>
+                <h3 className="font-serif text-base font-medium text-fg">What We Understand</h3>
                 <ReadAloudButton text={workspace.ai_summary || workspace.description} />
               </div>
-              <p className="text-sm text-[#55524E] leading-relaxed">
+              <p className="text-sm text-fg-muted leading-relaxed">
                 {workspace.ai_summary || workspace.description}
               </p>
             </div>
 
             {/* Urgency & Risk Explanation */}
-            <div className="p-6 rounded-3xl bg-white border border-[#E6DFD5] shadow-xs space-y-2">
-              <h3 className="font-serif text-base font-bold text-[#1A2B49]">AI Urgency Assessment</h3>
-              <p className="text-xs text-[#706E6B] leading-relaxed">
+            <div className="p-6 rounded-3xl bg-surface border border-line shadow-xs space-y-2">
+              <h3 className="font-serif text-base font-medium text-fg">AI Urgency Assessment</h3>
+              <p className="text-xs text-fg-muted leading-relaxed">
                 {workspace.urgency_reason || "Urgency evaluated based on potential financial loss and notice periods."}
               </p>
-              <div className="pt-2 text-[11px] text-[#8C7A63] italic">
+              <div className="pt-2 text-[11px] text-fg-muted italic">
                 * Note: AI-generated urgency assessment is informational and not a formal court determination.
               </div>
             </div>
 
             {/* Desired Outcome */}
             {workspace.desired_outcome && (
-              <div className="p-6 rounded-3xl bg-[#FDFAF5] border border-[#E6DFD5] shadow-xs space-y-2">
-                <h3 className="font-serif text-base font-bold text-[#1A2B49]">Target Outcome</h3>
-                <p className="text-xs text-[#55524E]">{workspace.desired_outcome}</p>
+              <div className="p-6 rounded-3xl bg-surface border border-line shadow-xs space-y-2">
+                <h3 className="font-serif text-base font-medium text-fg">Target Outcome</h3>
+                <p className="text-xs text-fg-muted">{workspace.desired_outcome}</p>
               </div>
             )}
           </div>
 
           {/* Sidebar: Key Parties & Next Steps */}
           <div className="space-y-6">
-            <div className="p-6 rounded-3xl bg-white border border-[#E6DFD5] shadow-xs space-y-4">
-              <h3 className="font-serif text-base font-bold text-[#1A2B49]">People Involved</h3>
+            <div className="p-6 rounded-3xl bg-surface border border-line shadow-xs space-y-4">
+              <h3 className="font-serif text-base font-medium text-fg">People Involved</h3>
               {workspace.people.length > 0 ? (
                 <div className="space-y-2">
                   {workspace.people.map((p) => (
-                    <div key={p.id} className="p-2.5 rounded-xl bg-[#FAF7F2] border border-[#EBE4D8] text-xs">
-                      <p className="font-semibold text-[#1A2B49]">{p.name}</p>
-                      <p className="text-[11px] text-[#706E6B]">{p.role}</p>
+                    <div key={p.id} className="p-2.5 rounded-xl bg-surface border border-line text-xs">
+                      <p className="font-semibold text-fg">{p.name}</p>
+                      <p className="text-[11px] text-fg-muted">{p.role}</p>
                     </div>
                   ))}
                 </div>
               ) : (
-                <p className="text-xs text-[#706E6B]">No other parties recorded yet.</p>
+                <p className="text-xs text-fg-muted">No other parties recorded yet.</p>
               )}
             </div>
 
-            <div className="p-6 rounded-3xl bg-[#1A2B49] text-white shadow-xs space-y-3">
-              <h3 className="font-serif text-base font-bold text-[#FAF7F2]">Recommended Next Action</h3>
-              <p className="text-xs text-[#DDD0BC] leading-relaxed">
+            <div className="p-6 rounded-3xl bg-ink text-on-ink shadow-xs space-y-3">
+              <h3 className="font-serif text-base font-medium text-on-ink">Recommended Next Action</h3>
+              <p className="text-xs text-on-ink leading-relaxed">
                 Organize your receipts and communications in the Evidence Locker, then run Evidence AI to spot any conflicting statements.
               </p>
               <button
                 onClick={() => setActiveTab("evidence")}
-                className="w-full py-2 rounded-xl bg-[#8C6D23] hover:bg-[#A4802B] text-white text-xs font-semibold transition-colors cursor-pointer"
+                className="w-full py-2 rounded-xl bg-ink hover:bg-ink-hover text-on-ink text-xs font-semibold transition-colors cursor-pointer"
               >
                 Go to Evidence Locker →
               </button>
@@ -567,17 +562,17 @@ export default function CaseWorkspacePage({ params }: { params: Promise<{ id: st
       {/* V3 TAB: MULTI-AGENT ORCHESTRATOR */}
       {activeTab === "orchestrator" && (
         <div className="space-y-6">
-          <div className="bg-[#FAF7F2] border border-[#E6DFD5] rounded-3xl p-6 sm:p-8 shadow-xs space-y-6">
+          <div className="bg-surface border border-line rounded-3xl p-6 sm:p-8 shadow-xs space-y-6">
             <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
               <div>
-                <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-[#E6C687]/30 text-[#8C6D23] mb-2 border border-[#E6C687]/50">
+                <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-brand-subtle text-brand mb-2 border border-brand-line">
                   <Cpu className="w-3.5 h-3.5" />
                   Autonomous Indian Legal Swarm
                 </div>
-                <h2 className="font-serif text-2xl font-bold text-[#1A2B49]">
+                <h2 className="font-serif text-2xl font-medium text-fg">
                   Multi-Agent Intelligence Supervisor
                 </h2>
-                <p className="text-xs text-[#55524E] mt-1 max-w-2xl leading-relaxed">
+                <p className="text-xs text-fg-muted mt-1 max-w-2xl leading-relaxed">
                   Coordinates specialized AI agents (Case Chronology, Legal Risk, Evidence Cross-Check, and Bare Acts RAG) with claim-level hallucination firewalling.
                 </p>
               </div>
@@ -593,7 +588,7 @@ export default function CaseWorkspacePage({ params }: { params: Promise<{ id: st
                 ].map((a, i) => (
                   <span
                     key={i}
-                    className="px-2.5 py-1 rounded-lg bg-[#F3EDE3] border border-[#E6DFD5] text-[11px] font-mono text-[#1A2B49]"
+                    className="px-2.5 py-1 rounded-lg bg-subtle border border-line text-[11px] font-mono text-fg"
                   >
                     🤖 {a.name}
                   </span>
@@ -602,19 +597,19 @@ export default function CaseWorkspacePage({ params }: { params: Promise<{ id: st
             </div>
 
             {/* Orchestration Query Box */}
-            <div className="pt-2 border-t border-[#EAE2D5] space-y-3">
+            <div className="pt-2 border-t border-line space-y-3">
               <div className="grid grid-cols-1 sm:grid-cols-4 gap-3">
                 <input
                   type="text"
                   placeholder="Optional custom inquiry (e.g., assess forfeiture risks, check 15-day notice compliance...)"
                   value={orchestratorQuery}
                   onChange={(e) => setOrchestratorQuery(e.target.value)}
-                  className="sm:col-span-3 px-3.5 py-2.5 rounded-xl border border-[#DDD5C7] bg-[#FDFBF7] text-xs text-[#1A2B49] focus:outline-hidden focus:ring-2 focus:ring-[#8C6D23]/30"
+                  className="sm:col-span-3 px-3.5 py-2.5 rounded-xl border border-line bg-surface text-xs text-fg focus:outline-hidden focus:ring-2 focus:ring-brand/30"
                 />
                 <select
                   value={orchestratorLang}
                   onChange={(e) => setOrchestratorLang(e.target.value)}
-                  className="px-3.5 py-2.5 rounded-xl border border-[#DDD5C7] bg-[#FDFBF7] text-xs text-[#1A2B49] focus:outline-hidden"
+                  className="px-3.5 py-2.5 rounded-xl border border-line bg-surface text-xs text-fg focus:outline-hidden"
                 >
                   <option value="en">English (Plain)</option>
                   <option value="hi">हिंदी (Hindi)</option>
@@ -628,16 +623,16 @@ export default function CaseWorkspacePage({ params }: { params: Promise<{ id: st
                 <button
                   onClick={handleRunOrchestrator}
                   disabled={orchestratorLoading}
-                  className="px-5 py-2.5 rounded-xl bg-[#1A2B49] hover:bg-[#111C30] text-white text-xs font-semibold shadow-xs transition-colors cursor-pointer flex items-center gap-2 disabled:opacity-50"
+                  className="px-5 py-2.5 rounded-xl bg-ink hover:bg-ink-hover text-on-ink text-xs font-semibold shadow-xs transition-colors cursor-pointer flex items-center gap-2 disabled:opacity-50"
                 >
                   {orchestratorLoading ? (
                     <>
-                      <Loader2 className="w-4 h-4 animate-spin text-[#E6C687]" />
+                      <Loader2 className="w-4 h-4 animate-spin text-brand" />
                       Supervising 5 Agent Swarm...
                     </>
                   ) : (
                     <>
-                      <Sparkles className="w-4 h-4 text-[#E6C687]" />
+                      <Sparkles className="w-4 h-4 text-brand" />
                       Run Multi-Agent Analysis
                     </>
                   )}
@@ -650,33 +645,33 @@ export default function CaseWorkspacePage({ params }: { params: Promise<{ id: st
           {orchestratorRun && (
             <div className="space-y-6">
               {/* Coordinated Answer Card */}
-              <div className="bg-[#FAF7F2] border border-[#E6DFD5] rounded-3xl p-6 sm:p-8 shadow-xs space-y-4">
-                <div className="flex items-center justify-between pb-3 border-b border-[#EAE2D5]">
+              <div className="bg-surface border border-line rounded-3xl p-6 sm:p-8 shadow-xs space-y-4">
+                <div className="flex items-center justify-between pb-3 border-b border-line">
                   <div className="flex items-center gap-2">
-                    <Scale className="w-5 h-5 text-[#8C6D23]" />
-                    <h3 className="font-serif text-lg font-bold text-[#1A2B49]">
+                    <Scale className="w-5 h-5 text-brand" />
+                    <h3 className="font-serif text-lg font-medium text-fg">
                       Coordinated Multi-Agent Assessment
                     </h3>
                   </div>
-                  <span className="text-[10px] font-mono text-[#706E6B]">
+                  <span className="text-[10px] font-mono text-fg-muted">
                     Run ID: {orchestratorRun.run_id.slice(0, 8)} • Invoked: {orchestratorRun.agents_invoked.join(", ")}
                   </span>
                 </div>
 
-                <div className="text-sm text-[#55524E] leading-relaxed whitespace-pre-wrap">
+                <div className="text-sm text-fg-muted leading-relaxed whitespace-pre-wrap">
                   {orchestratorRun.answer}
                 </div>
               </div>
 
               {/* Claim Grounding Firewall Badges */}
               {orchestratorRun.claim_groundings && orchestratorRun.claim_groundings.length > 0 && (
-                <div className="bg-[#FAF7F2] border border-[#E6DFD5] rounded-3xl p-6 shadow-xs space-y-4">
+                <div className="bg-surface border border-line rounded-3xl p-6 shadow-xs space-y-4">
                   <div className="flex items-center justify-between">
                     <div>
-                      <h4 className="font-serif text-base font-bold text-[#1A2B49]">
+                      <h4 className="font-serif text-base font-medium text-fg">
                         Claim-Level Hallucination Firewall
                       </h4>
-                      <p className="text-xs text-[#706E6B]">
+                      <p className="text-xs text-fg-muted">
                         Every statement classified by origin to prevent AI confabulation in Indian law.
                       </p>
                     </div>
@@ -685,28 +680,28 @@ export default function CaseWorkspacePage({ params }: { params: Promise<{ id: st
                   <div className="space-y-2.5">
                     {orchestratorRun.claim_groundings.map((cg, idx) => {
                       const badgeStyles: Record<string, string> = {
-                        "USER PROVIDED": "bg-blue-100 text-blue-800 border-blue-200",
-                        "DOCUMENT DERIVED": "bg-emerald-100 text-emerald-800 border-emerald-200",
-                        "LEGAL SOURCE DERIVED": "bg-purple-100 text-purple-800 border-purple-200",
-                        "AI INFERENCE": "bg-amber-100 text-amber-800 border-amber-200",
-                        "UNCERTAIN": "bg-orange-100 text-orange-800 border-orange-200",
+                        "USER PROVIDED": "bg-brand-subtle text-brand border-brand-line",
+                        "DOCUMENT DERIVED": "bg-success-subtle text-success border-success-line",
+                        "LEGAL SOURCE DERIVED": "bg-brand-subtle text-brand border-brand-line",
+                        "AI INFERENCE": "bg-warning-subtle text-warning border-warning-line",
+                        "UNCERTAIN": "bg-warning-subtle text-warning border-warning-line",
                       };
                       return (
                         <div
                           key={idx}
-                          className="p-3 rounded-xl bg-[#FDFBF7] border border-[#E6DFD5] flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs"
+                          className="p-3 rounded-xl bg-surface border border-line flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs"
                         >
                           <div className="space-y-0.5">
-                            <span className="text-[#1A2B49] font-medium block">{cg.claim}</span>
+                            <span className="text-fg font-medium block">{cg.claim}</span>
                             {cg.source_reference && (
-                              <span className="text-[11px] text-[#706E6B]">
+                              <span className="text-[11px] text-fg-muted">
                                 Source: {cg.source_reference}
                               </span>
                             )}
                           </div>
                           <span
                             className={`shrink-0 px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider border ${
-                              badgeStyles[cg.grounding_type] || "bg-gray-100 text-gray-700"
+                              badgeStyles[cg.grounding_type] || "bg-subtle text-fg-muted"
                             }`}
                           >
                             {cg.grounding_type} ({Math.round(cg.confidence * 100)}%)
@@ -720,14 +715,14 @@ export default function CaseWorkspacePage({ params }: { params: Promise<{ id: st
 
               {/* Actionable Next Steps */}
               {orchestratorRun.suggested_next_steps && orchestratorRun.suggested_next_steps.length > 0 && (
-                <div className="bg-[#FAF7F2] border border-[#E6DFD5] rounded-3xl p-6 shadow-xs space-y-3">
-                  <h4 className="font-serif text-base font-bold text-[#1A2B49]">
+                <div className="bg-surface border border-line rounded-3xl p-6 shadow-xs space-y-3">
+                  <h4 className="font-serif text-base font-medium text-fg">
                     Recommended Procedural Steps
                   </h4>
-                  <ul className="space-y-2 text-xs text-[#55524E]">
+                  <ul className="space-y-2 text-xs text-fg-muted">
                     {orchestratorRun.suggested_next_steps.map((step, idx) => (
                       <li key={idx} className="flex items-start gap-2">
-                        <CheckCircle2 className="w-4 h-4 text-[#15803D] shrink-0 mt-0.5" />
+                        <CheckCircle2 className="w-4 h-4 text-success shrink-0 mt-0.5" />
                         <span>{step}</span>
                       </li>
                     ))}
@@ -736,7 +731,7 @@ export default function CaseWorkspacePage({ params }: { params: Promise<{ id: st
               )}
 
               {/* Disclaimer */}
-              <div className="p-4 rounded-2xl bg-[#FFFDF9] border border-[#E6DFD5] text-[11px] text-[#706E6B] italic">
+              <div className="p-4 rounded-2xl bg-surface border border-line text-[11px] text-fg-muted italic">
                 * {orchestratorRun.disclaimer}
               </div>
             </div>
@@ -749,17 +744,17 @@ export default function CaseWorkspacePage({ params }: { params: Promise<{ id: st
         <div className="space-y-6">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div>
-              <h2 className="font-serif text-xl font-bold text-[#1A2B49]">
+              <h2 className="font-serif text-xl font-medium text-fg">
                 Verified Fact Store & Contradiction Audit
               </h2>
-              <p className="text-xs text-[#706E6B]">
+              <p className="text-xs text-fg-muted">
                 Key factual anchors confirmed from contracts, receipts, and correspondence.
               </p>
             </div>
             <button
               onClick={handleAuditContradictions}
               disabled={auditingContradictions}
-              className="px-4 py-2 rounded-xl bg-[#1A2B49] text-white text-xs font-semibold hover:bg-[#111C30] flex items-center gap-2 transition-colors cursor-pointer shadow-xs disabled:opacity-50"
+              className="px-4 py-2 rounded-xl bg-ink text-on-ink text-xs font-semibold hover:bg-ink-hover flex items-center gap-2 transition-colors cursor-pointer shadow-xs disabled:opacity-50"
             >
               {auditingContradictions ? (
                 <>
@@ -768,7 +763,7 @@ export default function CaseWorkspacePage({ params }: { params: Promise<{ id: st
                 </>
               ) : (
                 <>
-                  <AlertCircle className="w-3.5 h-3.5 text-[#E6C687]" />
+                  <AlertCircle className="w-3.5 h-3.5 text-brand" />
                   Audit Statement Contradictions
                 </>
               )}
@@ -777,15 +772,15 @@ export default function CaseWorkspacePage({ params }: { params: Promise<{ id: st
 
           {/* Contradiction Alert Card */}
           {contradictions && (
-            <div className="bg-[#FAF7F2] border border-[#E6DFD5] rounded-3xl p-6 shadow-xs space-y-4">
-              <div className="flex items-center justify-between pb-3 border-b border-[#EAE2D5]">
+            <div className="bg-surface border border-line rounded-3xl p-6 shadow-xs space-y-4">
+              <div className="flex items-center justify-between pb-3 border-b border-line">
                 <div className="flex items-center gap-2">
-                  <AlertTriangle className="w-5 h-5 text-[#8C6D23]" />
-                  <h3 className="font-serif text-base font-bold text-[#1A2B49]">
+                  <AlertTriangle className="w-5 h-5 text-brand" />
+                  <h3 className="font-serif text-base font-medium text-fg">
                     Neutral Discrepancy Findings ({contradictions.total_discrepancies})
                   </h3>
                 </div>
-                <span className="text-[11px] text-[#706E6B]">Non-Accusatory Audit</span>
+                <span className="text-[11px] text-fg-muted">Non-Accusatory Audit</span>
               </div>
 
               {contradictions.discrepancies.length > 0 ? (
@@ -793,38 +788,38 @@ export default function CaseWorkspacePage({ params }: { params: Promise<{ id: st
                   {contradictions.discrepancies.map((disc, idx) => (
                     <div
                       key={idx}
-                      className="p-4 rounded-xl bg-[#FDFBF7] border border-[#E6DFD5] space-y-2 text-xs"
+                      className="p-4 rounded-xl bg-surface border border-line space-y-2 text-xs"
                     >
                       <div className="flex items-center justify-between">
-                        <strong className="text-[#1A2B49] font-semibold">{disc.nature}</strong>
+                        <strong className="text-fg font-semibold">{disc.nature}</strong>
                         <span
                           className={`text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded ${
                             disc.severity === "critical"
-                              ? "bg-red-100 text-red-800"
-                              : "bg-amber-100 text-amber-800"
+                              ? "bg-danger-subtle text-danger"
+                              : "bg-warning-subtle text-warning"
                           }`}
                         >
                           {disc.severity} discrepancy
                         </span>
                       </div>
-                      <div className="grid grid-cols-1 md:grid-cols-2 gap-3 text-[#55524E]">
-                        <div className="p-2.5 rounded-lg bg-[#FAF7F2] border border-[#EAE2D5]">
-                          <span className="text-[10px] font-bold uppercase text-[#706E6B] block">Source: {disc.source_a}</span>
+                      <div className="grid grid-cols-1 md:grid-cols-2 gap-3 text-fg-muted">
+                        <div className="p-2.5 rounded-lg bg-surface border border-line">
+                          <span className="text-[10px] font-bold uppercase text-fg-muted block">Source: {disc.source_a}</span>
                           <p className="mt-0.5">{disc.claim_or_statement}</p>
                         </div>
-                        <div className="p-2.5 rounded-lg bg-[#FAF7F2] border border-[#EAE2D5]">
-                          <span className="text-[10px] font-bold uppercase text-[#706E6B] block">Source: {disc.source_b}</span>
+                        <div className="p-2.5 rounded-lg bg-surface border border-line">
+                          <span className="text-[10px] font-bold uppercase text-fg-muted block">Source: {disc.source_b}</span>
                           <p className="mt-0.5">{disc.conflicting_statement}</p>
                         </div>
                       </div>
-                      <p className="text-[11px] text-[#8C6D23] font-medium pt-1">
+                      <p className="text-[11px] text-brand font-medium pt-1">
                         Observation: {disc.neutral_observation}
                       </p>
                     </div>
                   ))}
                 </div>
               ) : (
-                <p className="text-xs text-[#15803D] flex items-center gap-1.5">
+                <p className="text-xs text-success flex items-center gap-1.5">
                   <CheckCircle2 className="w-4 h-4" />
                   No factual contradictions detected between statements and uploaded documents.
                 </p>
@@ -835,9 +830,9 @@ export default function CaseWorkspacePage({ params }: { params: Promise<{ id: st
           {/* Add Fact Form */}
           <form
             onSubmit={handleAddFact}
-            className="p-5 rounded-2xl bg-[#FDFBF7] border border-[#E6DFD5] space-y-3"
+            className="p-5 rounded-2xl bg-surface border border-line space-y-3"
           >
-            <h4 className="font-serif text-sm font-bold text-[#1A2B49]">
+            <h4 className="font-serif text-sm font-medium text-fg">
               Add Factual Anchor to Case Store
             </h4>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -847,7 +842,7 @@ export default function CaseWorkspacePage({ params }: { params: Promise<{ id: st
                 placeholder="Fact Key (e.g. monthly_rent, notice_period_days, vacating_date)"
                 value={newFactKey}
                 onChange={(e) => setNewFactKey(e.target.value)}
-                className="px-3 py-2 rounded-xl border border-[#DDD5C7] bg-white text-xs text-[#1A2B49]"
+                className="px-3 py-2 rounded-xl border border-line bg-surface text-xs text-fg"
               />
               <input
                 type="text"
@@ -855,13 +850,13 @@ export default function CaseWorkspacePage({ params }: { params: Promise<{ id: st
                 placeholder="Fact Value (e.g. ₹28,000 / month, 30 days, 15 Oct 2024)"
                 value={newFactVal}
                 onChange={(e) => setNewFactVal(e.target.value)}
-                className="px-3 py-2 rounded-xl border border-[#DDD5C7] bg-white text-xs text-[#1A2B49]"
+                className="px-3 py-2 rounded-xl border border-line bg-surface text-xs text-fg"
               />
             </div>
             <div className="flex justify-end">
               <button
                 type="submit"
-                className="px-4 py-2 rounded-xl bg-[#1A2B49] text-white text-xs font-semibold hover:bg-[#111C30]"
+                className="px-4 py-2 rounded-xl bg-ink text-on-ink text-xs font-semibold hover:bg-ink-hover"
               >
                 Save Fact
               </button>
@@ -869,9 +864,9 @@ export default function CaseWorkspacePage({ params }: { params: Promise<{ id: st
           </form>
 
           {/* Fact Store Items Table */}
-          <div className="bg-[#FAF7F2] rounded-2xl border border-[#E6DFD5] overflow-hidden shadow-xs">
+          <div className="bg-surface rounded-2xl border border-line overflow-hidden shadow-xs">
             <table className="w-full text-left text-xs">
-              <thead className="bg-[#F7F2E8] border-b border-[#E6DFD5] text-[#706E6B] font-semibold">
+              <thead className="bg-canvas border-b border-line text-fg-muted font-semibold">
                 <tr>
                   <th className="p-3.5">Fact Identifier</th>
                   <th className="p-3.5">Verified Value</th>
@@ -879,15 +874,15 @@ export default function CaseWorkspacePage({ params }: { params: Promise<{ id: st
                   <th className="p-3.5">Status</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#EAE2D5] text-[#55524E]">
+              <tbody className="divide-y divide-line text-fg-muted">
                 {facts.length > 0 ? (
                   facts.map((f) => (
-                    <tr key={f.id} className="hover:bg-[#FDFBF7]">
-                      <td className="p-3.5 font-mono font-medium text-[#1A2B49]">{f.fact_key}</td>
+                    <tr key={f.id} className="hover:bg-subtle">
+                      <td className="p-3.5 font-mono font-medium text-fg">{f.fact_key}</td>
                       <td className="p-3.5 font-medium">{f.fact_value}</td>
-                      <td className="p-3.5 capitalize text-[#706E6B]">{f.source_type}</td>
+                      <td className="p-3.5 capitalize text-fg-muted">{f.source_type}</td>
                       <td className="p-3.5">
-                        <span className="inline-flex items-center gap-1 text-[11px] text-[#15803D] font-medium">
+                        <span className="inline-flex items-center gap-1 text-[11px] text-success font-medium">
                           <CheckCircle2 className="w-3.5 h-3.5" />
                           Verified
                         </span>
@@ -896,7 +891,7 @@ export default function CaseWorkspacePage({ params }: { params: Promise<{ id: st
                   ))
                 ) : (
                   <tr>
-                    <td colSpan={4} className="p-6 text-center text-[#706E6B]">
+                    <td colSpan={4} className="p-6 text-center text-fg-muted">
                       No facts recorded in store yet. Add key amounts, dates, and terms above.
                     </td>
                   </tr>
@@ -912,10 +907,10 @@ export default function CaseWorkspacePage({ params }: { params: Promise<{ id: st
         <div className="space-y-6">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div>
-              <h2 className="font-serif text-xl font-bold text-[#1A2B49]">
+              <h2 className="font-serif text-xl font-medium text-fg">
                 Statutory Limitation & Procedural Deadlines
               </h2>
-              <p className="text-xs text-[#706E6B]">
+              <p className="text-xs text-fg-muted">
                 Track mandatory statutory notice periods and court limitation periods under Indian law.
               </p>
             </div>
@@ -924,9 +919,9 @@ export default function CaseWorkspacePage({ params }: { params: Promise<{ id: st
           {/* Add Deadline Form */}
           <form
             onSubmit={handleAddDeadline}
-            className="p-5 rounded-2xl bg-[#FDFBF7] border border-[#E6DFD5] space-y-3"
+            className="p-5 rounded-2xl bg-surface border border-line space-y-3"
           >
-            <h4 className="font-serif text-sm font-bold text-[#1A2B49]">
+            <h4 className="font-serif text-sm font-medium text-fg">
               Track New Statutory Deadline or Notice
             </h4>
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
@@ -936,27 +931,27 @@ export default function CaseWorkspacePage({ params }: { params: Promise<{ id: st
                 placeholder="Deadline Title (e.g. 15-day notice reply window)"
                 value={newDeadlineTitle}
                 onChange={(e) => setNewDeadlineTitle(e.target.value)}
-                className="px-3 py-2 rounded-xl border border-[#DDD5C7] bg-white text-xs text-[#1A2B49]"
+                className="px-3 py-2 rounded-xl border border-line bg-surface text-xs text-fg"
               />
               <input
                 type="date"
                 required
                 value={newDeadlineDate}
                 onChange={(e) => setNewDeadlineDate(e.target.value)}
-                className="px-3 py-2 rounded-xl border border-[#DDD5C7] bg-white text-xs text-[#1A2B49]"
+                className="px-3 py-2 rounded-xl border border-line bg-surface text-xs text-fg"
               />
               <input
                 type="text"
                 placeholder="Statutory Basis (e.g. Limitation Act 1963)"
                 value={newDeadlineStatute}
                 onChange={(e) => setNewDeadlineStatute(e.target.value)}
-                className="px-3 py-2 rounded-xl border border-[#DDD5C7] bg-white text-xs text-[#1A2B49]"
+                className="px-3 py-2 rounded-xl border border-line bg-surface text-xs text-fg"
               />
             </div>
             <div className="flex justify-end">
               <button
                 type="submit"
-                className="px-4 py-2 rounded-xl bg-[#1A2B49] text-white text-xs font-semibold hover:bg-[#111C30]"
+                className="px-4 py-2 rounded-xl bg-ink text-on-ink text-xs font-semibold hover:bg-ink-hover"
               >
                 Track Deadline
               </button>
@@ -973,30 +968,30 @@ export default function CaseWorkspacePage({ params }: { params: Promise<{ id: st
                     key={d.id}
                     className={`p-4 rounded-2xl border flex flex-col sm:flex-row sm:items-center justify-between gap-4 transition-all ${
                       d.is_completed
-                        ? "bg-[#F3EDE3] border-[#E6DFD5] opacity-60"
+                        ? "bg-subtle border-line opacity-60"
                         : isUrgent
-                        ? "bg-[#FFF5F5] border-[#FECDCD]"
-                        : "bg-[#FDFBF7] border-[#E6DFD5]"
+                        ? "bg-danger-subtle border-danger-line"
+                        : "bg-surface border-line"
                     }`}
                   >
                     <div className="space-y-1">
                       <div className="flex items-center gap-2">
-                        <span className={`text-sm font-bold ${d.is_completed ? "line-through text-[#706E6B]" : "text-[#1A2B49]"}`}>
+                        <span className={`text-sm font-bold ${d.is_completed ? "line-through text-fg-muted" : "text-fg"}`}>
                           {d.title}
                         </span>
                         {d.statutory_basis && (
-                          <span className="text-[10px] font-semibold px-2 py-0.5 rounded bg-[#F7F2E8] text-[#8C6D23] border border-[#E6DFD5]">
+                          <span className="text-[10px] font-semibold px-2 py-0.5 rounded bg-canvas text-brand border border-line">
                             {d.statutory_basis}
                           </span>
                         )}
                         {d.is_uncertain && (
-                          <span className="text-[10px] text-amber-800 bg-amber-100 px-2 py-0.5 rounded">
+                          <span className="text-[10px] text-warning bg-warning-subtle px-2 py-0.5 rounded">
                             Uncertain Date
                           </span>
                         )}
                       </div>
-                      <p className="text-xs text-[#706E6B]">
-                        Due Date: <strong className="text-[#1A2B49]">{new Date(d.due_date).toLocaleDateString()}</strong> • {d.days_remaining > 0 ? `${d.days_remaining} days remaining` : "Expired"}
+                      <p className="text-xs text-fg-muted">
+                        Due Date: <strong className="text-fg">{new Date(d.due_date).toLocaleDateString()}</strong> • {d.days_remaining > 0 ? `${d.days_remaining} days remaining` : "Expired"}
                       </p>
                     </div>
 
@@ -1005,8 +1000,8 @@ export default function CaseWorkspacePage({ params }: { params: Promise<{ id: st
                         onClick={() => handleToggleDeadline(d.id, d.is_completed)}
                         className={`px-3 py-1.5 rounded-xl text-xs font-semibold cursor-pointer transition-colors ${
                           d.is_completed
-                            ? "bg-[#E6DFD5] text-[#55524E]"
-                            : "bg-[#1A2B49] text-white hover:bg-[#111C30]"
+                            ? "bg-line text-fg-muted"
+                            : "bg-ink text-on-ink hover:bg-ink-hover"
                         }`}
                       >
                         {d.is_completed ? "Completed ✓" : "Mark Complete"}
@@ -1016,7 +1011,7 @@ export default function CaseWorkspacePage({ params }: { params: Promise<{ id: st
                 );
               })
             ) : (
-              <div className="p-8 text-center text-xs text-[#706E6B] bg-[#FAF7F2] rounded-2xl border border-[#E6DFD5]">
+              <div className="p-8 text-center text-xs text-fg-muted bg-surface rounded-2xl border border-line">
                 No statutory deadlines tracked for this case yet.
               </div>
             )}
@@ -1029,20 +1024,20 @@ export default function CaseWorkspacePage({ params }: { params: Promise<{ id: st
         <div className="space-y-6">
           <div className="flex items-center justify-between">
             <div>
-              <h2 className="font-serif text-lg font-bold text-[#1A2B49]">Case Chronology & Milestones</h2>
-              <p className="text-xs text-[#706E6B]">Key events extracted from agreements, notices, and user dates.</p>
+              <h2 className="font-serif text-lg font-medium text-fg">Case Chronology & Milestones</h2>
+              <p className="text-xs text-fg-muted">Key events extracted from agreements, notices, and user dates.</p>
             </div>
             <div className="flex items-center gap-2">
               <button
                 onClick={handleExtractTimeline}
-                className="px-3.5 py-1.5 rounded-xl bg-[#F7F2E8] border border-[#DDD5C7] text-xs font-semibold text-[#1A2B49] hover:bg-[#EFE8DD] flex items-center gap-1.5 transition-colors cursor-pointer"
+                className="px-3.5 py-1.5 rounded-xl bg-canvas border border-line text-xs font-semibold text-fg hover:bg-hover flex items-center gap-1.5 transition-colors cursor-pointer"
               >
-                <Sparkles className="w-3.5 h-3.5 text-[#8C6D23]" />
+                <Sparkles className="w-3.5 h-3.5 text-brand" />
                 <span>AI Extract Milestones</span>
               </button>
               <button
                 onClick={() => setShowAddEvent(true)}
-                className="px-3.5 py-1.5 rounded-xl bg-[#1A2B49] text-white text-xs font-semibold hover:bg-[#111C30] flex items-center gap-1.5 transition-colors cursor-pointer"
+                className="px-3.5 py-1.5 rounded-xl bg-ink text-on-ink text-xs font-semibold hover:bg-ink-hover flex items-center gap-1.5 transition-colors cursor-pointer"
               >
                 <Plus className="w-3.5 h-3.5" />
                 <span>Add Event</span>
@@ -1052,51 +1047,51 @@ export default function CaseWorkspacePage({ params }: { params: Promise<{ id: st
 
           {/* Add Event Form Modal/Drawer */}
           {showAddEvent && (
-            <form onSubmit={handleAddEventSubmit} className="p-6 rounded-3xl bg-white border border-[#C8B99A] shadow-md space-y-4">
-              <h3 className="font-serif text-base font-bold text-[#1A2B49]">Add Timeline Milestone</h3>
+            <form onSubmit={handleAddEventSubmit} className="p-6 rounded-3xl bg-surface border border-line-strong shadow-md space-y-4">
+              <h3 className="font-serif text-base font-medium text-fg">Add Timeline Milestone</h3>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-xs font-semibold text-[#55524E] mb-1">Event Title</label>
+                  <label className="block text-xs font-semibold text-fg-muted mb-1">Event Title</label>
                   <input
                     type="text"
                     required
                     value={newEventTitle}
                     onChange={(e) => setNewEventTitle(e.target.value)}
                     placeholder="e.g., Security deposit transfer / Move-out date"
-                    className="w-full p-2.5 rounded-xl border border-[#DDD5C7] bg-[#FDFAF5] text-xs text-[#1A2B49]"
+                    className="w-full p-2.5 rounded-xl border border-line bg-surface text-xs text-fg"
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-semibold text-[#55524E] mb-1">Date</label>
+                  <label className="block text-xs font-semibold text-fg-muted mb-1">Date</label>
                   <input
                     type="date"
                     value={newEventDate}
                     onChange={(e) => setNewEventDate(e.target.value)}
-                    className="w-full p-2.5 rounded-xl border border-[#DDD5C7] bg-[#FDFAF5] text-xs text-[#1A2B49]"
+                    className="w-full p-2.5 rounded-xl border border-line bg-surface text-xs text-fg"
                   />
                 </div>
               </div>
               <div>
-                <label className="block text-xs font-semibold text-[#55524E] mb-1">Description</label>
+                <label className="block text-xs font-semibold text-fg-muted mb-1">Description</label>
                 <textarea
                   rows={2}
                   value={newEventDesc}
                   onChange={(e) => setNewEventDesc(e.target.value)}
                   placeholder="Details of what took place..."
-                  className="w-full p-2.5 rounded-xl border border-[#DDD5C7] bg-[#FDFAF5] text-xs text-[#1A2B49]"
+                  className="w-full p-2.5 rounded-xl border border-line bg-surface text-xs text-fg"
                 />
               </div>
               <div className="flex justify-end gap-2">
                 <button
                   type="button"
                   onClick={() => setShowAddEvent(false)}
-                  className="px-3 py-1.5 rounded-xl text-xs text-[#55524E] hover:bg-[#F2ECE3]"
+                  className="px-3 py-1.5 rounded-xl text-xs text-fg-muted hover:bg-hover"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
-                  className="px-4 py-1.5 rounded-xl bg-[#1A2B49] text-white text-xs font-semibold"
+                  className="px-4 py-1.5 rounded-xl bg-ink text-on-ink text-xs font-semibold"
                 >
                   Save Milestone
                 </button>
@@ -1106,31 +1101,31 @@ export default function CaseWorkspacePage({ params }: { params: Promise<{ id: st
 
           {/* Chronological Event List */}
           {workspace.timeline.length > 0 ? (
-            <div className="relative pl-7 ml-4 space-y-6 before:absolute before:left-2 before:top-2 before:bottom-2 before:w-[2px] before:bg-gradient-to-b before:from-indigo-500 before:via-purple-500 before:to-cyan-500">
+            <div className="relative pl-7 ml-4 space-y-6 before:absolute before:left-2 before:top-2 before:bottom-2 before:w-[2px] before:bg-brand ">
               {workspace.timeline.map((ev, idx) => (
                 <div key={ev.id || idx} className="relative group">
-                  <div className="absolute -left-[27px] top-2 w-4 h-4 rounded-full bg-gradient-to-tr from-indigo-600 to-purple-600 border-2 border-white shadow-sm ring-2 ring-indigo-200" />
-                  <div className="p-5 rounded-2xl bg-white border border-slate-200 shadow-xs hover:shadow-sm hover:border-indigo-200 transition-all space-y-2">
+                  <div className="absolute -left-[27px] top-2 w-4 h-4 rounded-full bg-brand border-2 border-line shadow-sm ring-2 ring-brand" />
+                  <div className="p-5 rounded-2xl bg-surface border border-line shadow-xs hover:shadow-sm hover:border-brand-line transition-all space-y-2">
                     <div className="flex items-center justify-between">
-                      <span className="text-xs font-mono font-bold text-indigo-700 bg-indigo-50 px-2.5 py-0.5 rounded-full border border-indigo-200">
+                      <span className="text-xs font-mono font-bold text-brand bg-brand-subtle px-2.5 py-0.5 rounded-full border border-brand-line">
                         {ev.date_display || ev.event_date || "Approximate"}
                         {ev.is_approximate ? " (Approx)" : ""}
                       </span>
-                      <span className="text-[11px] text-slate-500 bg-slate-100 px-2 py-0.5 rounded-md">
+                      <span className="text-[11px] text-fg-subtle bg-subtle px-2 py-0.5 rounded-md">
                         Source: {ev.source || "User"}
                       </span>
                     </div>
-                    <h4 className="font-serif font-bold text-base text-slate-900">{ev.title}</h4>
-                    {ev.description && <p className="text-xs text-slate-600 leading-relaxed font-sans">{ev.description}</p>}
+                    <h4 className="font-serif font-medium text-base text-fg">{ev.title}</h4>
+                    {ev.description && <p className="text-xs text-fg-muted leading-relaxed font-sans">{ev.description}</p>}
                   </div>
                 </div>
               ))}
             </div>
           ) : (
-            <div className="p-12 rounded-3xl bg-white border border-slate-200 text-center space-y-2 shadow-xs">
-              <Clock className="w-8 h-8 text-purple-400 mx-auto stroke-[1.5]" />
-              <h4 className="font-serif font-bold text-slate-900 text-base">No timeline milestones yet</h4>
-              <p className="text-xs text-slate-500">Click &quot;Add Event&quot; or &quot;AI Extract Milestones&quot; to build the chronology.</p>
+            <div className="p-12 rounded-3xl bg-surface border border-line text-center space-y-2 shadow-xs">
+              <Clock className="w-8 h-8 text-brand mx-auto stroke-[1.5]" />
+              <h4 className="font-serif font-medium text-fg text-base">No timeline milestones yet</h4>
+              <p className="text-xs text-fg-subtle">Click &quot;Add Event&quot; or &quot;AI Extract Milestones&quot; to build the chronology.</p>
             </div>
           )}
         </div>
@@ -1141,21 +1136,21 @@ export default function CaseWorkspacePage({ params }: { params: Promise<{ id: st
         <div className="space-y-6">
           <div className="flex items-center justify-between">
             <div>
-              <h2 className="font-serif text-lg font-bold text-[#1A2B49]">Evidence Locker</h2>
-              <p className="text-xs text-[#706E6B]">Preserve receipts, screenshots, agreements, and notices.</p>
+              <h2 className="font-serif text-lg font-medium text-fg">Evidence Locker</h2>
+              <p className="text-xs text-fg-muted">Preserve receipts, screenshots, agreements, and notices.</p>
             </div>
             <div className="flex items-center gap-2">
               <button
                 onClick={handleAnalyzeEvidence}
                 disabled={analyzingEvidence || workspace.evidence.length === 0}
-                className="px-3.5 py-1.5 rounded-xl bg-[#8C6D23] text-white text-xs font-semibold hover:bg-[#73581B] flex items-center gap-1.5 transition-colors cursor-pointer disabled:opacity-50"
+                className="px-3.5 py-1.5 rounded-xl bg-ink text-on-ink text-xs font-semibold hover:bg-ink-hover flex items-center gap-1.5 transition-colors cursor-pointer disabled:opacity-50"
               >
                 {analyzingEvidence ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Sparkles className="w-3.5 h-3.5" />}
                 <span>Analyze Evidence with AI</span>
               </button>
               <button
                 onClick={() => setShowAddEvidence(true)}
-                className="px-3.5 py-1.5 rounded-xl bg-[#1A2B49] text-white text-xs font-semibold hover:bg-[#111C30] flex items-center gap-1.5 transition-colors cursor-pointer"
+                className="px-3.5 py-1.5 rounded-xl bg-ink text-on-ink text-xs font-semibold hover:bg-ink-hover flex items-center gap-1.5 transition-colors cursor-pointer"
               >
                 <Plus className="w-3.5 h-3.5" />
                 <span>Add Record</span>
@@ -1165,26 +1160,26 @@ export default function CaseWorkspacePage({ params }: { params: Promise<{ id: st
 
           {/* Add Evidence Modal */}
           {showAddEvidence && (
-            <form onSubmit={handleAddEvidenceSubmit} className="p-6 rounded-3xl bg-white border border-[#C8B99A] shadow-md space-y-4">
-              <h3 className="font-serif text-base font-bold text-[#1A2B49]">Add Evidence Record</h3>
+            <form onSubmit={handleAddEvidenceSubmit} className="p-6 rounded-3xl bg-surface border border-line-strong shadow-md space-y-4">
+              <h3 className="font-serif text-base font-medium text-fg">Add Evidence Record</h3>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-xs font-semibold text-[#55524E] mb-1">Evidence Title</label>
+                  <label className="block text-xs font-semibold text-fg-muted mb-1">Evidence Title</label>
                   <input
                     type="text"
                     required
                     value={newEvidenceName}
                     onChange={(e) => setNewEvidenceName(e.target.value)}
                     placeholder="e.g., Security deposit transfer receipt #104"
-                    className="w-full p-2.5 rounded-xl border border-[#DDD5C7] bg-[#FDFAF5] text-xs text-[#1A2B49]"
+                    className="w-full p-2.5 rounded-xl border border-line bg-surface text-xs text-fg"
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-semibold text-[#55524E] mb-1">Evidence Type</label>
+                  <label className="block text-xs font-semibold text-fg-muted mb-1">Evidence Type</label>
                   <select
                     value={newEvidenceType}
                     onChange={(e) => setNewEvidenceType(e.target.value)}
-                    className="w-full p-2.5 rounded-xl border border-[#DDD5C7] bg-[#FDFAF5] text-xs text-[#1A2B49]"
+                    className="w-full p-2.5 rounded-xl border border-line bg-surface text-xs text-fg"
                   >
                     <option value="receipt">Payment Receipt / Bank Statement</option>
                     <option value="screenshot">WhatsApp / Text Screenshot</option>
@@ -1198,13 +1193,13 @@ export default function CaseWorkspacePage({ params }: { params: Promise<{ id: st
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-[#55524E] mb-1">Description & What It Demonstrates</label>
+                <label className="block text-xs font-semibold text-fg-muted mb-1">Description & What It Demonstrates</label>
                 <textarea
                   rows={3}
                   value={newEvidenceDesc}
                   onChange={(e) => setNewEvidenceDesc(e.target.value)}
                   placeholder="e.g., Shows Rs 45,000 sent from HDFC account to landlord on 1st Jan 2026 with remark 'deposit'..."
-                  className="w-full p-2.5 rounded-xl border border-[#DDD5C7] bg-[#FDFAF5] text-xs text-[#1A2B49]"
+                  className="w-full p-2.5 rounded-xl border border-line bg-surface text-xs text-fg"
                 />
               </div>
 
@@ -1212,13 +1207,13 @@ export default function CaseWorkspacePage({ params }: { params: Promise<{ id: st
                 <button
                   type="button"
                   onClick={() => setShowAddEvidence(false)}
-                  className="px-3 py-1.5 rounded-xl text-xs text-[#55524E] hover:bg-[#F2ECE3]"
+                  className="px-3 py-1.5 rounded-xl text-xs text-fg-muted hover:bg-hover"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
-                  className="px-4 py-1.5 rounded-xl bg-[#1A2B49] text-white text-xs font-semibold"
+                  className="px-4 py-1.5 rounded-xl bg-ink text-on-ink text-xs font-semibold"
                 >
                   Save Evidence
                 </button>
@@ -1228,55 +1223,55 @@ export default function CaseWorkspacePage({ params }: { params: Promise<{ id: st
 
           {/* Evidence AI Analysis Output (if available) */}
           {evidenceAnalysis && (
-            <div className="p-6 rounded-3xl bg-[#FAF7F2] border border-[#DDD5C7] shadow-xs space-y-4">
+            <div className="p-6 rounded-3xl bg-surface border border-line shadow-xs space-y-4">
               <div className="flex items-center gap-2">
-                <Sparkles className="w-5 h-5 text-[#8C6D23]" />
-                <h3 className="font-serif text-base font-bold text-[#1A2B49]">AI Evidence Assessment</h3>
+                <Sparkles className="w-5 h-5 text-brand" />
+                <h3 className="font-serif text-base font-medium text-fg">AI Evidence Assessment</h3>
               </div>
-              <p className="text-xs text-[#55524E] italic leading-relaxed">
+              <p className="text-xs text-fg-muted italic leading-relaxed">
                 &quot;{evidenceAnalysis.overall_assessment}&quot;
               </p>
 
               <div className="grid grid-cols-1 md:grid-cols-3 gap-4 pt-2">
                 {/* Supporting */}
-                <div className="p-4 rounded-2xl bg-emerald-50/70 border border-emerald-200 space-y-2">
-                  <h4 className="text-xs font-bold text-emerald-800 flex items-center gap-1.5">
-                    <CheckCircle2 className="w-4 h-4 text-emerald-600" /> Evidence Supporting You
+                <div className="p-4 rounded-2xl bg-success-subtle border border-success-line space-y-2">
+                  <h4 className="text-xs font-bold text-success flex items-center gap-1.5">
+                    <CheckCircle2 className="w-4 h-4 text-success" /> Evidence Supporting You
                   </h4>
                   {evidenceAnalysis.supporting_evidence.map((s, idx) => (
-                    <div key={idx} className="text-[11px] text-emerald-950 space-y-0.5">
+                    <div key={idx} className="text-[11px] text-success space-y-0.5">
                       <p className="font-semibold">{s.evidence_id}</p>
                       <p>{s.observation}</p>
                     </div>
                   ))}
                   {evidenceAnalysis.supporting_evidence.length === 0 && (
-                    <p className="text-[11px] text-emerald-800 italic">None logged yet.</p>
+                    <p className="text-[11px] text-success italic">None logged yet.</p>
                   )}
                 </div>
 
                 {/* Conflicting */}
-                <div className="p-4 rounded-2xl bg-amber-50/70 border border-amber-200 space-y-2">
-                  <h4 className="text-xs font-bold text-amber-800 flex items-center gap-1.5">
-                    <AlertTriangle className="w-4 h-4 text-amber-600" /> Potential Conflicts / Counter-Claims
+                <div className="p-4 rounded-2xl bg-warning-subtle border border-warning-line space-y-2">
+                  <h4 className="text-xs font-bold text-warning flex items-center gap-1.5">
+                    <AlertTriangle className="w-4 h-4 text-warning" /> Potential Conflicts / Counter-Claims
                   </h4>
                   {evidenceAnalysis.potential_conflicting_evidence.map((c, idx) => (
-                    <div key={idx} className="text-[11px] text-amber-950 space-y-0.5">
+                    <div key={idx} className="text-[11px] text-warning space-y-0.5">
                       <p className="font-semibold">{c.evidence_id}</p>
                       <p>{c.observation}</p>
                     </div>
                   ))}
                   {evidenceAnalysis.potential_conflicting_evidence.length === 0 && (
-                    <p className="text-[11px] text-amber-800 italic">No direct contradictions detected.</p>
+                    <p className="text-[11px] text-warning italic">No direct contradictions detected.</p>
                   )}
                 </div>
 
                 {/* Missing */}
-                <div className="p-4 rounded-2xl bg-blue-50/70 border border-blue-200 space-y-2">
-                  <h4 className="text-xs font-bold text-blue-800 flex items-center gap-1.5">
-                    <HelpCircle className="w-4 h-4 text-blue-600" /> Missing Proof to Preserve
+                <div className="p-4 rounded-2xl bg-brand-subtle border border-brand-line space-y-2">
+                  <h4 className="text-xs font-bold text-brand flex items-center gap-1.5">
+                    <HelpCircle className="w-4 h-4 text-brand" /> Missing Proof to Preserve
                   </h4>
                   {evidenceAnalysis.missing_evidence.map((m, idx) => (
-                    <div key={idx} className="text-[11px] text-blue-950 space-y-0.5">
+                    <div key={idx} className="text-[11px] text-brand space-y-0.5">
                       <p className="font-semibold">{m.item}</p>
                       <p>{m.why_needed}</p>
                     </div>
@@ -1292,37 +1287,37 @@ export default function CaseWorkspacePage({ params }: { params: Promise<{ id: st
               const type = e.evidence_type?.toLowerCase() || "";
               const config =
                 type.includes("receipt") || type.includes("bank")
-                  ? { icon: "🧾", bg: "bg-emerald-50/40 border-emerald-200", badge: "bg-emerald-100 text-emerald-800", label: "Receipt / Bank" }
+                  ? { icon: "🧾", bg: "bg-success-subtle border-success-line", badge: "bg-success-subtle text-success", label: "Receipt / Bank" }
                   : type.includes("agreement") || type.includes("contract")
-                  ? { icon: "📄", bg: "bg-blue-50/40 border-blue-200", badge: "bg-blue-100 text-blue-800", label: "Agreement" }
+                  ? { icon: "📄", bg: "bg-brand-subtle border-brand-line", badge: "bg-brand-subtle text-brand", label: "Agreement" }
                   : type.includes("screenshot") || type.includes("chat") || type.includes("whatsapp")
-                  ? { icon: "💬", bg: "bg-cyan-50/40 border-cyan-200", badge: "bg-cyan-100 text-cyan-800", label: "Message / Screenshot" }
+                  ? { icon: "💬", bg: "bg-brand-subtle border-brand-line", badge: "bg-brand-subtle text-brand", label: "Message / Screenshot" }
                   : type.includes("audio") || type.includes("voice") || type.includes("call")
-                  ? { icon: "🎙", bg: "bg-purple-50/40 border-purple-200", badge: "bg-purple-100 text-purple-800", label: "Voice / Audio" }
+                  ? { icon: "🎙", bg: "bg-brand-subtle border-brand-line", badge: "bg-brand-subtle text-brand", label: "Voice / Audio" }
                   : type.includes("photo") || type.includes("image")
-                  ? { icon: "📸", bg: "bg-amber-50/40 border-amber-200", badge: "bg-amber-100 text-amber-800", label: "Property Photo" }
-                  : { icon: "📄", bg: "bg-slate-50 border-slate-200", badge: "bg-slate-200 text-slate-800", label: e.evidence_type };
+                  ? { icon: "📸", bg: "bg-warning-subtle border-warning-line", badge: "bg-warning-subtle text-warning", label: "Property Photo" }
+                  : { icon: "📄", bg: "bg-surface border-line", badge: "bg-line text-fg", label: e.evidence_type };
 
               return (
                 <div key={e.id} className={`p-5 rounded-2xl border ${config.bg} shadow-xs space-y-3 transition-all hover:shadow-sm`}>
                   <div className="flex items-start justify-between gap-2">
                     <div className="flex items-center gap-2">
-                      <span className="text-xl p-2 rounded-xl bg-white shadow-xs border border-slate-100">{config.icon}</span>
+                      <span className="text-xl p-2 rounded-xl bg-surface shadow-xs border border-line">{config.icon}</span>
                       <div>
                         <span className={`text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full ${config.badge}`}>
                           {config.label}
                         </span>
-                        <h4 className="font-serif font-bold text-sm text-slate-900 mt-1">{e.name}</h4>
+                        <h4 className="font-serif font-medium text-sm text-fg mt-1">{e.name}</h4>
                       </div>
                     </div>
-                    <span className="text-[11px] text-slate-500 font-mono bg-white/80 px-2 py-0.5 rounded border border-slate-200/60">
+                    <span className="text-[11px] text-fg-subtle font-mono bg-surface/80 px-2 py-0.5 rounded border border-line">
                       {e.evidence_date || "Date logged"}
                     </span>
                   </div>
-                  <p className="text-xs text-slate-700 leading-relaxed font-sans">{e.description}</p>
+                  <p className="text-xs text-fg-muted leading-relaxed font-sans">{e.description}</p>
                   {e.user_notes && (
-                    <div className="text-[11px] text-slate-600 bg-white/90 p-2.5 rounded-xl border border-slate-200/80">
-                      <span className="font-semibold text-slate-900">Note: </span>
+                    <div className="text-[11px] text-fg-muted bg-surface/90 p-2.5 rounded-xl border border-line">
+                      <span className="font-semibold text-fg">Note: </span>
                       <span>{e.user_notes}</span>
                     </div>
                   )}
@@ -1338,12 +1333,12 @@ export default function CaseWorkspacePage({ params }: { params: Promise<{ id: st
         <div className="space-y-6">
           <div className="flex items-center justify-between">
             <div>
-              <h2 className="font-serif text-lg font-bold text-[#1A2B49]">Documents in this Case</h2>
-              <p className="text-xs text-[#706E6B]">Agreements, legal notices, and official submissions.</p>
+              <h2 className="font-serif text-lg font-medium text-fg">Documents in this Case</h2>
+              <p className="text-xs text-fg-muted">Agreements, legal notices, and official submissions.</p>
             </div>
             <Link
               href="/upload"
-              className="px-4 py-2 rounded-xl bg-[#1A2B49] text-white text-xs font-semibold hover:bg-[#111C30] flex items-center gap-1.5 transition-colors cursor-pointer"
+              className="px-4 py-2 rounded-xl bg-ink text-on-ink text-xs font-semibold hover:bg-ink-hover flex items-center gap-1.5 transition-colors cursor-pointer"
             >
               <Plus className="w-3.5 h-3.5" />
               <span>Upload Document</span>
@@ -1352,20 +1347,20 @@ export default function CaseWorkspacePage({ params }: { params: Promise<{ id: st
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             {workspace.documents.map((doc) => (
-              <div key={doc.id} className="p-5 rounded-2xl bg-white border border-[#E6DFD5] shadow-2xs space-y-3">
+              <div key={doc.id} className="p-5 rounded-2xl bg-surface border border-line shadow-2xs space-y-3">
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-3">
-                    <div className="w-9 h-9 rounded-lg bg-[#F7F2E8] text-[#8C6D23] flex items-center justify-center font-bold text-xs">
+                    <div className="w-9 h-9 rounded-lg bg-canvas text-brand flex items-center justify-center font-bold text-xs">
                       {doc.file_type.toUpperCase()}
                     </div>
                     <div>
-                      <h4 className="font-semibold text-sm text-[#1A2B49]">{doc.name}</h4>
-                      <p className="text-[11px] text-[#706E6B]">Status: {doc.status}</p>
+                      <h4 className="font-semibold text-sm text-fg">{doc.name}</h4>
+                      <p className="text-[11px] text-fg-muted">Status: {doc.status}</p>
                     </div>
                   </div>
                   <Link
                     href={`/analyze?id=${doc.id}`}
-                    className="text-xs font-semibold text-[#8C6D23] hover:underline"
+                    className="text-xs font-semibold text-brand hover:underline"
                   >
                     View Analysis →
                   </Link>
@@ -1373,7 +1368,7 @@ export default function CaseWorkspacePage({ params }: { params: Promise<{ id: st
               </div>
             ))}
             {workspace.documents.length === 0 && (
-              <div className="col-span-2 p-8 rounded-3xl bg-white border border-[#E6DFD5] text-center text-xs text-[#706E6B]">
+              <div className="col-span-2 p-8 rounded-3xl bg-surface border border-line text-center text-xs text-fg-muted">
                 No files uploaded to this case yet. Click &quot;Upload Document&quot; to upload a rental agreement, legal notice, or contract.
               </div>
             )}
@@ -1386,8 +1381,8 @@ export default function CaseWorkspacePage({ params }: { params: Promise<{ id: st
         <div className="space-y-6">
           <div className="flex items-center justify-between">
             <div>
-              <h2 className="font-serif text-lg font-bold text-[#1A2B49]">Indian Legal Research & Q&A</h2>
-              <p className="text-xs text-[#706E6B]">
+              <h2 className="font-serif text-lg font-medium text-fg">Indian Legal Research & Q&A</h2>
+              <p className="text-xs text-fg-muted">
                 Answers grounded in Indian statutes (Transfer of Property Act, Consumer Protection Act, State Tenancy Laws) & your case records.
               </p>
             </div>
@@ -1403,12 +1398,12 @@ export default function CaseWorkspacePage({ params }: { params: Promise<{ id: st
               value={chatQuery}
               onChange={(e) => setChatQuery(e.target.value)}
               placeholder="Ask a question (e.g. 'Can my landlord deduct my deposit for normal wear and tear in Karnataka?')..."
-              className="flex-1 p-3.5 rounded-2xl border border-[#DDD5C7] bg-white text-sm text-[#1A2B49] focus:outline-none focus:border-[#1A2B49] shadow-2xs"
+              className="flex-1 p-3.5 rounded-2xl border border-line bg-surface text-sm text-fg focus:outline-none focus:border-fg shadow-2xs"
             />
             <button
               type="submit"
               disabled={chatLoading || !chatQuery.trim()}
-              className="px-5 py-3 rounded-2xl bg-[#1A2B49] text-white hover:bg-[#111C30] text-xs font-semibold transition-colors disabled:opacity-50 flex items-center gap-1.5 cursor-pointer shadow-md"
+              className="px-5 py-3 rounded-2xl bg-ink text-on-ink hover:bg-ink-hover text-xs font-semibold transition-colors disabled:opacity-50 flex items-center gap-1.5 cursor-pointer shadow-md"
             >
               {chatLoading ? <Loader2 className="w-4 h-4 animate-spin" /> : <Send className="w-4 h-4" />}
               <span>Ask AI</span>
@@ -1418,32 +1413,32 @@ export default function CaseWorkspacePage({ params }: { params: Promise<{ id: st
           {/* Research Responses Stream */}
           <div className="space-y-4">
             {researchResponses.map((item, idx) => (
-              <div key={idx} className="p-6 rounded-3xl bg-white border border-[#E6DFD5] shadow-xs space-y-4">
-                <div className="flex items-center justify-between border-b border-[#F2ECE3] pb-2">
-                  <h4 className="font-serif text-sm font-bold text-[#1A2B49]">Q: {item.q}</h4>
+              <div key={idx} className="p-6 rounded-3xl bg-surface border border-line shadow-xs space-y-4">
+                <div className="flex items-center justify-between border-b border-line pb-2">
+                  <h4 className="font-serif text-sm font-medium text-fg">Q: {item.q}</h4>
                   <ReadAloudButton text={item.res.answer} />
                 </div>
 
-                <p className="text-sm text-[#55524E] leading-relaxed">
+                <p className="text-sm text-fg-muted leading-relaxed">
                   {item.res.answer}
                 </p>
 
                 {/* Grounded Statutory Citations */}
                 {item.res.citations.length > 0 && (
                   <div className="space-y-1.5 pt-2">
-                    <h5 className="text-[11px] font-bold uppercase tracking-wider text-[#8C6D23]">Authoritative Statutory Citations</h5>
+                    <h5 className="text-[11px] font-bold uppercase tracking-wider text-brand">Authoritative Statutory Citations</h5>
                     <div className="space-y-1.5">
                       {item.res.citations.map((cite, cIdx) => (
-                        <div key={cIdx} className="p-3 rounded-xl bg-[#FAF7F2] border border-[#EAE2D5] text-xs space-y-1">
+                        <div key={cIdx} className="p-3 rounded-xl bg-surface border border-line text-xs space-y-1">
                           <div className="flex items-center justify-between">
-                            <span className="font-bold text-[#1A2B49]">{cite.source_title} — {cite.section}</span>
+                            <span className="font-bold text-fg">{cite.source_title} — {cite.section}</span>
                             {cite.url && (
-                              <a href={cite.url} target="_blank" rel="noreferrer" className="text-[10px] text-[#8C6D23] flex items-center gap-1 hover:underline">
+                              <a href={cite.url} target="_blank" rel="noreferrer" className="text-[10px] text-brand flex items-center gap-1 hover:underline">
                                 View Official Statute <ExternalLink className="w-3 h-3" />
                               </a>
                             )}
                           </div>
-                          <p className="text-[#706E6B] italic font-serif">&quot;{cite.excerpt}&quot;</p>
+                          <p className="text-fg-muted italic font-serif">&quot;{cite.excerpt}&quot;</p>
                         </div>
                       ))}
                     </div>
@@ -1460,13 +1455,13 @@ export default function CaseWorkspacePage({ params }: { params: Promise<{ id: st
                         updated[idx].expandedWhy = !updated[idx].expandedWhy;
                         setResearchResponses(updated);
                       }}
-                      className="text-xs font-semibold text-[#8C6D23] hover:text-[#1A2B49] flex items-center gap-1 cursor-pointer"
+                      className="text-xs font-semibold text-brand hover:text-fg flex items-center gap-1 cursor-pointer"
                     >
                       {item.expandedWhy ? <ChevronUp className="w-3.5 h-3.5" /> : <ChevronDown className="w-3.5 h-3.5" />}
                       Why am I getting this answer?
                     </button>
                     {item.expandedWhy && (
-                      <div className="mt-2 p-3.5 rounded-xl bg-[#F7F2E8] border border-[#DDD0BC] text-xs text-[#55524E] space-y-1.5 animate-fadeIn">
+                      <div className="mt-2 p-3.5 rounded-xl bg-canvas border border-line text-xs text-fg-muted space-y-1.5 animate-fadeIn">
                         <p><strong>Your Case Facts:</strong> {item.res.why_this_answer.relevant_case_facts}</p>
                         <p><strong>Applicable Rule:</strong> {item.res.why_this_answer.applicable_provision}</p>
                         <p><strong>Plain Reasoning:</strong> {item.res.why_this_answer.simple_reasoning}</p>
@@ -1485,12 +1480,12 @@ export default function CaseWorkspacePage({ params }: { params: Promise<{ id: st
         <div className="space-y-6">
           <div className="flex items-center justify-between">
             <div>
-              <h2 className="font-serif text-lg font-bold text-[#1A2B49]">Generated Drafts & Clause Library</h2>
-              <p className="text-xs text-[#706E6B]">Create agreements, notice responses, and complaints with verified clauses.</p>
+              <h2 className="font-serif text-lg font-medium text-fg">Generated Drafts & Clause Library</h2>
+              <p className="text-xs text-fg-muted">Create agreements, notice responses, and complaints with verified clauses.</p>
             </div>
             <Link
               href="/create"
-              className="px-4 py-2 rounded-xl bg-[#1A2B49] text-white text-xs font-semibold hover:bg-[#111C30] flex items-center gap-1.5 transition-colors cursor-pointer"
+              className="px-4 py-2 rounded-xl bg-ink text-on-ink text-xs font-semibold hover:bg-ink-hover flex items-center gap-1.5 transition-colors cursor-pointer"
             >
               <Plus className="w-3.5 h-3.5" />
               <span>Draft New Document</span>
@@ -1499,23 +1494,23 @@ export default function CaseWorkspacePage({ params }: { params: Promise<{ id: st
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             {workspace.generated_drafts.map((draft) => (
-              <div key={draft.id} className="p-5 rounded-2xl bg-white border border-[#E6DFD5] shadow-2xs space-y-2">
+              <div key={draft.id} className="p-5 rounded-2xl bg-surface border border-line shadow-2xs space-y-2">
                 <div className="flex items-center justify-between">
-                  <h4 className="font-semibold text-sm text-[#1A2B49]">{draft.title}</h4>
-                  <span className="text-[10px] font-mono bg-[#EFE8DD] text-[#55524E] px-2 py-0.5 rounded">
+                  <h4 className="font-semibold text-sm text-fg">{draft.title}</h4>
+                  <span className="text-[10px] font-mono bg-subtle text-fg-muted px-2 py-0.5 rounded">
                     Version {draft.current_version}
                   </span>
                 </div>
-                <p className="text-xs text-[#706E6B]">Type: {draft.doc_type}</p>
+                <p className="text-xs text-fg-muted">Type: {draft.doc_type}</p>
                 <div className="pt-2 flex items-center justify-between text-xs">
-                  <span className="text-[#8C7A63] text-[11px]">
+                  <span className="text-fg-muted text-[11px]">
                     Created {draft.created_at ? new Date(draft.created_at).toLocaleDateString() : ""}
                   </span>
                   <a
                     href={`http://localhost:8000/api/v1/generate/${draft.id}/pdf`}
                     target="_blank"
                     rel="noreferrer"
-                    className="font-bold text-[#8C6D23] hover:underline"
+                    className="font-bold text-brand hover:underline"
                   >
                     Download PDF →
                   </a>
@@ -1523,7 +1518,7 @@ export default function CaseWorkspacePage({ params }: { params: Promise<{ id: st
               </div>
             ))}
             {workspace.generated_drafts.length === 0 && (
-              <div className="col-span-2 p-8 rounded-3xl bg-white border border-[#E6DFD5] text-center text-xs text-[#706E6B]">
+              <div className="col-span-2 p-8 rounded-3xl bg-surface border border-line text-center text-xs text-fg-muted">
                 No drafts generated for this case yet. Click &quot;Draft New Document&quot; to launch the 9-step generator.
               </div>
             )}
@@ -1535,34 +1530,34 @@ export default function CaseWorkspacePage({ params }: { params: Promise<{ id: st
       {activeTab === "lawyer" && (
         <div className="space-y-6">
           <div className="max-w-3xl space-y-2">
-            <h2 className="font-serif text-lg font-bold text-[#1A2B49]">Get Reviewed by a Practicing Advocate</h2>
-            <p className="text-xs text-[#706E6B] leading-relaxed">
+            <h2 className="font-serif text-lg font-medium text-fg">Get Reviewed by a Practicing Advocate</h2>
+            <p className="text-xs text-fg-muted leading-relaxed">
               When high stakes, eviction threats, or significant monetary claims are involved, our system compiles an executive &quot;Lawyer Case Package&quot; organizing your chronology, evidence, and specific questions to save counsel hours of intake time.
             </p>
           </div>
 
           {lawyerPackageResult ? (
-            <div className="p-6 rounded-3xl bg-white border border-[#8C6D23] shadow-md space-y-5">
-              <div className="flex items-center justify-between border-b border-[#F2ECE3] pb-3">
+            <div className="p-6 rounded-3xl bg-surface border border-brand shadow-md space-y-5">
+              <div className="flex items-center justify-between border-b border-line pb-3">
                 <div className="flex items-center gap-2">
-                  <CheckCircle2 className="w-5 h-5 text-emerald-600" />
-                  <h3 className="font-serif text-base font-bold text-[#1A2B49]">{lawyerPackageResult.package_title}</h3>
+                  <CheckCircle2 className="w-5 h-5 text-success" />
+                  <h3 className="font-serif text-base font-medium text-fg">{lawyerPackageResult.package_title}</h3>
                 </div>
-                <span className="text-xs font-bold bg-amber-100 text-amber-800 px-3 py-1 rounded-full">
+                <span className="text-xs font-bold bg-warning-subtle text-warning px-3 py-1 rounded-full">
                   Status: Under Review Queue
                 </span>
               </div>
 
-              <div className="space-y-3 text-xs text-[#55524E]">
+              <div className="space-y-3 text-xs text-fg-muted">
                 <div>
-                  <h4 className="font-bold text-[#1A2B49] mb-1">Executive Summary:</h4>
-                  <p className="leading-relaxed bg-[#FAF7F2] p-3 rounded-xl border border-[#EAE2D5]">
+                  <h4 className="font-bold text-fg mb-1">Executive Summary:</h4>
+                  <p className="leading-relaxed bg-surface p-3 rounded-xl border border-line">
                     {lawyerPackageResult.executive_summary}
                   </p>
                 </div>
 
                 <div>
-                  <h4 className="font-bold text-[#1A2B49] mb-1">Questions Prepared for Counsel:</h4>
+                  <h4 className="font-bold text-fg mb-1">Questions Prepared for Counsel:</h4>
                   <ul className="list-disc pl-5 space-y-1">
                     {lawyerPackageResult.key_legal_questions_for_counsel?.map((q: string, idx: number) => (
                       <li key={idx}>{q}</li>
@@ -1571,17 +1566,17 @@ export default function CaseWorkspacePage({ params }: { params: Promise<{ id: st
                 </div>
 
                 <div>
-                  <h4 className="font-bold text-[#1A2B49] mb-1">Recommended Advocate Specialization:</h4>
-                  <p className="font-semibold text-[#8C6D23]">
+                  <h4 className="font-bold text-fg mb-1">Recommended Advocate Specialization:</h4>
+                  <p className="font-semibold text-brand">
                     {lawyerPackageResult.recommended_advocate_specialization}
                   </p>
                 </div>
               </div>
             </div>
           ) : (
-            <form onSubmit={handleLawyerRequest} className="p-6 sm:p-8 rounded-3xl bg-white border border-[#E6DFD5] shadow-xs space-y-4 max-w-2xl">
+            <form onSubmit={handleLawyerRequest} className="p-6 sm:p-8 rounded-3xl bg-surface border border-line shadow-xs space-y-4 max-w-2xl">
               <div>
-                <label className="block text-xs font-semibold text-[#55524E] mb-1">
+                <label className="block text-xs font-semibold text-fg-muted mb-1">
                   What specific questions do you want the lawyer to advise on?
                 </label>
                 <textarea
@@ -1590,12 +1585,12 @@ export default function CaseWorkspacePage({ params }: { params: Promise<{ id: st
                   value={lawyerQuestions}
                   onChange={(e) => setLawyerQuestions(e.target.value)}
                   placeholder="e.g., Should I serve a statutory legal notice under Section 108 of the Transfer of Property Act? What is my limitation deadline to file in the Consumer Forum?"
-                  className="w-full p-3.5 rounded-xl border border-[#DDD5C7] bg-[#FDFAF5] text-xs text-[#1A2B49] focus:outline-none focus:border-[#1A2B49]"
+                  className="w-full p-3.5 rounded-xl border border-line bg-surface text-xs text-fg focus:outline-none focus:border-fg"
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-[#55524E] mb-1">
+                <label className="block text-xs font-semibold text-fg-muted mb-1">
                   Private notes for the reviewing advocate (Optional)
                 </label>
                 <textarea
@@ -1603,14 +1598,14 @@ export default function CaseWorkspacePage({ params }: { params: Promise<{ id: st
                   value={lawyerNotes}
                   onChange={(e) => setLawyerNotes(e.target.value)}
                   placeholder="Any confidential background or preferred settlement figure..."
-                  className="w-full p-3.5 rounded-xl border border-[#DDD5C7] bg-[#FDFAF5] text-xs text-[#1A2B49] focus:outline-none focus:border-[#1A2B49]"
+                  className="w-full p-3.5 rounded-xl border border-line bg-surface text-xs text-fg focus:outline-none focus:border-fg"
                 />
               </div>
 
               <button
                 type="submit"
                 disabled={submittingLawyer || !lawyerQuestions.trim()}
-                className="w-full py-3 rounded-xl bg-[#1A2B49] text-white hover:bg-[#111C30] text-xs font-semibold transition-all disabled:opacity-50 cursor-pointer flex items-center justify-center gap-2 shadow-md"
+                className="w-full py-3 rounded-xl bg-ink text-on-ink hover:bg-ink-hover text-xs font-semibold transition-all disabled:opacity-50 cursor-pointer flex items-center justify-center gap-2 shadow-md"
               >
                 {submittingLawyer ? (
                   <>
@@ -1619,7 +1614,7 @@ export default function CaseWorkspacePage({ params }: { params: Promise<{ id: st
                   </>
                 ) : (
                   <>
-                    <UserCheck className="w-4 h-4 text-[#E6C687]" />
+                    <UserCheck className="w-4 h-4 text-brand" />
                     Compile Case Package & Request Review
                   </>
                 )}
@@ -1632,19 +1627,19 @@ export default function CaseWorkspacePage({ params }: { params: Promise<{ id: st
       {/* TAB 8: CASE NOTES */}
       {activeTab === "notes" && (
         <div className="space-y-6 max-w-3xl">
-          <form onSubmit={handleAddNote} className="p-6 rounded-3xl bg-white border border-[#E6DFD5] shadow-xs space-y-3">
-            <h3 className="font-serif text-base font-bold text-[#1A2B49]">Add Personal Case Note</h3>
+          <form onSubmit={handleAddNote} className="p-6 rounded-3xl bg-surface border border-line shadow-xs space-y-3">
+            <h3 className="font-serif text-base font-medium text-fg">Add Personal Case Note</h3>
             <textarea
               rows={3}
               value={noteContent}
               onChange={(e) => setNoteContent(e.target.value)}
               placeholder="Record private thoughts, telephone conversations, or lawyer advice..."
-              className="w-full p-3 rounded-xl border border-[#DDD5C7] bg-[#FDFAF5] text-xs text-[#1A2B49] focus:outline-none focus:border-[#1A2B49]"
+              className="w-full p-3 rounded-xl border border-line bg-surface text-xs text-fg focus:outline-none focus:border-fg"
             />
             <div className="flex justify-end">
               <button
                 type="submit"
-                className="px-4 py-2 rounded-xl bg-[#1A2B49] text-white text-xs font-semibold hover:bg-[#111C30] cursor-pointer"
+                className="px-4 py-2 rounded-xl bg-ink text-on-ink text-xs font-semibold hover:bg-ink-hover cursor-pointer"
               >
                 Save Note
               </button>
@@ -1653,9 +1648,9 @@ export default function CaseWorkspacePage({ params }: { params: Promise<{ id: st
 
           <div className="space-y-3">
             {workspace.notes.map((n) => (
-              <div key={n.id} className="p-4 rounded-2xl bg-white border border-[#E6DFD5] text-xs space-y-1">
-                <p className="text-[#55524E] leading-relaxed">{n.content}</p>
-                <p className="text-[10px] text-[#8C7A63]">{n.created_at ? new Date(n.created_at).toLocaleDateString() : ""}</p>
+              <div key={n.id} className="p-4 rounded-2xl bg-surface border border-line text-xs space-y-1">
+                <p className="text-fg-muted leading-relaxed">{n.content}</p>
+                <p className="text-[10px] text-fg-muted">{n.created_at ? new Date(n.created_at).toLocaleDateString() : ""}</p>
               </div>
             ))}
           </div>

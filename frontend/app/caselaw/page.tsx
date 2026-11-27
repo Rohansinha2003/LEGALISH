@@ -142,51 +142,49 @@ export default function CaseLawPage() {
   }
 
   return (
-    <div className="min-h-screen bg-slate-50/50 pb-20">
+    <div className="min-h-screen bg-surface/50 pb-20">
       {/* Premium Header */}
-      <section className="bg-gradient-to-r from-slate-900 via-indigo-950 to-slate-900 text-white py-12 px-4 sm:px-6 lg:px-8 border-b border-indigo-900/40 relative overflow-hidden">
-        <div className="absolute top-0 right-0 w-96 h-96 bg-cyan-500/10 rounded-full blur-3xl pointer-events-none" />
-        <div className="absolute bottom-0 left-1/3 w-80 h-80 bg-purple-500/10 rounded-full blur-3xl pointer-events-none" />
+      <section className="bg-canvas text-fg py-12 px-4 sm:px-6 lg:px-8 border-b border-line relative overflow-hidden">
 
         <div className="max-w-7xl mx-auto relative z-10">
           <div className="flex flex-wrap items-center justify-between gap-4">
             <div>
               <div className="flex items-center gap-2 mb-2">
-                <span className="px-3 py-1 rounded-full text-xs font-semibold bg-cyan-500/20 text-cyan-300 border border-cyan-400/30 uppercase tracking-wider">
-                  ✦ V4 Legal Intelligence
+                <span className="px-3 py-1 rounded-full text-xs font-semibold bg-brand-subtle text-brand border border-brand-line uppercase tracking-wider">
+                  Case law
                 </span>
-                <span className="text-xs text-slate-300 font-medium">
+                <span className="text-xs text-fg-muted font-medium">
                   Precedent Research & Citation Engine
                 </span>
               </div>
-              <h1 className="font-serif text-3xl sm:text-4xl font-bold tracking-tight text-white">
+              <h1 className="font-serif text-3xl sm:text-4xl font-medium tracking-tight text-fg">
                 Case-Law Intelligence & Precedents
               </h1>
-              <p className="mt-2 text-sm text-slate-300 max-w-2xl leading-relaxed">
+              <p className="mt-2 text-sm text-fg-muted max-w-2xl leading-relaxed">
                 Explore authoritative Indian judicial precedents, 10-point structured ratios,
                 temporal law evolution, and verified legal citations without hallucinations.
               </p>
             </div>
 
             {/* Quick stats badge */}
-            <div className="flex items-center gap-3 bg-white/10 backdrop-blur-md rounded-2xl p-4 border border-white/15">
-              <div className="w-11 h-11 rounded-xl bg-gradient-to-tr from-cyan-500 to-indigo-500 flex items-center justify-center text-white shadow-md">
+            <div className="flex items-center gap-3 bg-surface backdrop-blur-md rounded-2xl p-4 border border-line">
+              <div className="w-11 h-11 rounded-xl bg-brand flex items-center justify-center text-fg shadow-md">
                 <Scale className="w-6 h-6" />
               </div>
               <div>
-                <p className="text-xs text-slate-300 font-medium">Verification Hierarchy</p>
-                <p className="text-sm font-bold text-white">Supreme Court & High Courts</p>
+                <p className="text-xs text-fg-muted font-medium">Verification Hierarchy</p>
+                <p className="text-sm font-bold text-fg-muted">Supreme Court & High Courts</p>
               </div>
             </div>
           </div>
 
           {/* Navigation Tabs */}
-          <div className="flex items-center gap-2 mt-8 border-b border-white/10 overflow-x-auto pb-px scrollbar-none">
+          <div className="flex items-center gap-2 mt-8 border-b border-line overflow-x-auto pb-px scrollbar-none">
             {[
-              { id: "search", label: "Precedents & 10-Point Summarizer", icon: Search, color: "text-cyan-400" },
-              { id: "compare", label: "Precedent Comparator", icon: GitCompare, color: "text-purple-400" },
-              { id: "citation", label: "Citation Verifier", icon: FileCheck, color: "text-emerald-400" },
-              { id: "temporal", label: "Temporal Law Evolution", icon: History, color: "text-amber-400" },
+              { id: "search", label: "Precedents & 10-Point Summarizer", icon: Search, color: "text-brand" },
+              { id: "compare", label: "Precedent Comparator", icon: GitCompare, color: "text-brand" },
+              { id: "citation", label: "Citation Verifier", icon: FileCheck, color: "text-success" },
+              { id: "temporal", label: "Temporal Law Evolution", icon: History, color: "text-warning" },
             ].map((tab) => {
               const Icon = tab.icon;
               const active = activeTab === tab.id;
@@ -200,8 +198,8 @@ export default function CaseLawPage() {
                   }}
                   className={`flex items-center gap-2 px-4 py-3 text-xs font-semibold rounded-t-xl transition-all cursor-pointer whitespace-nowrap ${
                     active
-                      ? "bg-slate-50 text-indigo-950 border-t-2 border-t-cyan-500 font-bold shadow-sm"
-                      : "text-slate-300 hover:text-white hover:bg-white/5"
+                      ? "bg-surface text-brand border-t-2 border-t-brand font-bold shadow-sm"
+                      : "text-fg hover:text-fg hover:bg-hover"
                   }`}
                 >
                   <Icon className={`w-4 h-4 ${tab.color}`} />
@@ -220,15 +218,15 @@ export default function CaseLawPage() {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
             {/* Search Column (4 cols) */}
             <div className="lg:col-span-4 space-y-4">
-              <div className="bg-white rounded-3xl p-5 border border-slate-200 shadow-sm space-y-4">
-                <h3 className="font-serif font-bold text-slate-900 text-base flex items-center gap-2">
-                  <Search className="w-4 h-4 text-cyan-600" />
+              <div className="bg-surface rounded-3xl p-5 border border-line shadow-sm space-y-4">
+                <h3 className="font-serif font-medium text-fg text-base flex items-center gap-2">
+                  <Search className="w-4 h-4 text-brand" />
                   Search Decisions
                 </h3>
 
                 <div className="space-y-3">
                   <div>
-                    <label className="block text-xs font-semibold text-slate-500 uppercase tracking-wider mb-1.5">
+                    <label className="block text-xs font-semibold text-fg-subtle uppercase tracking-wider mb-1.5">
                       Keywords or Legal Concept
                     </label>
                     <div className="relative">
@@ -237,19 +235,19 @@ export default function CaseLawPage() {
                         value={searchQuery}
                         onChange={(e) => setSearchQuery(e.target.value)}
                         placeholder="🔎 Search Indian law, cases and legal concepts..."
-                        className="w-full px-3.5 py-2.5 text-xs rounded-2xl border border-slate-200 bg-slate-50/50 text-slate-900 focus:outline-none focus:ring-2 focus:ring-cyan-500 focus:border-cyan-500 transition-all font-medium"
+                        className="w-full px-3.5 py-2.5 text-xs rounded-2xl border border-line bg-surface/50 text-fg focus:outline-none focus:ring-2 focus:ring-brand focus:border-brand transition-all font-medium"
                       />
                     </div>
                   </div>
 
                   <div>
-                    <label className="block text-xs font-semibold text-slate-500 uppercase tracking-wider mb-1.5">
+                    <label className="block text-xs font-semibold text-fg-subtle uppercase tracking-wider mb-1.5">
                       Court Jurisdiction
                     </label>
                     <select
                       value={courtFilter}
                       onChange={(e) => setCourtFilter(e.target.value)}
-                      className="w-full px-3.5 py-2.5 text-xs rounded-2xl border border-slate-200 bg-slate-50/50 text-slate-900 focus:outline-none focus:ring-2 focus:ring-cyan-500 transition-all font-medium"
+                      className="w-full px-3.5 py-2.5 text-xs rounded-2xl border border-line bg-surface/50 text-fg focus:outline-none focus:ring-2 focus:ring-brand transition-all font-medium"
                     >
                       <option value="">All Courts (Supreme Court & High Courts)</option>
                       <option value="Supreme Court of India">Supreme Court of India</option>
@@ -261,7 +259,7 @@ export default function CaseLawPage() {
                   <button
                     onClick={handleSearch}
                     disabled={loadingSearch}
-                    className="w-full py-3 rounded-2xl bg-gradient-to-r from-indigo-600 to-cyan-600 hover:from-indigo-700 hover:to-cyan-700 text-white text-xs font-semibold shadow-md shadow-indigo-500/10 transition-all flex items-center justify-center gap-2 cursor-pointer"
+                    className="w-full py-3 rounded-2xl bg-ink text-on-ink text-xs font-semibold transition-all flex items-center justify-center gap-2 cursor-pointer"
                   >
                     {loadingSearch ? "Searching Records..." : "Search Precedents"}
                   </button>
@@ -270,7 +268,7 @@ export default function CaseLawPage() {
 
               {/* Search Results List */}
               <div className="space-y-3">
-                <p className="text-xs font-bold text-slate-500 uppercase tracking-wider px-1">
+                <p className="text-xs font-bold text-fg-subtle uppercase tracking-wider px-1">
                   Verified Decisions ({searchResults.length})
                 </p>
 
@@ -282,48 +280,48 @@ export default function CaseLawPage() {
                       onClick={() => handleSelectJudgment(j)}
                       className={`p-4 rounded-2xl border transition-all cursor-pointer relative group ${
                         isSelected
-                          ? "bg-white border-cyan-500 shadow-md ring-2 ring-cyan-500/20"
-                          : "bg-white hover:bg-slate-50 border-slate-200 hover:border-slate-300 shadow-xs"
+                          ? "bg-surface border-brand shadow-md ring-2 ring-brand/20"
+                          : "bg-surface hover:bg-subtle border-line hover:border-line shadow-xs"
                       }`}
                     >
                       {/* Left accent strip */}
                       <div
                         className={`absolute left-0 top-3 bottom-3 w-1.5 rounded-r-full transition-colors ${
-                          isSelected ? "bg-cyan-500" : "bg-transparent group-hover:bg-slate-300"
+                          isSelected ? "bg-brand" : "bg-transparent group-hover:bg-line"
                         }`}
                       />
 
                       <div className="pl-2">
                         <div className="flex items-start justify-between gap-2">
-                          <h4 className="font-serif font-bold text-slate-900 text-sm leading-tight">
+                          <h4 className="font-serif font-medium text-fg text-sm leading-tight">
                             {j.case_name}
                           </h4>
-                          <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-cyan-50 text-cyan-800 border border-cyan-200 shrink-0">
+                          <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-brand-subtle text-brand border border-brand-line shrink-0">
                             {j.neutral_citation}
                           </span>
                         </div>
 
-                        <p className="text-xs text-slate-500 mt-1.5 flex items-center gap-1.5">
-                          <Building2 className="w-3.5 h-3.5 text-slate-400" />
+                        <p className="text-xs text-fg-subtle mt-1.5 flex items-center gap-1.5">
+                          <Building2 className="w-3.5 h-3.5 text-fg-subtle" />
                           <span>{j.court_name}</span>
                           <span>•</span>
                           <span>{j.decision_date}</span>
                         </p>
 
-                        <div className="mt-2.5 p-2 rounded-xl bg-slate-50 border border-slate-100">
-                          <span className="text-[10px] font-bold text-slate-500 uppercase tracking-wider block mb-0.5">
+                        <div className="mt-2.5 p-2 rounded-xl bg-surface border border-line">
+                          <span className="text-[10px] font-bold text-fg-subtle uppercase tracking-wider block mb-0.5">
                             Why this may be relevant:
                           </span>
-                          <p className="text-xs text-slate-700 line-clamp-2 leading-relaxed font-sans">
+                          <p className="text-xs text-fg-muted line-clamp-2 leading-relaxed font-sans">
                             {j.headnote || j.outcome}
                           </p>
                         </div>
 
-                        <div className="flex items-center justify-between mt-3 pt-2 border-t border-slate-100 text-[11px]">
-                          <span className="inline-flex items-center gap-1 text-indigo-700 font-semibold bg-indigo-50 px-2 py-0.5 rounded-md">
+                        <div className="flex items-center justify-between mt-3 pt-2 border-t border-line text-[11px]">
+                          <span className="inline-flex items-center gap-1 text-brand font-semibold bg-brand-subtle px-2 py-0.5 rounded-md">
                             📚 Section 138 / NI Act
                           </span>
-                          <span className="text-cyan-700 font-semibold flex items-center gap-1 group-hover:translate-x-0.5 transition-transform">
+                          <span className="text-brand font-semibold flex items-center gap-1 group-hover:translate-x-0.5 transition-transform">
                             View analysis →
                           </span>
                         </div>
@@ -337,26 +335,26 @@ export default function CaseLawPage() {
             {/* 10-Point Structured Summary Column (8 cols) */}
             <div className="lg:col-span-8">
               {loadingSummary ? (
-                <div className="bg-white rounded-3xl p-16 border border-slate-200 text-center shadow-sm">
-                  <div className="w-10 h-10 border-3 border-cyan-500 border-t-transparent rounded-full animate-spin mx-auto mb-4" />
-                  <p className="font-serif font-bold text-slate-900 text-lg">Extracting 10-Point Judicial Summary...</p>
-                  <p className="text-xs text-slate-500 mt-1">Grounding questions of law, arguments, ratio decidendi and operative outcome</p>
+                <div className="bg-surface rounded-3xl p-16 border border-line text-center shadow-sm">
+                  <div className="w-10 h-10 border-3 border-brand border-t-transparent rounded-full animate-spin mx-auto mb-4" />
+                  <p className="font-serif font-medium text-fg text-lg">Extracting 10-Point Judicial Summary...</p>
+                  <p className="text-xs text-fg-subtle mt-1">Grounding questions of law, arguments, ratio decidendi and operative outcome</p>
                 </div>
               ) : summary && selectedJudgment ? (
-                <div className="bg-white rounded-3xl border border-slate-200 shadow-sm overflow-hidden">
+                <div className="bg-surface rounded-3xl border border-line shadow-sm overflow-hidden">
                   {/* Case Banner */}
-                  <div className="bg-gradient-to-r from-slate-900 via-indigo-950 to-slate-900 text-white p-6 border-b border-indigo-900/30">
+                  <div className="bg-subtle text-fg p-6 border-b border-line">
                     <div className="flex flex-wrap items-center justify-between gap-3">
                       <div>
-                        <span className="text-xs font-bold text-cyan-300 uppercase tracking-wider flex items-center gap-1.5">
-                          <ShieldCheck className="w-4 h-4 text-cyan-400" />
+                        <span className="text-xs font-bold text-brand uppercase tracking-wider flex items-center gap-1.5">
+                          <ShieldCheck className="w-4 h-4 text-brand" />
                           10-Point Authoritative Judicial Summary
                         </span>
-                        <h2 className="font-serif text-2xl font-bold text-white mt-1.5">
+                        <h2 className="font-serif text-2xl font-medium text-fg mt-1.5">
                           {selectedJudgment.case_name}
                         </h2>
-                        <p className="text-xs text-slate-300 mt-1 flex items-center gap-2">
-                          <span className="font-mono text-cyan-200">{selectedJudgment.neutral_citation}</span>
+                        <p className="text-xs text-fg-muted mt-1 flex items-center gap-2">
+                          <span className="font-mono text-fg-subtle">{selectedJudgment.neutral_citation}</span>
                           <span>•</span>
                           <span>{selectedJudgment.court_name}</span>
                           <span>•</span>
@@ -365,7 +363,7 @@ export default function CaseLawPage() {
                       </div>
 
                       <div className="flex items-center gap-2">
-                        <span className="text-xs font-bold px-3 py-1.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-400/30">
+                        <span className="text-xs font-bold px-3 py-1.5 rounded-full bg-success-subtle text-success border border-success-line">
                           {selectedJudgment.outcome || "Relief Granted"}
                         </span>
                       </div>
@@ -375,37 +373,37 @@ export default function CaseLawPage() {
                   {/* 10 Sections with Semantic Color Highlights */}
                   <div className="p-6 sm:p-8 space-y-6">
                     {/* 1. Overview */}
-                    <div className="border-l-4 border-indigo-500 pl-4 py-0.5">
-                      <h4 className="text-xs font-bold text-indigo-700 uppercase tracking-wider mb-1.5 flex items-center gap-2">
-                        <span className="w-5 h-5 rounded-full bg-indigo-600 text-white flex items-center justify-center text-[10px]">1</span>
+                    <div className="border-l-4 border-brand pl-4 py-0.5">
+                      <h4 className="text-xs font-bold text-brand uppercase tracking-wider mb-1.5 flex items-center gap-2">
+                        <span className="w-5 h-5 rounded-full bg-ink text-on-ink flex items-center justify-center text-[10px]">1</span>
                         Case Overview
                       </h4>
-                      <p className="text-xs text-slate-800 leading-relaxed bg-indigo-50/40 p-3.5 rounded-2xl border border-indigo-100">
+                      <p className="text-xs text-fg leading-relaxed bg-brand-subtle p-3.5 rounded-2xl border border-brand-line">
                         {summary.case_overview}
                       </p>
                     </div>
 
                     {/* 2. Factual Matrix */}
-                    <div className="border-l-4 border-slate-400 pl-4 py-0.5">
-                      <h4 className="text-xs font-bold text-slate-600 uppercase tracking-wider mb-1.5 flex items-center gap-2">
-                        <span className="w-5 h-5 rounded-full bg-slate-700 text-white flex items-center justify-center text-[10px]">2</span>
+                    <div className="border-l-4 border-line-strong pl-4 py-0.5">
+                      <h4 className="text-xs font-bold text-fg-muted uppercase tracking-wider mb-1.5 flex items-center gap-2">
+                        <span className="w-5 h-5 rounded-full bg-ink text-on-ink flex items-center justify-center text-[10px]">2</span>
                         Factual Matrix
                       </h4>
-                      <p className="text-xs text-slate-800 leading-relaxed bg-slate-50 p-3.5 rounded-2xl border border-slate-200">
+                      <p className="text-xs text-fg leading-relaxed bg-surface p-3.5 rounded-2xl border border-line">
                         {summary.factual_matrix}
                       </p>
                     </div>
 
                     {/* 3. Questions of Law */}
-                    <div className="border-l-4 border-cyan-500 pl-4 py-0.5">
-                      <h4 className="text-xs font-bold text-cyan-700 uppercase tracking-wider mb-1.5 flex items-center gap-2">
-                        <span className="w-5 h-5 rounded-full bg-cyan-600 text-white flex items-center justify-center text-[10px]">3</span>
+                    <div className="border-l-4 border-brand pl-4 py-0.5">
+                      <h4 className="text-xs font-bold text-brand uppercase tracking-wider mb-1.5 flex items-center gap-2">
+                        <span className="w-5 h-5 rounded-full bg-ink text-on-ink flex items-center justify-center text-[10px]">3</span>
                         Questions of Law Framed
                       </h4>
-                      <div className="space-y-1.5 bg-cyan-50/40 p-3.5 rounded-2xl border border-cyan-100">
+                      <div className="space-y-1.5 bg-brand-subtle p-3.5 rounded-2xl border border-brand-line">
                         {summary.questions_of_law.map((q, idx) => (
-                          <p key={idx} className="text-xs text-slate-800 flex items-start gap-2">
-                            <span className="text-cyan-700 font-bold font-mono">Q{idx + 1}.</span>
+                          <p key={idx} className="text-xs text-fg flex items-start gap-2">
+                            <span className="text-brand font-bold font-mono">Q{idx + 1}.</span>
                             <span>{q}</span>
                           </p>
                         ))}
@@ -414,46 +412,46 @@ export default function CaseLawPage() {
 
                     {/* 4 & 5. Arguments */}
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                      <div className="bg-amber-50/60 p-4 rounded-2xl border border-amber-200 border-l-4 border-l-amber-500">
-                        <h4 className="text-xs font-bold text-amber-800 uppercase tracking-wider mb-1.5 flex items-center gap-2">
-                          <span className="w-5 h-5 rounded-full bg-amber-600 text-white flex items-center justify-center text-[10px]">4</span>
+                      <div className="bg-warning-subtle p-4 rounded-2xl border border-warning-line border-l-4 border-l-warning">
+                        <h4 className="text-xs font-bold text-warning uppercase tracking-wider mb-1.5 flex items-center gap-2">
+                          <span className="w-5 h-5 rounded-full bg-warning text-on-ink flex items-center justify-center text-[10px]">4</span>
                           Appellant Arguments
                         </h4>
-                        <p className="text-xs text-amber-950 leading-relaxed">{summary.appellant_arguments}</p>
+                        <p className="text-xs text-warning leading-relaxed">{summary.appellant_arguments}</p>
                       </div>
 
-                      <div className="bg-blue-50/60 p-4 rounded-2xl border border-blue-200 border-l-4 border-l-blue-500">
-                        <h4 className="text-xs font-bold text-blue-800 uppercase tracking-wider mb-1.5 flex items-center gap-2">
-                          <span className="w-5 h-5 rounded-full bg-blue-600 text-white flex items-center justify-center text-[10px]">5</span>
+                      <div className="bg-brand-subtle p-4 rounded-2xl border border-brand-line border-l-4 border-l-brand">
+                        <h4 className="text-xs font-bold text-brand uppercase tracking-wider mb-1.5 flex items-center gap-2">
+                          <span className="w-5 h-5 rounded-full bg-ink text-on-ink flex items-center justify-center text-[10px]">5</span>
                           Respondent Arguments
                         </h4>
-                        <p className="text-xs text-blue-950 leading-relaxed">{summary.respondent_arguments}</p>
+                        <p className="text-xs text-brand leading-relaxed">{summary.respondent_arguments}</p>
                       </div>
                     </div>
 
                     {/* 6. Ratio Decidendi */}
-                    <div className="bg-emerald-50/80 p-5 rounded-2xl border border-emerald-300 border-l-4 border-l-emerald-600 shadow-xs">
-                      <h4 className="text-xs font-bold text-emerald-900 uppercase tracking-wider mb-2 flex items-center gap-2">
-                        <span className="w-5 h-5 rounded-full bg-emerald-700 text-white flex items-center justify-center text-[10px]">6</span>
+                    <div className="bg-success-subtle p-5 rounded-2xl border border-success-line border-l-4 border-l-success shadow-xs">
+                      <h4 className="text-xs font-bold text-success uppercase tracking-wider mb-2 flex items-center gap-2">
+                        <span className="w-5 h-5 rounded-full bg-success text-on-ink flex items-center justify-center text-[10px]">6</span>
                         Ratio Decidendi (Binding Legal Rule)
                       </h4>
-                      <p className="text-sm font-medium text-emerald-950 leading-relaxed font-serif italic">
+                      <p className="text-sm font-medium text-success leading-relaxed font-serif italic">
                         &ldquo;{summary.ratio_decidendi}&rdquo;
                       </p>
                     </div>
 
                     {/* 7. Precedents Applied */}
-                    <div className="border-l-4 border-purple-500 pl-4 py-0.5">
-                      <h4 className="text-xs font-bold text-purple-700 uppercase tracking-wider mb-2 flex items-center gap-2">
-                        <span className="w-5 h-5 rounded-full bg-purple-600 text-white flex items-center justify-center text-[10px]">7</span>
+                    <div className="border-l-4 border-brand pl-4 py-0.5">
+                      <h4 className="text-xs font-bold text-brand uppercase tracking-wider mb-2 flex items-center gap-2">
+                        <span className="w-5 h-5 rounded-full bg-ink text-on-ink flex items-center justify-center text-[10px]">7</span>
                         Precedents Applied & Distinguished
                       </h4>
                       <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                         {summary.precedents_applied.map((p, idx) => (
-                          <div key={idx} className="p-3 rounded-xl border border-purple-100 bg-purple-50/40 flex items-center justify-between text-xs">
-                            <span className="font-serif font-semibold text-purple-950 truncate">{p.precedent}</span>
+                          <div key={idx} className="p-3 rounded-xl border border-brand-line bg-brand-subtle flex items-center justify-between text-xs">
+                            <span className="font-serif font-semibold text-brand truncate">{p.precedent}</span>
                             <span className={`text-[10px] font-bold px-2 py-0.5 rounded-full ${
-                              p.relationship === "Followed" ? "bg-emerald-100 text-emerald-800" : "bg-purple-100 text-purple-800"
+                              p.relationship === "Followed" ? "bg-success-subtle text-success" : "bg-brand-subtle text-brand"
                             }`}>
                               {p.relationship}
                             </span>
@@ -464,25 +462,25 @@ export default function CaseLawPage() {
 
                     {/* 8, 9, 10. Operative, Principles & Limitations */}
                     <div className="grid grid-cols-1 md:grid-cols-3 gap-4 pt-2">
-                      <div className="p-4 rounded-2xl border border-teal-200 bg-teal-50/50 border-t-2 border-t-teal-500">
-                        <h4 className="text-[11px] font-bold text-teal-800 uppercase tracking-wider mb-1">
+                      <div className="p-4 rounded-2xl border border-brand-line bg-brand-subtle border-t-2 border-t-brand">
+                        <h4 className="text-[11px] font-bold text-brand uppercase tracking-wider mb-1">
                           8. Operative Decision
                         </h4>
-                        <p className="text-xs text-teal-950 leading-relaxed">{summary.operative_decision}</p>
+                        <p className="text-xs text-brand leading-relaxed">{summary.operative_decision}</p>
                       </div>
 
-                      <div className="p-4 rounded-2xl border border-indigo-200 bg-indigo-50/50 border-t-2 border-t-indigo-500">
-                        <h4 className="text-[11px] font-bold text-indigo-800 uppercase tracking-wider mb-1">
+                      <div className="p-4 rounded-2xl border border-brand-line bg-brand-subtle border-t-2 border-t-brand">
+                        <h4 className="text-[11px] font-bold text-brand uppercase tracking-wider mb-1">
                           9. Core Principles
                         </h4>
-                        <p className="text-xs text-indigo-950 leading-relaxed">{summary.legal_principles?.join(", ") || "Strict burden of proof, non-arbitrariness"}</p>
+                        <p className="text-xs text-brand leading-relaxed">{summary.legal_principles?.join(", ") || "Strict burden of proof, non-arbitrariness"}</p>
                       </div>
 
-                      <div className="p-4 rounded-2xl border border-slate-200 bg-slate-50 border-t-2 border-t-slate-500">
-                        <h4 className="text-[11px] font-bold text-slate-700 uppercase tracking-wider mb-1">
+                      <div className="p-4 rounded-2xl border border-line bg-surface border-t-2 border-t-line-strong">
+                        <h4 className="text-[11px] font-bold text-fg-muted uppercase tracking-wider mb-1">
                           10. Exceptions / Scope
                         </h4>
-                        <p className="text-xs text-slate-800 leading-relaxed">{summary.limitations || "Subject to specific contract stipulations not offending Section 23 ICA"}</p>
+                        <p className="text-xs text-fg leading-relaxed">{summary.limitations || "Subject to specific contract stipulations not offending Section 23 ICA"}</p>
                       </div>
                     </div>
                   </div>
@@ -494,15 +492,15 @@ export default function CaseLawPage() {
 
         {/* TAB 2: PRECEDENT COMPARATOR */}
         {activeTab === "compare" && (
-          <div className="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-sm space-y-6">
-            <div className="flex flex-wrap items-center justify-between gap-4 border-b border-slate-100 pb-5">
+          <div className="bg-surface rounded-3xl p-6 sm:p-8 border border-line shadow-sm space-y-6">
+            <div className="flex flex-wrap items-center justify-between gap-4 border-b border-line pb-5">
               <div>
-                <span className="text-xs font-bold text-purple-600 uppercase tracking-wider flex items-center gap-1.5 mb-1">
-                  <GitCompare className="w-4 h-4 text-purple-600" />
+                <span className="text-xs font-bold text-brand uppercase tracking-wider flex items-center gap-1.5 mb-1">
+                  <GitCompare className="w-4 h-4 text-brand" />
                   Comparative Judicial Reasoning
                 </span>
-                <h3 className="font-serif text-2xl font-bold text-slate-900">Side-by-Side Precedent Comparator</h3>
-                <p className="text-xs text-slate-500 mt-1">
+                <h3 className="font-serif text-2xl font-medium text-fg">Side-by-Side Precedent Comparator</h3>
+                <p className="text-xs text-fg-subtle mt-1">
                   Analyze two contrasting judicial authorities on a specific statutory or procedural issue.
                 </p>
               </div>
@@ -510,7 +508,7 @@ export default function CaseLawPage() {
               <button
                 onClick={handleCompare}
                 disabled={loadingCompare}
-                className="px-5 py-2.5 rounded-2xl bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-700 hover:to-indigo-700 text-white text-xs font-semibold shadow-md shadow-purple-500/10 transition-all flex items-center gap-2 cursor-pointer"
+                className="px-5 py-2.5 rounded-2xl bg-ink text-on-ink text-xs font-semibold transition-all flex items-center gap-2 cursor-pointer"
               >
                 {loadingCompare ? "Analyzing Precedents..." : "Compare Authorities"}
               </button>
@@ -519,11 +517,11 @@ export default function CaseLawPage() {
             {/* Inputs */}
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
               <div>
-                <label className="block text-xs font-semibold text-slate-500 uppercase tracking-wider mb-1.5">Precedent Authority A</label>
+                <label className="block text-xs font-semibold text-fg-subtle uppercase tracking-wider mb-1.5">Precedent Authority A</label>
                 <select
                   value={compareIdA}
                   onChange={(e) => setCompareIdA(e.target.value)}
-                  className="w-full px-3.5 py-2.5 text-xs rounded-2xl border border-slate-200 bg-slate-50/50 text-slate-900 font-medium"
+                  className="w-full px-3.5 py-2.5 text-xs rounded-2xl border border-line bg-surface/50 text-fg font-medium"
                 >
                   {searchResults.map((j) => (
                     <option key={j.id} value={j.id}>
@@ -534,11 +532,11 @@ export default function CaseLawPage() {
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-slate-500 uppercase tracking-wider mb-1.5">Precedent Authority B</label>
+                <label className="block text-xs font-semibold text-fg-subtle uppercase tracking-wider mb-1.5">Precedent Authority B</label>
                 <select
                   value={compareIdB}
                   onChange={(e) => setCompareIdB(e.target.value)}
-                  className="w-full px-3.5 py-2.5 text-xs rounded-2xl border border-slate-200 bg-slate-50/50 text-slate-900 font-medium"
+                  className="w-full px-3.5 py-2.5 text-xs rounded-2xl border border-line bg-surface/50 text-fg font-medium"
                 >
                   {searchResults.slice().reverse().map((j) => (
                     <option key={j.id} value={j.id}>
@@ -549,12 +547,12 @@ export default function CaseLawPage() {
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-slate-500 uppercase tracking-wider mb-1.5">Issue Under Analysis</label>
+                <label className="block text-xs font-semibold text-fg-subtle uppercase tracking-wider mb-1.5">Issue Under Analysis</label>
                 <input
                   type="text"
                   value={compareIssue}
                   onChange={(e) => setCompareIssue(e.target.value)}
-                  className="w-full px-3.5 py-2.5 text-xs rounded-2xl border border-slate-200 bg-slate-50/50 text-slate-900 font-medium"
+                  className="w-full px-3.5 py-2.5 text-xs rounded-2xl border border-line bg-surface/50 text-fg font-medium"
                 />
               </div>
             </div>
@@ -563,14 +561,14 @@ export default function CaseLawPage() {
             {compareResult && (
               <div className="space-y-6 pt-4">
                 {/* Controlling Authority Box */}
-                <div className="bg-gradient-to-r from-indigo-900 to-purple-900 text-white p-6 rounded-2xl border border-indigo-800 shadow-md">
-                  <span className="text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-cyan-400/20 text-cyan-300 uppercase tracking-wider border border-cyan-400/30">
+                <div className="bg-brand text-on-ink p-6 rounded-2xl border border-brand shadow-md">
+                  <span className="text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-brand-subtle text-brand uppercase tracking-wider border border-brand-line">
                     Controlling Precedent Rule
                   </span>
-                  <h4 className="font-serif text-lg font-bold text-white mt-2">
+                  <h4 className="font-serif text-lg font-medium text-on-ink mt-2">
                     {compareResult.controlling_authority_note}
                   </h4>
-                  <p className="text-xs text-indigo-200 mt-1">
+                  <p className="text-xs text-on-solid mt-1">
                     {compareResult.jurisdictional_distinction}
                   </p>
                 </div>
@@ -578,27 +576,27 @@ export default function CaseLawPage() {
                 {/* Side-by-Side Cards */}
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                   {/* Case A */}
-                  <div className="bg-gradient-to-b from-indigo-50/40 to-white p-5 rounded-2xl border border-indigo-200 space-y-3">
-                    <span className="text-xs font-bold text-indigo-700 uppercase tracking-wider">Authority A</span>
-                    <h4 className="font-serif text-lg font-bold text-slate-900">
+                  <div className="bg-brand-subtle p-5 rounded-2xl border border-brand-line space-y-3">
+                    <span className="text-xs font-bold text-brand uppercase tracking-wider">Authority A</span>
+                    <h4 className="font-serif text-lg font-medium text-fg">
                       {compareResult.judgment_a.name}
                     </h4>
-                    <p className="text-xs text-indigo-600 font-mono">{compareResult.judgment_a.citation}</p>
-                    <div className="p-3.5 bg-white rounded-xl border border-indigo-100 text-xs text-slate-800 leading-relaxed">
-                      <span className="font-bold text-indigo-950 block mb-1">Core Legal Holding:</span>
+                    <p className="text-xs text-brand font-mono">{compareResult.judgment_a.citation}</p>
+                    <div className="p-3.5 bg-surface rounded-xl border border-brand-line text-xs text-fg leading-relaxed">
+                      <span className="font-bold text-brand block mb-1">Core Legal Holding:</span>
                       {compareResult.judgment_a.ratio}
                     </div>
                   </div>
 
                   {/* Case B */}
-                  <div className="bg-gradient-to-b from-purple-50/40 to-white p-5 rounded-2xl border border-purple-200 space-y-3">
-                    <span className="text-xs font-bold text-purple-700 uppercase tracking-wider">Authority B</span>
-                    <h4 className="font-serif text-lg font-bold text-slate-900">
+                  <div className="bg-brand-subtle p-5 rounded-2xl border border-brand-line space-y-3">
+                    <span className="text-xs font-bold text-brand uppercase tracking-wider">Authority B</span>
+                    <h4 className="font-serif text-lg font-medium text-fg">
                       {compareResult.judgment_b.name}
                     </h4>
-                    <p className="text-xs text-purple-600 font-mono">{compareResult.judgment_b.citation}</p>
-                    <div className="p-3.5 bg-white rounded-xl border border-purple-100 text-xs text-slate-800 leading-relaxed">
-                      <span className="font-bold text-purple-950 block mb-1">Core Legal Holding:</span>
+                    <p className="text-xs text-brand font-mono">{compareResult.judgment_b.citation}</p>
+                    <div className="p-3.5 bg-surface rounded-xl border border-brand-line text-xs text-fg leading-relaxed">
+                      <span className="font-bold text-brand block mb-1">Core Legal Holding:</span>
                       {compareResult.judgment_b.ratio}
                     </div>
                   </div>
@@ -606,30 +604,30 @@ export default function CaseLawPage() {
 
                 {/* Divergence & Similarities */}
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                  <div className="p-5 rounded-2xl border border-emerald-200 bg-emerald-50/50">
-                    <h5 className="text-xs font-bold text-emerald-900 uppercase tracking-wider mb-2.5 flex items-center gap-1.5">
-                      <CheckCircle2 className="w-4 h-4 text-emerald-700" />
+                  <div className="p-5 rounded-2xl border border-success-line bg-success-subtle">
+                    <h5 className="text-xs font-bold text-success uppercase tracking-wider mb-2.5 flex items-center gap-1.5">
+                      <CheckCircle2 className="w-4 h-4 text-success" />
                       Harmonious Principles
                     </h5>
-                    <ul className="space-y-1.5 text-xs text-emerald-950">
+                    <ul className="space-y-1.5 text-xs text-success">
                       {compareResult.core_similarities.map((item, idx) => (
                         <li key={idx} className="flex items-start gap-2">
-                          <span className="text-emerald-600 font-bold">•</span>
+                          <span className="text-success font-bold">•</span>
                           <span>{item}</span>
                         </li>
                       ))}
                     </ul>
                   </div>
 
-                  <div className="p-5 rounded-2xl border border-amber-200 bg-amber-50/50">
-                    <h5 className="text-xs font-bold text-amber-900 uppercase tracking-wider mb-2.5 flex items-center gap-1.5">
-                      <AlertTriangle className="w-4 h-4 text-amber-700" />
+                  <div className="p-5 rounded-2xl border border-warning-line bg-warning-subtle">
+                    <h5 className="text-xs font-bold text-warning uppercase tracking-wider mb-2.5 flex items-center gap-1.5">
+                      <AlertTriangle className="w-4 h-4 text-warning" />
                       Points of Distinction & Divergence
                     </h5>
-                    <ul className="space-y-1.5 text-xs text-amber-950">
+                    <ul className="space-y-1.5 text-xs text-warning">
                       {compareResult.divergence_in_reasoning.map((item, idx) => (
                         <li key={idx} className="flex items-start gap-2">
-                          <span className="text-amber-600 font-bold">•</span>
+                          <span className="text-warning font-bold">•</span>
                           <span>{item}</span>
                         </li>
                       ))}
@@ -643,20 +641,20 @@ export default function CaseLawPage() {
 
         {/* TAB 3: CITATION VERIFIER */}
         {activeTab === "citation" && (
-          <div className="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-sm space-y-6 max-w-3xl mx-auto">
-            <div className="border-b border-slate-100 pb-5">
-              <span className="text-xs font-bold text-emerald-700 uppercase tracking-wider flex items-center gap-1.5 mb-1">
-                <ShieldCheck className="w-4 h-4 text-emerald-600" />
+          <div className="bg-surface rounded-3xl p-6 sm:p-8 border border-line shadow-sm space-y-6 max-w-3xl mx-auto">
+            <div className="border-b border-line pb-5">
+              <span className="text-xs font-bold text-success uppercase tracking-wider flex items-center gap-1.5 mb-1">
+                <ShieldCheck className="w-4 h-4 text-success" />
                 Zero Hallucination Citation Shield
               </span>
-              <h3 className="font-serif text-2xl font-bold text-slate-900">Independent Citation Verifier</h3>
-              <p className="text-xs text-slate-500 mt-1">
+              <h3 className="font-serif text-2xl font-medium text-fg">Independent Citation Verifier</h3>
+              <p className="text-xs text-fg-subtle mt-1">
                 Verify statutory provisions and judicial citations against authoritative Indian law catalogs before citing in pleadings.
               </p>
             </div>
 
             <div className="space-y-3">
-              <label className="block text-xs font-semibold text-slate-600 uppercase tracking-wider">
+              <label className="block text-xs font-semibold text-fg-muted uppercase tracking-wider">
                 Enter Legal Citation (SCC, AIR, Section & Act)
               </label>
               <div className="flex gap-2">
@@ -665,12 +663,12 @@ export default function CaseLawPage() {
                   value={citationInput}
                   onChange={(e) => setCitationInput(e.target.value)}
                   placeholder="e.g. (2001) 4 SCC 321 or Section 108 Transfer of Property Act"
-                  className="flex-1 px-4 py-3 text-xs rounded-2xl border border-slate-200 bg-slate-50/50 text-slate-900 focus:outline-none focus:ring-2 focus:ring-emerald-500 font-medium"
+                  className="flex-1 px-4 py-3 text-xs rounded-2xl border border-line bg-surface/50 text-fg focus:outline-none focus:ring-2 focus:ring-success font-medium"
                 />
                 <button
                   onClick={handleVerifyCitation}
                   disabled={loadingCitation}
-                  className="px-6 py-3 rounded-2xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 text-white text-xs font-semibold transition-all cursor-pointer shrink-0 shadow-md shadow-emerald-500/10"
+                  className="px-6 py-3 rounded-2xl bg-success text-on-ink text-xs font-semibold transition-all cursor-pointer shrink-0 shadow-md "
                 >
                   {loadingCitation ? "Verifying..." : "Verify Citation"}
                 </button>
@@ -678,7 +676,7 @@ export default function CaseLawPage() {
 
               {/* Sample citations chips */}
               <div className="flex flex-wrap items-center gap-2 pt-2">
-                <span className="text-xs text-slate-500 font-medium">Try samples:</span>
+                <span className="text-xs text-fg-subtle font-medium">Try samples:</span>
                 {[
                   "(2001) 4 SCC 321",
                   "Section 138 Negotiable Instruments Act, 1881",
@@ -688,7 +686,7 @@ export default function CaseLawPage() {
                   <button
                     key={c}
                     onClick={() => setCitationInput(c)}
-                    className="text-xs px-2.5 py-1 rounded-xl border border-slate-200 bg-slate-50 hover:bg-emerald-50 hover:text-emerald-700 hover:border-emerald-200 text-slate-600 transition-colors cursor-pointer"
+                    className="text-xs px-2.5 py-1 rounded-xl border border-line bg-surface hover:bg-success-subtle hover:text-success hover:border-success-line text-fg-muted transition-colors cursor-pointer"
                   >
                     {c}
                   </button>
@@ -699,33 +697,33 @@ export default function CaseLawPage() {
             {/* Citation Result Display */}
             {citationResult && (
               <div className={`p-6 rounded-2xl border ${
-                citationResult.is_verified ? "bg-emerald-50/80 border-emerald-300" : "bg-red-50/80 border-red-200"
+                citationResult.is_verified ? "bg-success-subtle border-success-line" : "bg-danger-subtle border-danger-line"
               }`}>
                 <div className="flex items-start gap-3">
                   {citationResult.is_verified ? (
-                    <CheckCircle2 className="w-5 h-5 text-emerald-700 shrink-0 mt-0.5" />
+                    <CheckCircle2 className="w-5 h-5 text-success shrink-0 mt-0.5" />
                   ) : (
-                    <AlertTriangle className="w-5 h-5 text-red-700 shrink-0 mt-0.5" />
+                    <AlertTriangle className="w-5 h-5 text-danger shrink-0 mt-0.5" />
                   )}
                   <div className="space-y-1.5">
                     <div className="flex items-center gap-2">
-                      <h4 className="font-serif font-bold text-base text-slate-900">
+                      <h4 className="font-serif font-medium text-base text-fg">
                         {citationResult.citation_text}
                       </h4>
                       <span className={`text-[10px] font-bold px-2.5 py-0.5 rounded-full ${
-                        citationResult.is_verified ? "bg-emerald-200 text-emerald-900" : "bg-red-200 text-red-900"
+                        citationResult.is_verified ? "bg-success-subtle text-success" : "bg-danger-subtle text-danger"
                       }`}>
                         {citationResult.verification_status}
                       </span>
                     </div>
 
                     {citationResult.source_title && (
-                      <p className="text-xs font-semibold text-slate-900">
+                      <p className="text-xs font-semibold text-fg">
                         Source: {citationResult.source_title}
                       </p>
                     )}
 
-                    <p className="text-xs text-slate-700 leading-relaxed">
+                    <p className="text-xs text-fg-muted leading-relaxed">
                       {citationResult.verification_details}
                     </p>
                   </div>
@@ -737,14 +735,14 @@ export default function CaseLawPage() {
 
         {/* TAB 4: TEMPORAL LAW EVOLUTION */}
         {activeTab === "temporal" && (
-          <div className="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-sm space-y-6 max-w-4xl mx-auto">
-            <div className="border-b border-slate-100 pb-5">
-              <span className="text-xs font-bold text-amber-700 uppercase tracking-wider flex items-center gap-1.5 mb-1">
-                <History className="w-4 h-4 text-amber-600" />
+          <div className="bg-surface rounded-3xl p-6 sm:p-8 border border-line shadow-sm space-y-6 max-w-4xl mx-auto">
+            <div className="border-b border-line pb-5">
+              <span className="text-xs font-bold text-warning uppercase tracking-wider flex items-center gap-1.5 mb-1">
+                <History className="w-4 h-4 text-warning" />
                 Article 20(1) Constitutional Protection Engine
               </span>
-              <h3 className="font-serif text-2xl font-bold text-slate-900">Temporal Law Reasoning (T_event vs T_now)</h3>
-              <p className="text-xs text-slate-500 mt-1">
+              <h3 className="font-serif text-2xl font-medium text-fg">Temporal Law Reasoning (T_event vs T_now)</h3>
+              <p className="text-xs text-fg-subtle mt-1">
                 Indian jurisprudence strictly enforces non-retroactivity for substantive and penal liabilities.
                 Resolve the exact statutory regime in effect on the date of your incident.
               </p>
@@ -753,11 +751,11 @@ export default function CaseLawPage() {
             {/* Inputs */}
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
               <div>
-                <label className="block text-xs font-semibold text-slate-500 uppercase tracking-wider mb-1.5">Statute</label>
+                <label className="block text-xs font-semibold text-fg-subtle uppercase tracking-wider mb-1.5">Statute</label>
                 <select
                   value={statuteId}
                   onChange={(e) => setStatuteId(e.target.value)}
-                  className="w-full px-3.5 py-2.5 text-xs rounded-2xl border border-slate-200 bg-slate-50/50 text-slate-900 font-medium"
+                  className="w-full px-3.5 py-2.5 text-xs rounded-2xl border border-line bg-surface/50 text-fg font-medium"
                 >
                   <option value="ACT_TPA_1882">Transfer of Property Act, 1882 (§ 106)</option>
                   <option value="ACT_NI_1881">Negotiable Instruments Act, 1881 (§ 138/142)</option>
@@ -766,12 +764,12 @@ export default function CaseLawPage() {
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-slate-500 uppercase tracking-wider mb-1.5">Date of Incident / Cause of Action</label>
+                <label className="block text-xs font-semibold text-fg-subtle uppercase tracking-wider mb-1.5">Date of Incident / Cause of Action</label>
                 <input
                   type="date"
                   value={targetDate}
                   onChange={(e) => setTargetDate(e.target.value)}
-                  className="w-full px-3.5 py-2.5 text-xs rounded-2xl border border-slate-200 bg-slate-50/50 text-slate-900 font-medium"
+                  className="w-full px-3.5 py-2.5 text-xs rounded-2xl border border-line bg-surface/50 text-fg font-medium"
                 />
               </div>
 
@@ -779,7 +777,7 @@ export default function CaseLawPage() {
                 <button
                   onClick={handleResolveTemporal}
                   disabled={loadingTemporal}
-                  className="w-full py-2.5 rounded-2xl bg-gradient-to-r from-amber-600 to-indigo-600 hover:from-amber-700 hover:to-indigo-700 text-white text-xs font-semibold transition-all cursor-pointer shadow-md shadow-amber-500/10"
+                  className="w-full py-2.5 rounded-2xl bg-warning text-on-ink text-xs font-semibold transition-all cursor-pointer shadow-md "
                 >
                   {loadingTemporal ? "Resolving Timeline..." : "Check Governing Law"}
                 </button>
@@ -789,53 +787,53 @@ export default function CaseLawPage() {
             {/* Temporal Result Display */}
             {temporalResult && (
               <div className="space-y-4 pt-2">
-                <div className="p-4 rounded-2xl border border-amber-200 bg-amber-50/60">
-                  <p className="text-xs text-amber-950 leading-relaxed">
-                    <span className="font-bold text-amber-900">Constitutional Safeguard: </span>
+                <div className="p-4 rounded-2xl border border-warning-line bg-warning-subtle">
+                  <p className="text-xs text-warning leading-relaxed">
+                    <span className="font-bold text-warning">Constitutional Safeguard: </span>
                     {temporalResult.substantive_vs_procedural_note}
                   </p>
                 </div>
 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                   {/* Law in force at event */}
-                  <div className="p-5 rounded-2xl border border-amber-200 bg-amber-50/40 space-y-2 border-l-4 border-l-amber-500">
-                    <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-200 text-amber-900 uppercase tracking-wider">
+                  <div className="p-5 rounded-2xl border border-warning-line bg-warning-subtle space-y-2 border-l-4 border-l-warning">
+                    <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-warning-subtle text-warning uppercase tracking-wider">
                       Law at Date of Incident ({temporalResult.target_date})
                     </span>
-                    <h4 className="font-serif font-bold text-sm text-slate-900">
+                    <h4 className="font-serif font-medium text-sm text-fg">
                       {temporalResult.applicable_version.version_label}
                     </h4>
-                    <p className="text-xs text-slate-600">
+                    <p className="text-xs text-fg-muted">
                       Enacted: {temporalResult.applicable_version.amendment_act || "Principal Act"}
                     </p>
-                    <div className="p-3.5 bg-white rounded-xl border border-amber-200 text-xs text-slate-800 leading-relaxed font-sans">
+                    <div className="p-3.5 bg-surface rounded-xl border border-warning-line text-xs text-fg leading-relaxed font-sans">
                       {temporalResult.applicable_version.full_text}
                     </div>
                   </div>
 
                   {/* Current Law */}
-                  <div className="p-5 rounded-2xl border border-cyan-200 bg-cyan-50/40 space-y-2 border-l-4 border-l-cyan-500">
-                    <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-cyan-200 text-cyan-900 uppercase tracking-wider">
+                  <div className="p-5 rounded-2xl border border-brand-line bg-brand-subtle space-y-2 border-l-4 border-l-brand">
+                    <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-brand-subtle text-brand uppercase tracking-wider">
                       Current Law Today (In Force)
                     </span>
-                    <h4 className="font-serif font-bold text-sm text-slate-900">
+                    <h4 className="font-serif font-medium text-sm text-fg">
                       {temporalResult.current_version.version_label}
                     </h4>
-                    <p className="text-xs text-slate-600">
+                    <p className="text-xs text-fg-muted">
                       Amendment: {temporalResult.current_version.amendment_act || "Current Regime"}
                     </p>
-                    <div className="p-3.5 bg-white rounded-xl border border-cyan-200 text-xs text-slate-800 leading-relaxed font-sans">
+                    <div className="p-3.5 bg-surface rounded-xl border border-brand-line text-xs text-fg leading-relaxed font-sans">
                       {temporalResult.current_version.full_text}
                     </div>
                   </div>
                 </div>
 
                 {temporalResult.differences_summary && (
-                  <div className="p-4 rounded-2xl border border-purple-200 bg-purple-50/60">
-                    <span className="text-xs font-bold text-purple-900 block mb-1">
+                  <div className="p-4 rounded-2xl border border-brand-line bg-brand-subtle">
+                    <span className="text-xs font-bold text-brand block mb-1">
                       Material Historical Divergence:
                     </span>
-                    <p className="text-xs text-purple-950 leading-relaxed">
+                    <p className="text-xs text-brand leading-relaxed">
                       {temporalResult.differences_summary}
                     </p>
                   </div>

@@ -126,36 +126,36 @@ export default function UploadPage() {
   };
 
   return (
-    <div className="min-h-screen bg-[var(--bg)] text-[var(--text-primary)]">
+    <div className="min-h-screen bg-canvas text-fg">
       {/* ─── TOP ACTION BAR ─── */}
-      <div className="border-b border-[var(--border)] bg-[var(--surface)]">
+      <div className="border-b border-line bg-surface">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 py-4 flex items-center justify-between">
           <div className="flex items-center gap-2">
             <Link
               href="/dashboard"
-              className="p-1.5 rounded-lg border border-[var(--border)] text-[var(--text-muted)] hover:text-[var(--text-primary)] hover:bg-[var(--surface-secondary)] transition-colors"
+              className="p-1.5 rounded-lg border border-line text-fg-subtle hover:text-fg hover:bg-subtle transition-colors"
             >
               <ArrowLeft className="w-4 h-4" />
             </Link>
-            <span className="text-xs font-semibold text-[var(--text-secondary)]">Back to Dashboard</span>
+            <span className="text-xs font-semibold text-fg-muted">Back to Dashboard</span>
           </div>
 
-          <div className="flex items-center gap-2 text-xs text-[var(--text-muted)]">
-            <Lock className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" />
-            <span className="font-semibold text-emerald-700 dark:text-emerald-300">DPDP Encrypted</span>
+          <div className="flex items-center gap-2 text-xs text-fg-subtle">
+            <Lock className="w-3.5 h-3.5 text-success " />
+            <span className="font-semibold text-success ">DPDP Encrypted</span>
           </div>
         </div>
       </div>
 
       <div className="max-w-2xl mx-auto px-4 py-12">
         <div className="text-center mb-8">
-          <span className="text-xs font-bold uppercase tracking-wider text-sky-600 dark:text-sky-400">
-            ✦ Document Intelligence
+          <span className="text-xs font-bold uppercase tracking-wider text-brand ">
+            Document analysis
           </span>
-          <h1 className="font-serif text-3xl font-bold text-[var(--text-primary)] mt-1">
+          <h1 className="font-serif text-3xl font-medium text-fg mt-1">
             Understand your legal document
           </h1>
-          <p className="text-xs sm:text-sm text-[var(--text-secondary)] mt-1.5">
+          <p className="text-xs sm:text-sm text-fg-muted mt-1.5">
             Instant plain-language breakdown of clauses, responsibilities, and areas worth reviewing.
           </p>
         </div>
@@ -164,12 +164,12 @@ export default function UploadPage() {
         {!uploading ? (
           <div className="space-y-6">
             <div
-              className={`animated-gradient-border p-[1.5px] shadow-lg transition-all ${
+              className={` p-[1.5px] shadow-lg transition-all ${
                 dragOver ? "scale-[1.01]" : ""
               }`}
             >
               <div
-                className="p-8 sm:p-10 rounded-[1.25rem] bg-[var(--surface)] border border-[var(--border)] text-center cursor-pointer hover:bg-[var(--surface-secondary)]/50 transition-colors"
+                className="p-8 sm:p-10 rounded-[1.25rem] bg-surface border border-line text-center cursor-pointer hover:bg-subtle/50 transition-colors"
                 onDragOver={(e) => {
                   e.preventDefault();
                   setDragOver(true);
@@ -191,12 +191,12 @@ export default function UploadPage() {
 
                 {selectedFile ? (
                   <div className="flex flex-col items-center gap-3">
-                    <div className="w-14 h-14 rounded-2xl bg-sky-500/10 text-sky-600 dark:text-sky-400 flex items-center justify-center">
+                    <div className="w-14 h-14 rounded-2xl bg-brand-subtle text-brand flex items-center justify-center">
                       <FileText className="w-7 h-7" />
                     </div>
                     <div>
-                      <h3 className="text-sm font-bold text-[var(--text-primary)]">{selectedFile.name}</h3>
-                      <p className="text-xs text-[var(--text-muted)] mt-0.5">
+                      <h3 className="text-sm font-bold text-fg">{selectedFile.name}</h3>
+                      <p className="text-xs text-fg-subtle mt-0.5">
                         {(selectedFile.size / (1024 * 1024)).toFixed(2)} MB • Ready for analysis
                       </p>
                     </div>
@@ -206,33 +206,33 @@ export default function UploadPage() {
                         e.stopPropagation();
                         setSelectedFile(null);
                       }}
-                      className="mt-1 text-xs text-rose-600 dark:text-rose-400 hover:underline flex items-center gap-1 font-semibold"
+                      className="mt-1 text-xs text-danger hover:underline flex items-center gap-1 font-semibold"
                     >
                       <X className="w-3.5 h-3.5" /> Remove file
                     </button>
                   </div>
                 ) : (
                   <div className="flex flex-col items-center gap-3">
-                    <div className="w-14 h-14 rounded-2xl bg-gradient-to-br from-indigo-500/15 via-purple-500/15 to-cyan-500/15 text-indigo-600 dark:text-indigo-400 flex items-center justify-center shadow-xs">
-                      <Sparkles className="w-6 h-6 text-purple-600 dark:text-purple-400" />
+                    <div className="w-14 h-14 rounded-2xl text-brand flex items-center justify-center shadow-xs">
+                      <Sparkles className="w-6 h-6 text-brand " />
                     </div>
                     <div>
-                      <h2 className="text-lg font-bold text-[var(--text-primary)]">
+                      <h2 className="text-lg font-bold text-fg">
                         Drop your legal document here
                       </h2>
-                      <p className="text-xs text-[var(--text-muted)] mt-0.5">
-                        or <span className="text-indigo-600 dark:text-indigo-400 font-semibold underline">Choose a file</span> from your device
+                      <p className="text-xs text-fg-subtle mt-0.5">
+                        or <span className="text-brand font-semibold underline">Choose a file</span> from your device
                       </p>
                     </div>
 
-                    <div className="flex items-center gap-2 pt-1 text-[11px] font-mono text-[var(--text-muted)]">
-                      <span className="px-2 py-0.5 rounded bg-[var(--surface-secondary)] border border-[var(--border)]">PDF</span>
-                      <span className="px-2 py-0.5 rounded bg-[var(--surface-secondary)] border border-[var(--border)]">DOCX</span>
-                      <span className="px-2 py-0.5 rounded bg-[var(--surface-secondary)] border border-[var(--border)]">JPG</span>
-                      <span className="px-2 py-0.5 rounded bg-[var(--surface-secondary)] border border-[var(--border)]">PNG</span>
+                    <div className="flex items-center gap-2 pt-1 text-[11px] font-mono text-fg-subtle">
+                      <span className="px-2 py-0.5 rounded bg-subtle border border-line">PDF</span>
+                      <span className="px-2 py-0.5 rounded bg-subtle border border-line">DOCX</span>
+                      <span className="px-2 py-0.5 rounded bg-subtle border border-line">JPG</span>
+                      <span className="px-2 py-0.5 rounded bg-subtle border border-line">PNG</span>
                     </div>
 
-                    <div className="flex items-center gap-1.5 text-xs text-emerald-700 dark:text-emerald-400 font-medium pt-2">
+                    <div className="flex items-center gap-1.5 text-xs text-success font-medium pt-2">
                       <Lock className="w-3.5 h-3.5" />
                       <span>Your document stays private</span>
                     </div>
@@ -243,21 +243,21 @@ export default function UploadPage() {
 
             {/* Error Message */}
             {error && (
-              <div className="p-5 rounded-2xl bg-[#FAEDED] dark:bg-rose-950/30 border border-[#D95C55]/30 text-xs text-[#171717] dark:text-rose-300 space-y-2">
-                <div className="flex items-center gap-2 font-serif font-bold text-sm text-[#D95C55]">
+              <div className="p-5 rounded-2xl bg-danger-subtle border border-danger-line text-xs text-fg space-y-2">
+                <div className="flex items-center gap-2 font-serif font-medium text-sm text-danger">
                   <AlertTriangle className="w-4 h-4 shrink-0" />
                   <span>Something went wrong.</span>
                 </div>
-                <p className="text-xs text-[#6B6862] dark:text-rose-300/80 leading-relaxed">
+                <p className="text-xs text-fg-muted leading-relaxed">
                   We couldn&apos;t process this document. Your document has not been lost.
                 </p>
-                <div className="pt-2 flex items-center gap-3 border-t border-[#D95C55]/20">
+                <div className="pt-2 flex items-center gap-3 border-t border-danger-line">
                   <button
                     onClick={() => {
                       setError(null);
                       if (selectedFile) handleUpload();
                     }}
-                    className="font-semibold underline hover:text-[#171717] cursor-pointer"
+                    className="font-semibold underline hover:text-fg cursor-pointer"
                   >
                     Try Again
                   </button>
@@ -266,11 +266,11 @@ export default function UploadPage() {
                       setError(null);
                       setSelectedFile(null);
                     }}
-                    className="font-semibold underline hover:text-[#171717] cursor-pointer"
+                    className="font-semibold underline hover:text-fg cursor-pointer"
                   >
                     Upload another file
                   </button>
-                  <Link href="/easy-help" className="hover:underline text-[#6B6862]">
+                  <Link href="/easy-help" className="hover:underline text-fg-muted">
                     Contact support
                   </Link>
                 </div>
@@ -281,7 +281,7 @@ export default function UploadPage() {
             {selectedFile && !error && (
               <button
                 onClick={handleUpload}
-                className="w-full py-3.5 rounded-2xl bg-gradient-to-r from-indigo-600 via-indigo-500 to-purple-600 text-white text-sm font-semibold hover:shadow-lg hover:shadow-indigo-500/25 transition-all shadow-md flex items-center justify-center gap-2 cursor-pointer"
+                className="w-full py-3.5 rounded-2xl bg-ink text-on-ink text-sm font-semibold hover:shadow-lg transition-all flex items-center justify-center gap-2 cursor-pointer"
               >
                 <span>Analyze Document</span>
                 <ArrowRight className="w-4 h-4" />
@@ -289,27 +289,27 @@ export default function UploadPage() {
             )}
 
             {/* Privacy Microcopy */}
-            <div className="p-4 rounded-2xl border border-[var(--border)] bg-[var(--surface)] text-xs space-y-1">
-              <div className="flex items-center gap-2 font-semibold text-[var(--text-primary)]">
-                <ShieldCheck className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
+            <div className="p-4 rounded-2xl border border-line bg-surface text-xs space-y-1">
+              <div className="flex items-center gap-2 font-semibold text-fg">
+                <ShieldCheck className="w-4 h-4 text-success " />
                 <span>Private & Confidential</span>
               </div>
-              <p className="text-[11px] text-[var(--text-secondary)] leading-relaxed">
+              <p className="text-[11px] text-fg-muted leading-relaxed">
                 Your document is private to your account unless you choose to share it. We adhere strictly to the Digital Personal Data Protection (DPDP) Act 2023.
               </p>
             </div>
           </div>
         ) : (
           /* ─── SECTION 15: MULTI-STAGE ANIMATED PROGRESS ─── */
-          <div className="bg-[var(--surface)] rounded-3xl border border-[var(--border)] p-6 sm:p-8 shadow-xl space-y-6">
+          <div className="bg-surface rounded-3xl border border-line p-6 sm:p-8 shadow-xl space-y-6">
             <div className="text-center space-y-1">
-              <div className="w-12 h-12 rounded-2xl bg-[#171717] text-[#FBF9F5] flex items-center justify-center mx-auto shadow-sm">
-                <Sparkles className="w-6 h-6 text-[#7C3AED]" />
+              <div className="w-12 h-12 rounded-2xl bg-ink text-on-ink flex items-center justify-center mx-auto shadow-sm">
+                <Sparkles className="w-6 h-6 text-brand" />
               </div>
-              <h2 className="font-serif text-xl font-bold text-[#171717] dark:text-[#F5F5F5] mt-3">
-                ✦ Reading your document
+              <h2 className="font-serif text-xl font-medium text-fg mt-3">
+                Reading your document
               </h2>
-              <p className="text-xs text-[#6B6862]">
+              <p className="text-xs text-fg-muted">
                 Identifying important clauses & verifying legal references.
               </p>
             </div>
@@ -325,16 +325,16 @@ export default function UploadPage() {
                     key={stage.id}
                     className={`flex items-center gap-3 p-3 rounded-xl transition-all ${
                       isCurrent
-                        ? "bg-purple-50 dark:bg-purple-950/40 border border-purple-500/30 text-purple-700 dark:text-purple-300 font-bold shadow-2xs"
+                        ? "bg-brand-subtle border border-brand-line text-brand font-bold shadow-2xs"
                         : isDone
-                        ? "text-emerald-700 dark:text-emerald-400 bg-emerald-50/50 dark:bg-emerald-950/20"
-                        : "text-[var(--text-muted)] opacity-50"
+                        ? "text-success bg-success-subtle "
+                        : "text-fg-subtle opacity-50"
                     }`}
                   >
                     <div className="w-5 h-5 flex items-center justify-center shrink-0">
-                      {isDone && <CheckCircle2 className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />}
-                      {isCurrent && <span className="w-2.5 h-2.5 rounded-full bg-purple-600 animate-ping" />}
-                      {isPending && <span className="w-2 h-2 rounded-full border border-[var(--border-strong)]" />}
+                      {isDone && <CheckCircle2 className="w-4 h-4 text-success " />}
+                      {isCurrent && <span className="w-2.5 h-2.5 rounded-full bg-brand animate-ping" />}
+                      {isPending && <span className="w-2 h-2 rounded-full border border-line-strong" />}
                     </div>
                     <span className="text-xs">{stage.label}</span>
                   </div>
@@ -342,7 +342,7 @@ export default function UploadPage() {
               })}
             </div>
 
-            <div className="pt-4 border-t border-[var(--border)] text-center text-[11px] text-[var(--text-muted)]">
+            <div className="pt-4 border-t border-line text-center text-[11px] text-fg-subtle">
               This usually completes in 3-8 seconds depending on document length.
             </div>
           </div>

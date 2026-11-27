@@ -1,93 +1,62 @@
 "use client";
 
-import React, { useState } from "react";
+import { useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Home, Briefcase, Sparkles, FileText, User } from "lucide-react";
+import { Home, Briefcase, MessageSquare, FileText, User } from "lucide-react";
 import { ProfileModal } from "./ProfileModal";
+import { useAuth } from "./AuthProvider";
+
+const TABS = [
+  { href: "/", label: "Home", icon: Home },
+  { href: "/cases", label: "Cases", icon: Briefcase },
+  { href: "/chat", label: "Ask", icon: MessageSquare },
+  { href: "/upload", label: "Documents", icon: FileText },
+];
 
 export function MobileBottomNav() {
-  const pathname = usePathname();
+  const pathname = usePathname() ?? "/";
   const [profileOpen, setProfileOpen] = useState(false);
+  const { authEnabled, user } = useAuth();
 
-  // Hide mobile nav in full-screen Document Analysis Studio
-  if (pathname?.startsWith("/analyze/")) {
-    return null;
-  }
+  if (pathname.startsWith("/analyze/")) return null;
 
-  const tabs = [
-    { href: "/", label: "Home", icon: Home },
-    { href: "/cases", label: "Cases", icon: Briefcase },
-    { href: "/chat", label: "Ask AI", icon: Sparkles, isAi: true },
-    { href: "/upload", label: "Documents", icon: FileText },
-  ];
+  const item = "flex flex-1 flex-col items-center gap-0.5 py-2 text-[11px] transition-colors";
 
   return (
     <>
       <nav
-        aria-label="Mobile Navigation"
-        className="md:hidden fixed bottom-0 left-0 right-0 z-40 bg-[var(--surface)]/95 backdrop-blur-md border-t border-[var(--border)] px-3 py-1.5 shadow-xl"
+        aria-label="Mobile"
+        className="fixed inset-x-0 bottom-0 z-40 border-t border-line bg-canvas/90 backdrop-blur-xl md:hidden pb-[env(safe-area-inset-bottom)]"
       >
-        <div className="flex items-center justify-around max-w-md mx-auto">
-          {tabs.map((tab) => {
-            const Icon = tab.icon;
-            const isActive =
-              tab.href === "/"
-                ? pathname === "/"
-                : pathname.startsWith(tab.href);
-
-            if (tab.isAi) {
-              return (
-                <Link
-                  key={tab.href}
-                  href={tab.href}
-                  className="flex flex-col items-center justify-center -translate-y-2 group"
-                >
-                  <div className="w-12 h-12 rounded-2xl bg-gradient-to-tr from-purple-600 via-indigo-600 to-pink-500 text-white flex items-center justify-center shadow-lg shadow-purple-500/30 group-active:scale-95 transition-transform">
-                    <Sparkles className="w-6 h-6 text-pink-100" />
-                  </div>
-                  <span className="text-[10px] font-bold text-purple-600 dark:text-purple-400 mt-0.5">
-                    Ask AI
-                  </span>
-                </Link>
-              );
-            }
-
+        <div className="mx-auto flex max-w-md">
+          {TABS.map(({ href, label, icon: Icon }) => {
+            const active = href === "/" ? pathname === "/" : pathname.startsWith(href);
             return (
               <Link
-                key={tab.href}
-                href={tab.href}
-                className={`flex flex-col items-center justify-center py-1 px-3 rounded-xl transition-all ${
-                  isActive
-                    ? "text-indigo-600 dark:text-indigo-400 font-semibold"
-                    : "text-[var(--text-muted)] hover:text-[var(--text-primary)]"
-                }`}
+                key={href}
+                href={href}
+                aria-current={active ? "page" : undefined}
+                className={`${item} ${active ? "text-fg" : "text-fg-subtle"}`}
               >
-                <div
-                  className={`p-1 rounded-xl transition-transform ${
-                    isActive ? "scale-110 bg-indigo-50 dark:bg-indigo-950/60" : ""
-                  }`}
-                >
-                  <Icon className="w-5 h-5" />
-                </div>
-                <span className="text-[10px] tracking-tight mt-0.5">{tab.label}</span>
+                <Icon className="h-5 w-5" strokeWidth={active ? 2.2 : 1.8} />
+                {label}
               </Link>
             );
           })}
-
-          {/* Profile Tab Button */}
-          <button
-            onClick={() => setProfileOpen(true)}
-            className="flex flex-col items-center justify-center py-1 px-3 rounded-xl text-[var(--text-muted)] hover:text-[var(--text-primary)] transition-all cursor-pointer"
-          >
-            <div className="p-1 rounded-xl">
-              <User className="w-5 h-5" />
-            </div>
-            <span className="text-[10px] tracking-tight mt-0.5">Profile</span>
-          </button>
+          {authEnabled && !user ? (
+            <Link href="/login" className={`${item} ${pathname === "/login" ? "text-fg" : "text-fg-subtle"}`}>
+              <User className="h-5 w-5" strokeWidth={1.8} />
+              Sign in
+            </Link>
+          ) : (
+            <button onClick={() => setProfileOpen(true)} className={`${item} text-fg-subtle`}>
+              <User className="h-5 w-5" strokeWidth={1.8} />
+              Profile
+            </button>
+          )}
         </div>
       </nav>
-
       <ProfileModal isOpen={profileOpen} onClose={() => setProfileOpen(false)} />
     </>
   );

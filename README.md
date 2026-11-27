@@ -46,6 +46,41 @@ LegalSaathi provides **AI-assisted legal information and document assistance for
 
 ---
 
+## 🎨 Design System
+
+The UI is deliberately minimal: neutral surfaces, one ink colour for primary actions, one brand blue for links and AI, and muted status colours. All tokens live in [`frontend/app/globals.css`](frontend/app/globals.css) and switch automatically between light and dark mode.
+
+| Purpose | Utilities |
+|---|---|
+| Surfaces | `bg-canvas` · `bg-surface` · `bg-subtle` · `bg-hover` |
+| Text | `text-fg` · `text-fg-muted` · `text-fg-subtle` |
+| Borders | `border-line` · `border-line-strong` |
+| Primary action | `bg-ink` + `text-on-ink` (or the `.btn-primary` class) |
+| Brand / AI / links | `text-brand` · `bg-brand-subtle` · `border-brand-line` |
+| Status | `success` · `warning` · `danger` (each with `-subtle` and `-line`) |
+
+Typography is Inter for the UI and Newsreader for display headings. Don't use raw hex values or Tailwind palette colours (`indigo-600` and the like) in components; use the tokens above so dark mode keeps working.
+
+---
+
+## 🔐 Authentication
+
+Sign-in uses Supabase Auth (email + password, emailed sign-in links, password reset).
+
+- **Local development:** leave the Supabase variables empty. The frontend skips sign-in and the backend (with `ENVIRONMENT=development`) treats every request as a single dev user.
+- **To enable sign-in**, set:
+
+| Where | Variable |
+|---|---|
+| Frontend | `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY` |
+| Backend | `SUPABASE_URL`, plus `SUPABASE_JWT_SECRET` if your project still uses the legacy HS256 JWT secret (projects on asymmetric signing keys are verified via JWKS automatically) |
+
+In the Supabase dashboard, add `https://<your-domain>/login` to **Authentication → URL Configuration → Redirect URLs** so confirmation, sign-in and password-reset links return to the app.
+
+In production (`ENVIRONMENT=production`, the default) the API refuses to start without `SUPABASE_URL`, and every private page requires a signed-in user.
+
+---
+
 ## 🏃 Running the Application
 
 ### 1. Backend Setup & Tests

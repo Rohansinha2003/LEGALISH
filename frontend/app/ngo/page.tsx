@@ -75,36 +75,36 @@ export default function NgoWorkspacePage() {
   }
 
   return (
-    <div className="min-h-screen bg-[#FAF7F2] pb-20">
+    <div className="min-h-screen bg-surface pb-20">
       {/* Header */}
-      <section className="bg-[#1A2B49] text-white py-12 px-4 sm:px-6 lg:px-8 border-b border-[#E6DFD5]">
+      <section className="bg-canvas text-fg py-12 px-4 sm:px-6 lg:px-8 border-b border-line">
         <div className="max-w-7xl mx-auto">
           <div className="flex flex-wrap items-center justify-between gap-4">
             <div>
               <div className="flex items-center gap-2 mb-2">
-                <span className="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-[#E6C687]/20 text-[#E6C687] border border-[#E6C687]/40 uppercase tracking-wider">
+                <span className="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-brand-subtle text-brand border border-brand-line uppercase tracking-wider">
                   NGO & Legal Clinic Portal
                 </span>
-                <span className="text-xs text-[#C5BCAD]">NALSA & DLSA Partner</span>
+                <span className="text-xs text-fg-subtle">NALSA & DLSA Partner</span>
               </div>
-              <h1 className="font-serif text-3xl sm:text-4xl font-bold tracking-tight">
+              <h1 className="font-serif text-3xl sm:text-4xl font-medium tracking-tight">
                 Nyaya Sahayata Legal Aid Clinic
               </h1>
-              <p className="mt-2 text-sm text-[#E2DACB] max-w-2xl">
+              <p className="mt-2 text-sm text-fg-muted max-w-2xl">
                 Caseworker intake management, Section 12 NALSA eligibility screening,
                 pro-bono advocate allocation, and quarterly DLSA compliance reporting.
               </p>
             </div>
 
             {/* DLSA South Delhi Status Badge */}
-            <div className="bg-white/10 p-4 rounded-2xl border border-white/15 flex items-center gap-3">
-              <div className="w-10 h-10 rounded-xl bg-emerald-500/20 text-emerald-300 flex items-center justify-center">
+            <div className="bg-surface p-4 rounded-2xl border border-line flex items-center gap-3">
+              <div className="w-10 h-10 rounded-xl bg-success-subtle text-success flex items-center justify-center">
                 <Shield className="w-5 h-5" />
               </div>
               <div>
-                <p className="text-xs text-[#C5BCAD]">DLSA Compliance Status</p>
-                <p className="text-sm font-bold text-white">Quarter 1 Active & Submitted</p>
-                <p className="text-[10px] text-emerald-300">South Delhi District Court Saket</p>
+                <p className="text-xs text-fg-subtle">DLSA Compliance Status</p>
+                <p className="text-sm font-bold text-fg-muted">Quarter 1 Active & Submitted</p>
+                <p className="text-[10px] text-success">South Delhi District Court Saket</p>
               </div>
             </div>
           </div>
@@ -115,40 +115,40 @@ export default function NgoWorkspacePage() {
       <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-8 space-y-8">
         {/* Statistics Cards */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-          <div className="bg-white p-5 rounded-2xl border border-[#E6DFD5] shadow-xs">
-            <div className="flex items-center justify-between text-[#706E6B] text-xs font-semibold uppercase tracking-wider mb-2">
+          <div className="bg-surface p-5 rounded-2xl border border-line shadow-xs">
+            <div className="flex items-center justify-between text-fg-muted text-xs font-semibold uppercase tracking-wider mb-2">
               <span>Monthly Intake Cases</span>
-              <Users className="w-4 h-4 text-[#8C6D23]" />
+              <Users className="w-4 h-4 text-brand" />
             </div>
-            <p className="font-serif text-3xl font-bold text-[#1A2B49]">{dashboard?.statistics.intake_cases_this_month || 38}</p>
-            <p className="text-[11px] text-[#706E6B] mt-1">+14% vs previous month</p>
+            <p className="font-serif text-3xl font-medium text-fg">{dashboard?.statistics.intake_cases_this_month || 38}</p>
+            <p className="text-[11px] text-fg-muted mt-1">+14% vs previous month</p>
           </div>
 
-          <div className="bg-white p-5 rounded-2xl border border-[#E6DFD5] shadow-xs">
-            <div className="flex items-center justify-between text-[#706E6B] text-xs font-semibold uppercase tracking-wider mb-2">
+          <div className="bg-surface p-5 rounded-2xl border border-line shadow-xs">
+            <div className="flex items-center justify-between text-fg-muted text-xs font-semibold uppercase tracking-wider mb-2">
               <span>Section 12 NALSA Eligible</span>
-              <CheckCircle2 className="w-4 h-4 text-emerald-700" />
+              <CheckCircle2 className="w-4 h-4 text-success" />
             </div>
-            <p className="font-serif text-3xl font-bold text-emerald-800">{dashboard?.statistics.nalsa_section_12_eligible_cases || 32}</p>
-            <p className="text-[11px] text-emerald-700 mt-1">84% eligibility rate</p>
+            <p className="font-serif text-3xl font-medium text-success">{dashboard?.statistics.nalsa_section_12_eligible_cases || 32}</p>
+            <p className="text-[11px] text-success mt-1">84% eligibility rate</p>
           </div>
 
-          <div className="bg-white p-5 rounded-2xl border border-[#E6DFD5] shadow-xs">
-            <div className="flex items-center justify-between text-[#706E6B] text-xs font-semibold uppercase tracking-wider mb-2">
+          <div className="bg-surface p-5 rounded-2xl border border-line shadow-xs">
+            <div className="flex items-center justify-between text-fg-muted text-xs font-semibold uppercase tracking-wider mb-2">
               <span>Assigned Pro Bono Advocates</span>
-              <HeartHandshake className="w-4 h-4 text-[#8C6D23]" />
+              <HeartHandshake className="w-4 h-4 text-brand" />
             </div>
-            <p className="font-serif text-3xl font-bold text-[#1A2B49]">{dashboard?.statistics.assigned_pro_bono_advocates || 8}</p>
-            <p className="text-[11px] text-[#706E6B] mt-1">Delhi Bar Association Panel</p>
+            <p className="font-serif text-3xl font-medium text-fg">{dashboard?.statistics.assigned_pro_bono_advocates || 8}</p>
+            <p className="text-[11px] text-fg-muted mt-1">Delhi Bar Association Panel</p>
           </div>
 
-          <div className="bg-white p-5 rounded-2xl border border-[#E6DFD5] shadow-xs">
-            <div className="flex items-center justify-between text-[#706E6B] text-xs font-semibold uppercase tracking-wider mb-2">
+          <div className="bg-surface p-5 rounded-2xl border border-line shadow-xs">
+            <div className="flex items-center justify-between text-fg-muted text-xs font-semibold uppercase tracking-wider mb-2">
               <span>Resolved in Lok Adalat</span>
-              <Building2 className="w-4 h-4 text-[#8C6D23]" />
+              <Building2 className="w-4 h-4 text-brand" />
             </div>
-            <p className="font-serif text-3xl font-bold text-[#1A2B49]">{dashboard?.statistics.resolved_lok_adalat_matters || 14}</p>
-            <p className="text-[11px] text-emerald-700 mt-1">Pre-litigation settlements</p>
+            <p className="font-serif text-3xl font-medium text-fg">{dashboard?.statistics.resolved_lok_adalat_matters || 14}</p>
+            <p className="text-[11px] text-success mt-1">Pre-litigation settlements</p>
           </div>
         </div>
 
@@ -156,13 +156,13 @@ export default function NgoWorkspacePage() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
           {/* Caseworker Intake Queue (7 cols) */}
           <div className="lg:col-span-7 space-y-4">
-            <div className="bg-white rounded-2xl p-6 border border-[#E6DFD5] shadow-xs space-y-4">
+            <div className="bg-surface rounded-2xl p-6 border border-line shadow-xs space-y-4">
               <div className="flex items-center justify-between">
                 <div>
-                  <h3 className="font-serif text-lg font-bold text-[#1A2B49]">Caseworker Intake Queue</h3>
-                  <p className="text-xs text-[#706E6B]">Screened under Legal Services Authorities Act, 1987</p>
+                  <h3 className="font-serif text-lg font-medium text-fg">Caseworker Intake Queue</h3>
+                  <p className="text-xs text-fg-muted">Screened under Legal Services Authorities Act, 1987</p>
                 </div>
-                <span className="text-xs font-semibold px-2.5 py-1 rounded-lg bg-[#FAF7F2] text-[#55524E] border border-[#E6DFD5]">
+                <span className="text-xs font-semibold px-2.5 py-1 rounded-lg bg-surface text-fg-muted border border-line">
                   Live Queue
                 </span>
               </div>
@@ -191,22 +191,22 @@ export default function NgoWorkspacePage() {
                     status: "Reply Draft Prepared",
                   },
                 ]).map((matter, idx) => (
-                  <div key={idx} className="p-4 rounded-xl border border-[#E6DFD5] bg-[#FAF7F2] hover:bg-white transition-all space-y-2">
+                  <div key={idx} className="p-4 rounded-xl border border-line bg-surface hover:bg-surface transition-all space-y-2">
                     <div className="flex items-start justify-between gap-2">
                       <div>
-                        <span className="text-[11px] font-mono font-bold text-[#8C6D23]">{matter.client_identifier}</span>
-                        <h4 className="font-serif font-bold text-sm text-[#1A2B49]">{matter.issue_type}</h4>
+                        <span className="text-[11px] font-mono font-bold text-brand">{matter.client_identifier}</span>
+                        <h4 className="font-serif font-medium text-sm text-fg">{matter.issue_type}</h4>
                       </div>
-                      <span className="text-[10px] font-bold px-2 py-0.5 rounded bg-emerald-100 text-emerald-800">
+                      <span className="text-[10px] font-bold px-2 py-0.5 rounded bg-success-subtle text-success">
                         {matter.status}
                       </span>
                     </div>
 
-                    <div className="flex flex-wrap items-center justify-between text-xs text-[#55524E] pt-1">
-                      <span className="bg-white px-2 py-0.5 rounded border border-[#E6DFD5]">
+                    <div className="flex flex-wrap items-center justify-between text-xs text-fg-muted pt-1">
+                      <span className="bg-surface px-2 py-0.5 rounded border border-line">
                         NALSA: {matter.nalsa_category}
                       </span>
-                      <span className="font-medium text-[#1A2B49]">
+                      <span className="font-medium text-fg">
                         Assigned: {matter.assigned_advocate}
                       </span>
                     </div>
@@ -218,22 +218,22 @@ export default function NgoWorkspacePage() {
 
           {/* Tenant-Isolated Organization Knowledge Base (5 cols) */}
           <div className="lg:col-span-5 space-y-4">
-            <div className="bg-white rounded-2xl p-6 border border-[#E6DFD5] shadow-xs space-y-4">
+            <div className="bg-surface rounded-2xl p-6 border border-line shadow-xs space-y-4">
               <div>
-                <span className="text-[10px] font-bold px-2 py-0.5 rounded bg-[#1A2B49] text-white uppercase tracking-wider">
+                <span className="text-[10px] font-bold px-2 py-0.5 rounded bg-ink text-on-ink uppercase tracking-wider">
                   Private Knowledge Base
                 </span>
-                <h3 className="font-serif text-lg font-bold text-[#1A2B49] mt-1.5">
+                <h3 className="font-serif text-lg font-medium text-fg mt-1.5">
                   Clinic SOPs & Standard Templates
                 </h3>
-                <p className="text-xs text-[#706E6B]">
+                <p className="text-xs text-fg-muted">
                   Tenant-isolated documents only visible to your clinic caseworkers.
                 </p>
               </div>
 
               {/* Upload Form */}
-              <form onSubmit={handleUploadDoc} className="space-y-3 p-4 rounded-xl bg-[#FAF7F2] border border-[#E6DFD5]">
-                <h4 className="text-xs font-bold text-[#706E6B] uppercase tracking-wider">Add Clinic Document</h4>
+              <form onSubmit={handleUploadDoc} className="space-y-3 p-4 rounded-xl bg-surface border border-line">
+                <h4 className="text-xs font-bold text-fg-muted uppercase tracking-wider">Add Clinic Document</h4>
                 <div>
                   <input
                     type="text"
@@ -241,14 +241,14 @@ export default function NgoWorkspacePage() {
                     placeholder="Document Title (e.g. Lok Adalat Intake SOP)"
                     value={uploadTitle}
                     onChange={(e) => setUploadTitle(e.target.value)}
-                    className="w-full px-3 py-2 text-xs rounded-xl border border-[#DDD5C7] bg-white"
+                    className="w-full px-3 py-2 text-xs rounded-xl border border-line bg-surface"
                   />
                 </div>
                 <div className="grid grid-cols-2 gap-2">
                   <select
                     value={uploadType}
                     onChange={(e) => setUploadType(e.target.value)}
-                    className="px-3 py-2 text-xs rounded-xl border border-[#DDD5C7] bg-white"
+                    className="px-3 py-2 text-xs rounded-xl border border-line bg-surface"
                   >
                     <option value="sop">Clinic SOP</option>
                     <option value="template">Standard Agreement / Notice</option>
@@ -256,14 +256,14 @@ export default function NgoWorkspacePage() {
                   </select>
                   <button
                     type="submit"
-                    className="py-2 rounded-xl bg-[#1A2B49] hover:bg-[#111C30] text-white text-xs font-bold transition-colors cursor-pointer"
+                    className="py-2 rounded-xl bg-ink hover:bg-ink-hover text-on-ink text-xs font-bold transition-colors cursor-pointer"
                   >
                     Upload Document
                   </button>
                 </div>
 
                 {uploadSuccess && (
-                  <p className="text-xs text-emerald-700 font-semibold flex items-center gap-1">
+                  <p className="text-xs text-success font-semibold flex items-center gap-1">
                     <CheckCircle2 className="w-3.5 h-3.5" />
                     Document added to private knowledge base!
                   </p>
@@ -272,14 +272,14 @@ export default function NgoWorkspacePage() {
 
               {/* Uploaded Documents List */}
               <div className="space-y-2">
-                <p className="text-xs font-bold text-[#706E6B] uppercase tracking-wider">Saved Organization Docs</p>
+                <p className="text-xs font-bold text-fg-muted uppercase tracking-wider">Saved Organization Docs</p>
                 {knowledgeDocs.map((doc) => (
-                  <div key={doc.id} className="p-3 rounded-xl border border-[#E6DFD5] bg-white flex items-center justify-between gap-3 text-xs">
+                  <div key={doc.id} className="p-3 rounded-xl border border-line bg-surface flex items-center justify-between gap-3 text-xs">
                     <div className="flex items-center gap-2.5 truncate">
-                      <FileText className="w-4 h-4 text-[#8C6D23] shrink-0" />
-                      <span className="font-medium text-[#1A2B49] truncate">{doc.title}</span>
+                      <FileText className="w-4 h-4 text-brand shrink-0" />
+                      <span className="font-medium text-fg truncate">{doc.title}</span>
                     </div>
-                    <span className="text-[10px] px-2 py-0.5 rounded bg-[#FAF7F2] border border-[#E6DFD5] text-[#706E6B] shrink-0">
+                    <span className="text-[10px] px-2 py-0.5 rounded bg-surface border border-line text-fg-muted shrink-0">
                       {doc.type.toUpperCase()}
                     </span>
                   </div>
