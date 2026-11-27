@@ -6,6 +6,7 @@ from typing import Optional, List
 from sqlalchemy.ext.asyncio import AsyncSession
 from app.core.database import get_db
 from app.api.v1.auth import get_current_user_id
+from app.core.authz import require_owned_case, require_consultation_participant
 from app.services.lawyer.network import LawyerNetworkService
 from app.schemas.v3 import (
     LawyerProfile, ConsultationCreate, ConsultationResponse,
@@ -49,6 +50,8 @@ async def request_consultation(
     db: AsyncSession = Depends(get_db),
     user_id: str = Depends(get_current_user_id),
 ):
+    # Only the case owner may share their case with an advocate.
+    await require_owned_case(db, payload.case_id, user_id)
     service = LawyerNetworkService(db)
     return await service.create_consultation(
         case_id=payload.case_id,
@@ -65,6 +68,7 @@ async def get_consultation_chat(
     db: AsyncSession = Depends(get_db),
     user_id: str = Depends(get_current_user_id),
 ):
+    await require_consultation_participant(db, consultation_id, user_id)
     service = LawyerNetworkService(db)
     return await service.get_consultation_messages(consultation_id)
 
@@ -76,6 +80,7 @@ async def post_consultation_message(
     db: AsyncSession = Depends(get_db),
     user_id: str = Depends(get_current_user_id),
 ):
+    await require_consultation_participant(db, consultation_id, user_id)
     service = LawyerNetworkService(db)
     return await service.send_message(consultation_id, user_id, payload.content)
 
@@ -86,5 +91,9 @@ async def revoke_consultation_access(
     db: AsyncSession = Depends(get_db),
     user_id: str = Depends(get_current_user_id),
 ):
+    consultation = await require_consultation_participant(db, consultation_id, user_id)
+    # Only the client who granted access can revoke it.
+    if str(consultation.user_id) != str(user_id):
+        raise HTTPException(status_code=403, detail="Only the client can revoke advocate access.")
     service = LawyerNetworkService(db)
     return await service.revoke_access(consultation_id)

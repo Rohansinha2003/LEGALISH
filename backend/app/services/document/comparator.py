@@ -5,7 +5,7 @@ identifies additions, deletions, and modifications with risk impact analysis.
 """
 import uuid
 import difflib
-from typing import Dict, Any, List
+from typing import Dict, Any, List, Optional
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy import select
 from app.models import Document, GeneratedDocument
@@ -18,7 +18,7 @@ class DocumentComparator:
     def __init__(self, db: AsyncSession):
         self.db = db
 
-    async def compare_documents(self, doc_id_1: str, doc_id_2: str) -> Dict[str, Any]:
+    async def compare_documents(self, doc_id_1: str, doc_id_2: str, user_id: Optional[str] = None) -> Dict[str, Any]:
         """
         Performs clause and paragraph-level diff comparison between two documents.
         """
@@ -27,10 +27,15 @@ class DocumentComparator:
         u2 = uuid.UUID(doc_id_2)
 
         # Check in Document table
-        r1 = await self.db.execute(select(Document).where(Document.id == u1))
+        # Only the caller's own documents may be read.
+        owner = uuid.UUID(user_id) if user_id else None
+        doc_q = lambda did: select(Document).where(Document.id == did, *( [Document.user_id == owner] if owner else [] ))
+        gen_q = lambda did: select(GeneratedDocument).where(GeneratedDocument.id == did, *( [GeneratedDocument.user_id == owner] if owner else [] ))
+
+        r1 = await self.db.execute(doc_q(u1))
         d1 = r1.scalar_one_or_none()
 
-        r2 = await self.db.execute(select(Document).where(Document.id == u2))
+        r2 = await self.db.execute(doc_q(u2))
         d2 = r2.scalar_one_or_none()
 
         # Fallback to GeneratedDocument if not in Document
@@ -41,7 +46,7 @@ class DocumentComparator:
         text_2 = ""
 
         if not d1:
-            g1 = (await self.db.execute(select(GeneratedDocument).where(GeneratedDocument.id == u1))).scalar_one_or_none()
+            g1 = (await self.db.execute(gen_q(u1))).scalar_one_or_none()
             if g1:
                 title_1 = g1.title
                 text_1 = g1.content or ""
@@ -49,7 +54,7 @@ class DocumentComparator:
             text_1 = d1.extracted_text or (d1.description or "Standard tenancy agreement provisions.")
 
         if not d2:
-            g2 = (await self.db.execute(select(GeneratedDocument).where(GeneratedDocument.id == u2))).scalar_one_or_none()
+            g2 = (await self.db.execute(gen_q(u2))).scalar_one_or_none()
             if g2:
                 title_2 = g2.title
                 text_2 = g2.content or ""

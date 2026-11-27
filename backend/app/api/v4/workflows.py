@@ -7,6 +7,7 @@ from fastapi import APIRouter, Depends, HTTPException, Body
 from sqlalchemy.ext.asyncio import AsyncSession
 from app.core.database import get_db
 from app.api.v1.auth import get_current_user_id
+from app.core.authz import require_owned_case, require_owned_execution
 from app.services.workflow.engine import LegalWorkflowEngine
 from app.schemas.v4 import WorkflowExecutionRead, WorkflowApprovalDecision
 
@@ -38,6 +39,7 @@ async def start_workflow_execution(
     case_id = payload.get("case_id")
     if not workflow_id or not case_id:
         raise HTTPException(status_code=400, detail="workflow_id and case_id are required.")
+    await require_owned_case(db, case_id, user_id)
 
     service = LegalWorkflowEngine(db)
     execution = await service.start_execution(workflow_id=workflow_id, case_id=case_id, user_id=user_id)
@@ -51,6 +53,7 @@ async def get_workflow_execution(
     user_id: str = Depends(get_current_user_id),
 ):
     """Retrieves current execution status, steps completed, and pending approval gates."""
+    await require_owned_execution(db, execution_id, user_id)
     service = LegalWorkflowEngine(db)
     execution = await service.get_execution(execution_id=execution_id)
     if not execution:
@@ -69,6 +72,8 @@ async def submit_human_approval_decision(
     Human Gate Decision: Client or Advocate explicitly approves or rejects
     an irreversible action (e.g. sending a legal notice or filing a claim).
     """
+    # Only the owner of the case may pass an approval gate on it.
+    await require_owned_execution(db, execution_id, user_id)
     service = LegalWorkflowEngine(db)
     result = await service.submit_approval_decision(
         execution_id=execution_id,

@@ -29,15 +29,15 @@ async def get_current_user_id(
     Verify Supabase JWT and return the user ID.
     In development mode without Supabase configured, accepts a test header.
     """
-    if settings.is_development and not settings.SUPABASE_URL:
-        # Dev mode: accept x-dev-user-id header or use a fixed dev user
+    if settings.dev_auth_bypass:
+        # Development without Supabase: every request is the fixed dev user.
         return await _get_or_create_dev_user(db)
 
     if not credentials:
         raise HTTPException(status_code=401, detail="Authentication required.")
 
     token = credentials.credentials
-    payload = _verify_supabase_jwt(token)
+    payload = await _verify_supabase_jwt(token)
     if not payload:
         raise HTTPException(status_code=401, detail="Invalid or expired token.")
 
@@ -52,33 +52,100 @@ async def get_current_user_id(
     return user_id
 
 
-def _verify_supabase_jwt(token: str) -> dict | None:
-    """Verify Supabase JWT using the JWT secret."""
+_JWKS_CACHE: dict = {"keys": None, "fetched_at": 0.0}
+_JWKS_TTL_SECONDS = 600
+_ASYMMETRIC_ALGS = ["RS256", "ES256", "EdDSA"]
+
+
+async def _get_jwks() -> dict | None:
+    """Fetch (and cache) the project's public signing keys."""
+    import time
+    import httpx
+
+    if _JWKS_CACHE["keys"] and time.time() - _JWKS_CACHE["fetched_at"] < _JWKS_TTL_SECONDS:
+        return _JWKS_CACHE["keys"]
+    url = f"{settings.SUPABASE_URL.rstrip('/')}/auth/v1/.well-known/jwks.json"
     try:
-        from jose import jwt, JWTError
-        payload = jwt.decode(
+        async with httpx.AsyncClient(timeout=5) as client:
+            res = await client.get(url)
+            res.raise_for_status()
+            _JWKS_CACHE.update(keys=res.json(), fetched_at=time.time())
+            return _JWKS_CACHE["keys"]
+    except Exception as e:
+        logger.warning("jwks_fetch_failed", error=str(e))
+        return _JWKS_CACHE["keys"]  # fall back to last good keys, if any
+
+
+async def _verify_supabase_jwt(token: str) -> dict | None:
+    """
+    Verify a Supabase access token: signature, expiry and audience.
+
+    - HS256 tokens (legacy projects) are checked against SUPABASE_JWT_SECRET.
+    - RS256/ES256 tokens (asymmetric signing keys) are checked against the JWKS endpoint.
+    The public anon key is never used as a verification secret.
+    """
+    from jose import jwt
+
+    try:
+        alg = jwt.get_unverified_header(token).get("alg")
+        if alg == "HS256":
+            if not settings.SUPABASE_JWT_SECRET:
+                logger.error("jwt_secret_missing", msg="HS256 token received but SUPABASE_JWT_SECRET is not set")
+                return None
+            key, algorithms = settings.SUPABASE_JWT_SECRET, ["HS256"]
+        elif alg in _ASYMMETRIC_ALGS:
+            key = await _get_jwks()
+            if not key:
+                return None
+            algorithms = [alg]
+        else:
+            return None
+
+        return jwt.decode(
             token,
-            settings.SUPABASE_ANON_KEY,
-            algorithms=["HS256"],
-            options={"verify_aud": False},
+            key,
+            algorithms=algorithms,
+            audience="authenticated",
+            options={"verify_exp": True, "verify_aud": True},
         )
-        return payload
     except Exception as e:
         logger.warning("jwt_verification_failed", error=str(e))
         return None
 
 
 async def _ensure_user_exists(db: AsyncSession, user_id: str, email: str | None):
-    """Create user record if it doesn't exist (first login)."""
-    try:
-        result = await db.execute(select(User).where(User.id == uuid.UUID(user_id)))
-        user = result.scalar_one_or_none()
-        if not user:
-            user = User(id=uuid.UUID(user_id), email=email or f"{user_id}@unknown.com")
-            db.add(user)
+    """
+    Create the local user row on first sign-in.
+
+    Safe under concurrency: a new user's first page load fires several requests at
+    once, and only one INSERT can win. A failed INSERT is always rolled back so the
+    request's session stays usable.
+    """
+    from sqlalchemy.exc import IntegrityError
+
+    uid = uuid.UUID(user_id)
+
+    async def exists() -> bool:
+        return (await db.execute(select(User.id).where(User.id == uid))).scalar_one_or_none() is not None
+
+    if await exists():
+        return
+
+    # Reserved .invalid TLD: a placeholder that can never be a real, deliverable address.
+    candidates = ([email] if email else []) + [f"{user_id}@users.invalid"]
+    for candidate in candidates:
+        try:
+            db.add(User(id=uid, email=candidate))
             await db.commit()
-    except Exception as e:
-        logger.error("user_creation_failed", error=str(e))
+            return
+        except IntegrityError:
+            await db.rollback()
+            if await exists():
+                return  # another concurrent request created this user first
+            # The email belongs to a different (older) account, e.g. a deleted and re-created
+            # Supabase user. Never merge accounts; fall through to the placeholder email.
+            logger.warning("user_email_conflict", user_id=user_id)
+    raise HTTPException(status_code=503, detail="We couldn't set up your account. Please try again.")
 
 
 async def _get_or_create_dev_user(db: AsyncSession) -> str:
@@ -92,7 +159,8 @@ async def _get_or_create_dev_user(db: AsyncSession) -> str:
             db.add(user)
             await db.commit()
     except Exception:
-        pass
+        # Usually a concurrent first request created it; keep the session usable.
+        await db.rollback()
     return dev_user_id
 
 

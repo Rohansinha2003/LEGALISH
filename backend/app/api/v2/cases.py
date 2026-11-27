@@ -14,6 +14,7 @@ from app.models import (
     LawyerReview, User
 )
 from app.api.v1.auth import get_current_user_id
+from app.core.authz import require_owned_case
 from app.schemas.v2 import (
     CaseCreate, CaseUpdate, CaseEventCreate, EvidenceCreate,
     LegalResearchRequest, SituationAnalyzeRequest, LawyerReviewRequest,
@@ -325,7 +326,7 @@ async def get_case_timeline(
     db: AsyncSession = Depends(get_db),
     user_id: str = Depends(get_current_user_id),
 ):
-    c_uuid = uuid.UUID(case_id)
+    c_uuid = (await require_owned_case(db, case_id, user_id)).id
     result = await db.execute(
         select(CaseEvent).where(CaseEvent.case_id == c_uuid).order_by(CaseEvent.event_date)
     )
@@ -352,7 +353,7 @@ async def add_timeline_event(
     db: AsyncSession = Depends(get_db),
     user_id: str = Depends(get_current_user_id),
 ):
-    c_uuid = uuid.UUID(case_id)
+    c_uuid = (await require_owned_case(db, case_id, user_id)).id
     edate = None
     if data.event_date:
         try:
@@ -436,7 +437,7 @@ async def list_case_evidence(
     db: AsyncSession = Depends(get_db),
     user_id: str = Depends(get_current_user_id),
 ):
-    c_uuid = uuid.UUID(case_id)
+    c_uuid = (await require_owned_case(db, case_id, user_id)).id
     res = await db.execute(select(Evidence).where(Evidence.case_id == c_uuid))
     evidence_items = res.scalars().all()
     return [
@@ -463,7 +464,7 @@ async def add_case_evidence(
     db: AsyncSession = Depends(get_db),
     user_id: str = Depends(get_current_user_id),
 ):
-    c_uuid = uuid.UUID(case_id)
+    c_uuid = (await require_owned_case(db, case_id, user_id)).id
     edate = None
     if data.evidence_date:
         try:
@@ -640,7 +641,7 @@ async def add_case_note(
     db: AsyncSession = Depends(get_db),
     user_id: str = Depends(get_current_user_id),
 ):
-    c_uuid = uuid.UUID(case_id)
+    c_uuid = (await require_owned_case(db, case_id, user_id)).id
     note = CaseNote(
         id=uuid.uuid4(),
         case_id=c_uuid,

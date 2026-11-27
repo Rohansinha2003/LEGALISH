@@ -1,9 +1,10 @@
-from fastapi import FastAPI, Request
+from fastapi import Depends, FastAPI, Request
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 from contextlib import asynccontextmanager
 from app.core.config import get_settings
 from app.core.logging import setup_logging, get_logger
+from app.core.authz import require_admin
 from app.api.v1 import documents, analysis, chat, translate, generate, auth
 from app.api.v2 import cases as cases_v2
 from app.api.v2 import generation as generate_v2
@@ -35,7 +36,12 @@ logger = get_logger(__name__)
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
-    logger.info("legalsaathi_starting", environment=settings.ENVIRONMENT, version="3.0.0")
+    logger.info("legalsaathi_starting", environment=settings.ENVIRONMENT, version="4.0.0")
+    config_errors = settings.production_config_errors()
+    if config_errors:
+        for err in config_errors:
+            logger.error("invalid_production_config", error=err)
+        raise RuntimeError("Refusing to start: " + " ".join(config_errors))
     try:
         from app.core.database import init_db
         await init_db()
@@ -55,9 +61,16 @@ app = FastAPI(
 )
 
 # CORS
+allowed_origins = list(dict.fromkeys([
+    settings.FRONTEND_URL,
+    *settings.allowed_cors_origins,
+    "http://localhost:3000",
+    "http://127.0.0.1:3000",
+]))
+
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=[settings.FRONTEND_URL, "http://localhost:3000"],
+    allow_origins=allowed_origins,
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
@@ -92,7 +105,7 @@ app.include_router(cases_v2.router, prefix="/api/v2/cases", tags=["Cases Workspa
 app.include_router(generate_v2.router, prefix="/api/v2/generate", tags=["Advanced Generation (v2)"])
 app.include_router(translate_v2.router, prefix="/api/v2/translate", tags=["Multilingual (v2)"])
 app.include_router(search_v2.router, prefix="/api/v2/search", tags=["Global Search (v2)"])
-app.include_router(admin_v2.router, prefix="/api/v2/admin", tags=["Admin & Observability (v2)"])
+app.include_router(admin_v2.router, prefix="/api/v2/admin", tags=["Admin & Observability (v2)"], dependencies=[Depends(require_admin)])
 
 # V3 Routes (Multi-Agent Orchestrator, Case Intelligence, Legal Aid, Lawyers, Billing, Privacy)
 app.include_router(orchestrator_v3.router, prefix="/api/v3/orchestrator", tags=["Multi-Agent Orchestrator (v3)"])
@@ -112,7 +125,7 @@ app.include_router(workflows_v4.router, prefix="/api/v4/workflows", tags=["Workf
 app.include_router(workspaces_v4.router, prefix="/api/v4/workspaces", tags=["Professional Workspaces (v4)"])
 app.include_router(court_v4.router, prefix="/api/v4/court", tags=["Court Process Assistant (v4)"])
 app.include_router(accessibility_v4.router, prefix="/api/v4/accessibility", tags=["Accessibility & Voice (v4)"])
-app.include_router(evaluation_v4.router, prefix="/api/v4/evaluation", tags=["Evaluation & Benchmarks (v4)"])
+app.include_router(evaluation_v4.router, prefix="/api/v4/evaluation", tags=["Evaluation & Benchmarks (v4)"], dependencies=[Depends(require_admin)])
 app.include_router(webhooks_v4.router, prefix="/api/v4/webhooks", tags=["Webhooks & Events (v4)"])
 
 

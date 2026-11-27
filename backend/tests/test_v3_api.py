@@ -98,6 +98,7 @@ async def test_multilingual_glossary():
     assert "plain_explanation" in caveat
 
 
+@pytest.mark.usefixtures("grant_access")
 async def test_lawyer_directory_and_consultation():
     async with AsyncClient(transport=ASGITransport(app=app), base_url="http://test") as client:
         res = await client.get("/api/v3/lawyers/")

@@ -85,10 +85,12 @@ class FactStoreService:
         fact_value: Optional[str] = None,
         user_confirmed: Optional[bool] = None,
         confidence: Optional[str] = None,
+        case_id: Optional[str] = None,
     ) -> Optional[Dict[str, Any]]:
-        result = await self.db.execute(
-            select(FactStore).where(FactStore.id == uuid.UUID(fact_id))
-        )
+        query = select(FactStore).where(FactStore.id == uuid.UUID(fact_id))
+        if case_id is not None:
+            query = query.where(FactStore.case_id == uuid.UUID(case_id))
+        result = await self.db.execute(query)
         fact = result.scalar_one_or_none()
         if not fact:
             return None

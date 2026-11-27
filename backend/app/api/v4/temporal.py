@@ -4,6 +4,7 @@ Distinguishes between Law in force at Date of Incident vs Current Law.
 """
 from typing import Optional
 from fastapi import APIRouter, Depends, HTTPException
+from app.core.authz import require_admin, require_seed_enabled
 from sqlalchemy.ext.asyncio import AsyncSession
 from app.core.database import get_db
 from app.services.temporal.service import TemporalLegalEngine
@@ -30,7 +31,7 @@ async def resolve_law_at_date(
     return result
 
 
-@router.post("/seed")
+@router.post("/seed", dependencies=[Depends(require_seed_enabled), Depends(require_admin)])
 async def seed_temporal_versions(
     db: AsyncSession = Depends(get_db),
 ):

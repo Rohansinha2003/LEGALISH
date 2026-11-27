@@ -5,6 +5,7 @@ and side-by-side precedent comparison.
 """
 from typing import List, Optional
 from fastapi import APIRouter, Depends, HTTPException, Query
+from app.core.authz import require_admin, require_seed_enabled
 from sqlalchemy.ext.asyncio import AsyncSession
 from app.core.database import get_db
 from app.services.caselaw.service import CaseLawIntelligenceService
@@ -62,7 +63,7 @@ async def compare_judgments(
     return comparison
 
 
-@router.post("/seed")
+@router.post("/seed", dependencies=[Depends(require_seed_enabled), Depends(require_admin)])
 async def seed_landmark_judgments(
     db: AsyncSession = Depends(get_db),
 ):

@@ -5,6 +5,9 @@ from fastapi import APIRouter, Depends, HTTPException
 from sqlalchemy.ext.asyncio import AsyncSession
 from app.core.database import get_db
 from app.api.v1.auth import get_current_user_id
+from app.core.authz import require_owned_case
+from app.core.config import get_settings
+from app.services.billing.service import PLANS_CATALOG
 from app.services.billing.service import BillingService
 from app.services.organization.service import OrganizationService
 from app.schemas.v3 import (
@@ -37,11 +40,28 @@ async def checkout_payment(
     db: AsyncSession = Depends(get_db),
     user_id: str = Depends(get_current_user_id),
 ):
+    settings = get_settings()
+    # No real gateway yet: never grant paid access outside local development.
+    if settings.PAYMENT_GATEWAY == "none" and not settings.is_development:
+        raise HTTPException(status_code=503, detail="Online payments are not available yet.")
+    if settings.PAYMENT_GATEWAY != "none":
+        raise HTTPException(status_code=501, detail="Payment gateway integration is not implemented.")
+
+    # The price always comes from the server-side catalogue, never from the client.
+    amount_inr = payload.amount_inr
+    if payload.payment_type == "subscription":
+        plan = next((p for p in PLANS_CATALOG if p["id"] == payload.plan_id), None)
+        if not plan:
+            raise HTTPException(status_code=400, detail="Unknown plan.")
+        amount_inr = plan["price_inr_monthly"]
+    if payload.case_id:
+        await require_owned_case(db, payload.case_id, user_id)
+
     service = BillingService(db)
     return await service.initialize_payment(
         user_id=user_id,
         payment_type=payload.payment_type,
-        amount_inr=payload.amount_inr,
+        amount_inr=amount_inr,
         plan_id=payload.plan_id,
         lawyer_id=payload.lawyer_id,
         case_id=payload.case_id,

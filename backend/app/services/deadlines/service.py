@@ -97,10 +97,12 @@ class DeadlineService:
         is_completed: Optional[bool] = None,
         due_date_str: Optional[str] = None,
         title: Optional[str] = None,
+        case_id: Optional[str] = None,
     ) -> Optional[Dict[str, Any]]:
-        result = await self.db.execute(
-            select(Deadline).where(Deadline.id == uuid.UUID(deadline_id))
-        )
+        query = select(Deadline).where(Deadline.id == uuid.UUID(deadline_id))
+        if case_id is not None:
+            query = query.where(Deadline.case_id == uuid.UUID(case_id))
+        result = await self.db.execute(query)
         deadline = result.scalar_one_or_none()
         if not deadline:
             return None

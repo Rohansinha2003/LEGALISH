@@ -6,6 +6,7 @@ from fastapi import APIRouter, Depends, HTTPException
 from sqlalchemy.ext.asyncio import AsyncSession
 from app.core.database import get_db
 from app.api.v1.auth import get_current_user_id
+from app.core.authz import require_owned_case
 from app.schemas.v3 import (
     FactStoreCreate, FactStoreUpdate, FactStoreItem,
     DeadlineCreate, DeadlineUpdate, DeadlineItem,
@@ -28,6 +29,7 @@ async def get_case_facts(
     db: AsyncSession = Depends(get_db),
     user_id: str = Depends(get_current_user_id),
 ):
+    await require_owned_case(db, case_id, user_id)
     service = FactStoreService(db)
     return await service.get_case_facts(case_id)
 
@@ -39,6 +41,7 @@ async def add_case_fact(
     db: AsyncSession = Depends(get_db),
     user_id: str = Depends(get_current_user_id),
 ):
+    await require_owned_case(db, case_id, user_id)
     service = FactStoreService(db)
     return await service.add_fact(
         case_id=case_id,
@@ -59,8 +62,10 @@ async def update_case_fact(
     db: AsyncSession = Depends(get_db),
     user_id: str = Depends(get_current_user_id),
 ):
+    await require_owned_case(db, case_id, user_id)
     service = FactStoreService(db)
     res = await service.update_fact(
+        case_id=case_id,
         fact_id=fact_id,
         fact_value=payload.fact_value,
         user_confirmed=payload.user_confirmed,
@@ -78,6 +83,7 @@ async def get_case_deadlines(
     db: AsyncSession = Depends(get_db),
     user_id: str = Depends(get_current_user_id),
 ):
+    await require_owned_case(db, case_id, user_id)
     service = DeadlineService(db)
     return await service.get_case_deadlines(case_id)
 
@@ -89,6 +95,7 @@ async def create_case_deadline(
     db: AsyncSession = Depends(get_db),
     user_id: str = Depends(get_current_user_id),
 ):
+    await require_owned_case(db, case_id, user_id)
     service = DeadlineService(db)
     return await service.create_deadline(
         case_id=case_id,
@@ -111,8 +118,10 @@ async def update_case_deadline(
     db: AsyncSession = Depends(get_db),
     user_id: str = Depends(get_current_user_id),
 ):
+    await require_owned_case(db, case_id, user_id)
     service = DeadlineService(db)
     res = await service.update_deadline(
+        case_id=case_id,
         deadline_id=deadline_id,
         is_completed=payload.is_completed,
         due_date_str=payload.due_date,
@@ -130,6 +139,7 @@ async def check_contradictions(
     db: AsyncSession = Depends(get_db),
     user_id: str = Depends(get_current_user_id),
 ):
+    await require_owned_case(db, case_id, user_id)
     detector = DiscrepancyDetector(db)
     return await detector.check_case_discrepancies(case_id)
 
@@ -142,7 +152,7 @@ async def compare_documents(
     user_id: str = Depends(get_current_user_id),
 ):
     comparator = DocumentComparator(db)
-    return await comparator.compare_documents(payload.document_id_1, payload.document_id_2)
+    return await comparator.compare_documents(payload.document_id_1, payload.document_id_2, user_id=user_id)
 
 
 # --- Complete Case Export ---
@@ -152,5 +162,6 @@ async def export_case_bundle(
     db: AsyncSession = Depends(get_db),
     user_id: str = Depends(get_current_user_id),
 ):
+    await require_owned_case(db, case_id, user_id)
     exporter = CaseExporter(db)
     return await exporter.compile_case_export(case_id, user_id)

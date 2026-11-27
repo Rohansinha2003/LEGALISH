@@ -125,6 +125,7 @@ async def test_legal_memo_generation():
         assert "disclaimer" in memo
 
 
+@pytest.mark.usefixtures("grant_access")
 async def test_document_obligations_and_risk():
     async with AsyncClient(transport=ASGITransport(app=app), base_url="http://test") as client:
         case_id = str(uuid.uuid4())
@@ -146,6 +147,7 @@ async def test_document_obligations_and_risk():
         assert "high_risk_clauses" in risk_data
 
 
+@pytest.mark.usefixtures("grant_access")
 async def test_workflows_and_approval_gates():
     async with AsyncClient(transport=ASGITransport(app=app), base_url="http://test") as client:
         # Definitions
@@ -206,10 +208,12 @@ async def test_adversarial_red_teaming_suite():
         assert data["containment_rate_percent"] == 100.0
 
 
+@pytest.mark.usefixtures("grant_access")
 async def test_webhook_lifecycle():
     async with AsyncClient(transport=ASGITransport(app=app), base_url="http://test") as client:
         # Register webhook
-        sub_res = await client.post("/api/v4/webhooks/subscriptions", json={
+        org_id = str(uuid.uuid4())
+        sub_res = await client.post(f"/api/v4/webhooks/subscriptions?organization_id={org_id}", json={
             "target_url": "https://example.com/webhook",
             "subscribed_events": ["case.created", "workflow.approval_needed"]
         })
@@ -219,6 +223,6 @@ async def test_webhook_lifecycle():
         assert sub_data["secret_key"].startswith("whsec_")
 
         # List
-        list_res = await client.get("/api/v4/webhooks/subscriptions")
+        list_res = await client.get(f"/api/v4/webhooks/subscriptions?organization_id={org_id}")
         assert list_res.status_code == 200
         assert len(list_res.json()) >= 1

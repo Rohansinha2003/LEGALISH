@@ -1,7 +1,8 @@
 """
 Multilingual Translation Router V2 — 11 Indian Languages & 3 Language Modes.
 """
-from fastapi import APIRouter
+from fastapi import APIRouter, Depends
+from app.api.v1.auth import get_current_user_id
 from app.schemas.v2 import TranslationV2Request
 from app.services.multilingual.service import get_multilingual_service
 
@@ -16,7 +17,7 @@ async def list_languages():
 
 
 @router.post("/")
-async def translate_text_v2(data: TranslationV2Request):
+async def translate_text_v2(data: TranslationV2Request, user_id: str = Depends(get_current_user_id)):
     """
     Translate and simplify text in 11 Indian languages with 3 clarity modes:
     - 'legal': formal statutory terminology

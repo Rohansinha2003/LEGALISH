@@ -104,8 +104,8 @@ class BillingService:
             amount_inr=amount_inr,
             currency="INR",
             payment_type=payment_type,
-            status="success",  # Simulated test payment gateway success
-            gateway_provider="mock_razorpay",
+            status="success",  # Development only — the route refuses checkout outside development.
+            gateway_provider="simulated_dev",
         )
         self.db.add(payment)
 
@@ -133,5 +133,5 @@ class BillingService:
             "currency": "INR",
             "status": "success",
             "payment_url": None,
-            "message": f"Payment of ₹{amount_inr:,} processed successfully via LegalSaathi Secure Gateway.",
+            "message": f"Simulated development payment of ₹{amount_inr:,} recorded (no money was charged).",
         }

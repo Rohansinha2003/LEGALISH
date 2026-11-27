@@ -95,6 +95,7 @@ async def generate_draft_v2(
 @router.post("/review")
 async def review_document_sanity(
     data: DocumentReviewRequest,
+    user_id: str = Depends(get_current_user_id),
 ):
     """
     Document Review Mode — audits draft content for missing facts,

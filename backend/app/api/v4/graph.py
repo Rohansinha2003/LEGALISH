@@ -4,6 +4,7 @@ Provides entity search, graph traversal, and relationship visualization.
 """
 from typing import Optional, List
 from fastapi import APIRouter, Depends, Query, HTTPException
+from app.core.authz import require_admin, require_seed_enabled
 from sqlalchemy.ext.asyncio import AsyncSession
 from app.core.database import get_db
 from app.services.graph.service import LegalKnowledgeGraphService
@@ -59,7 +60,7 @@ async def explore_graph(
     return result
 
 
-@router.post("/seed")
+@router.post("/seed", dependencies=[Depends(require_seed_enabled), Depends(require_admin)])
 async def seed_knowledge_graph(
     db: AsyncSession = Depends(get_db),
 ):
